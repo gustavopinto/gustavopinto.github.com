@@ -44,6 +44,49 @@
    "image": "img/menti-qr.png"
   },
   {
+   "layout": "stairs",
+   "title": "Sete níveis de autonomia, não de ferramenta",
+   "lead": "A cada degrau, muda o **papel humano**: de autor do código a designer da verificação",
+   "accent_from": 4,
+   "steps": [
+    [
+     "0",
+     "Sem IA",
+     "Autor"
+    ],
+    [
+     "1",
+     "Autocomplete e chat",
+     "Autor que consulta"
+    ],
+    [
+     "2",
+     "Agente supervisionado",
+     "Par, revisor linha a linha"
+    ],
+    [
+     "3",
+     "Contexto codificado",
+     "Revisor de diffs"
+    ],
+    [
+     "4",
+     "Trabalho em segundo plano",
+     "Gerente de tarefas"
+    ],
+    [
+     "5",
+     "Workflow e orquestração",
+     "Designer do processo"
+    ],
+    [
+     "6",
+     "Fábrica autônoma",
+     "Designer da verificação"
+    ]
+   ]
+  },
+  {
    "layout": "table",
    "title": "Uma escada em sete degraus",
    "columns": [
@@ -268,7 +311,7 @@
     {
      "title": "Como passar",
      "bullets": [
-      "Peça o plano antes do código",
+      "Pesquise e planeje antes de pedir código",
       "Aponte os arquivos e o teste que deve passar",
       "Modelo de fronteira só quando precisa"
      ]
@@ -304,7 +347,7 @@
      "agentsmd"
     ]
    ],
-   "desc": "As regras do time viram arquivos que o agente lê antes de agir, e os testes conferem o resultado."
+   "desc": "O repositório fica pronto para o agente[^factory-ready]: regras, docs e testes que ele lê e roda."
   },
   {
    "layout": "practice",
@@ -351,7 +394,7 @@
      "title": "Como passar",
      "bullets": [
       "`AGENTS.md` com o guia de APIs: nomes, erros, paginação, versão",
-      "Skills e MCP com a documentação interna",
+      "API para o agente: poucas ferramentas, erros que orientam[^tools-agents]",
       "Invista no _harness_, não no prompt[^codegen]"
      ]
     },
@@ -360,7 +403,7 @@
      "bullets": [
       "Lint e testes de contrato no CI",
       "Revisar o que a skill executa, não só a descrição",
-      "Erro repetido vira regra no arquivo"
+      "_Hooks_ rodam lint e testes a cada edição[^hooks]"
      ]
     }
    ],
@@ -439,14 +482,14 @@
     {
      "title": "Como passar",
      "bullets": [
-      "Spec com critério de aceite e fora de escopo",
+      "Spec com critério de aceite, como no `OpenSpec`[^openspec]",
       "Fronteira para planejar, modelo eficiente para executar"
      ]
     },
     {
      "title": "Como confiar",
      "bullets": [
-      "Teste que falha sem a mudança",
+      "PR com evidência: testes, prints, logs[^ramp-inspect]",
       "Leitura humana do que toca auth, dados e segredos[^aula08]",
       "Custo por PR entregue, não por pessoa"
      ]
@@ -461,7 +504,7 @@
    "bullets": [
     "`Claude Code` e `Codex` rodando no GitHub Actions",
     "`CodeRabbit` e o `Copilot` fazem a primeira revisão de PR",
-    "Yegge orquestra dezenas de agentes com o `Gas Town`[^yegge-gt]"
+    "Subagentes: um planeja, outro implementa, outro revisa[^subagents]"
    ],
    "shots": [
     [
@@ -603,6 +646,54 @@
    "big": true
   },
   {
+   "layout": "table",
+   "title": "Para continuar estudando[^cs146s]",
+   "number_col": true,
+   "columns": [
+    "Nível",
+    "Semanas do CS146S (Stanford)",
+    "Comece por"
+   ],
+   "widths": [
+    90,
+    454,
+    400
+   ],
+   "late_columns": 1,
+   "rows": [
+    [
+     "0–1",
+     "10: gateways de LLM, roteamento de modelos e custo",
+     "Enterprise MCP (Cloudflare)"
+    ],
+    [
+     "2",
+     "1–2: o agente por dentro, contexto e MCP",
+     "Lessons from Building Claude Code"
+    ],
+    [
+     "3",
+     "3–5: skills, `CLAUDE.md`, _hooks_, repositório pronto",
+     "Making Codebases Agent Ready"
+    ],
+    [
+     "4",
+     "8: agentes em segundo plano",
+     "Ramp, Stripe e Spotify"
+    ],
+    [
+     "5",
+     "6–7: revisão por agentes e segurança",
+     "Layered Code Review"
+    ],
+    [
+     "6",
+     "9: a fábrica de software",
+     "LangChain: Open-Source Software Factory"
+    ]
+   ]
+  },
+  {
    "layout": "folks"
   }
  ],
@@ -662,6 +753,13 @@
   "shapiro-orig": "https://www.danshapiro.com/blog/2026/01/the-five-levels-from-spicy-autocomplete-to-the-software-factory/",
   "fahz": "https://zup.com.br/cases/fahz-code-review-ia-generativa/",
   "sensedia": "https://www.sensedia.com/post/sensedia-advances-ai-gateway-giving-enterprises-control-in-the-agentic-era",
-  "jpm-llmsuite": "https://fortune.com/2024/07/26/jpmorgan-chatbot-llm-suite-chatgpt-ai-machine-learning-wall-street-banking-finance/"
+  "jpm-llmsuite": "https://fortune.com/2024/07/26/jpmorgan-chatbot-llm-suite-chatgpt-ai-machine-learning-wall-street-banking-finance/",
+  "tools-agents": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+  "hooks": "https://code.claude.com/docs/en/hooks",
+  "factory-ready": "https://factory.ai/news/agent-readiness",
+  "openspec": "https://github.com/Fission-AI/OpenSpec",
+  "ramp-inspect": "https://builders.ramp.com/post/why-we-built-our-background-agent",
+  "subagents": "https://code.claude.com/docs/en/sub-agents",
+  "cs146s": "https://themodernsoftware.dev/"
  }
 }
