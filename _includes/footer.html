@@ -1,19 +1,40 @@
-<div class="page__footer-follow">
-  <ul class="social-icons">
-    {% if site.data.ui-text[site.locale].follow_label %}
-      <li><strong>{{ site.data.ui-text[site.locale].follow_label }}</strong></li>
-    {% endif %}
+<div class="site-footer__grid">
+  <div>
+    <p class="site-footer__name">Gustavo Pinto</p>
+    <p class="site-footer__tagline">Professor at the Federal University of Pará and AI Staff Engineer at iFood. Research and practice on software engineering with LLMs.</p>
+  </div>
 
-    {% if site.footer.links %}
-      {% for link in site.footer.links %}
-        {% if link.label and link.url %}
-          <li><a href="{{ link.url }}" rel="nofollow noopener noreferrer"><i class="{{ link.icon | default: 'fas fa-link' }}" aria-hidden="true"></i> {{ link.label }}</a></li>
-        {% endif %}
-      {% endfor %}
-    {% endif %}
+  <div>
+    <h4>Services</h4>
+    <ul>
+      <li><a href="{{ '/talks/' | relative_url }}">Talks</a></li>
+      <li><a href="{{ '/services/' | relative_url }}">Training, consulting &amp; mentoring</a></li>
+      <li><a href="https://llmbootcamp.dev/">LLM4Devs bootcamps</a></li>
+      <li><a href="https://ml4se.substack.com/">ML4SE newsletter</a></li>
+    </ul>
+  </div>
 
-    <li><a href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ '/feed.xml' | relative_url }}{% endif %}"><i class="fas fa-fw fa-rss-square" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].feed_label | default: "Feed" }}</a></li>
-  </ul>
+  <div>
+    <h4>Academia</h4>
+    <ul>
+      <li><a href="{{ '/publications/' | relative_url }}">Publications</a></li>
+      <li><a href="{{ '/students/' | relative_url }}">Students</a></li>
+      <li><a href="{{ '/reading/' | relative_url }}">Reading</a></li>
+      <li><a href="{{ '/cv-of-failures/' | relative_url }}">CV of failures</a></li>
+      <li><a href="{{ '/misc/' | relative_url }}">Misc</a></li>
+    </ul>
+  </div>
+
+  <div>
+    <h4>Elsewhere</h4>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/ghlp/" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://scholar.google.com/citations?user=dOeggYMAAAAJ&amp;hl=en" rel="noopener">Google Scholar</a></li>
+      <li><a href="https://github.com/gustavopinto" rel="noopener">GitHub</a></li>
+      <li><a href="https://twitter.com/gustavopinto" rel="noopener">Twitter/X</a></li>
+      <li><a href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ '/feed.xml' | relative_url }}{% endif %}">RSS</a></li>
+    </ul>
+  </div>
 </div>
 
-<div class="page__footer-copyright">&copy; {{ site.time | date: '%Y' }} {{ site.name | default: site.title }}. {{ site.data.ui-text[site.locale].powered_by | default: "Powered by" }} <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/" rel="nofollow">Minimal Mistakes</a>.</div>
+<div class="site-footer__copy">&copy; {{ site.time | date: '%Y' }} Gustavo Pinto · mail<span style="display:none">ignorethis</span>@gustavopinto.org</div>

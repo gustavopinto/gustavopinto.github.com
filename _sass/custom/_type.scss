@@ -1,0 +1,27 @@
+// ==========================================================================
+// Type scale and palette — the ONLY sizes and colours used by custom styles.
+// rem-based so nested elements never compound (html sets 15/16/17px).
+// ==========================================================================
+
+// Display face (DM Sans) — titles and navigation
+$fs-display: 3.25rem;  // home hero title
+$fs-h1:      2.4rem;     // page titles
+$fs-h2:      1.6rem;     // section headings, big numbers
+$fs-h3:      1.2rem;   // sub-headings, card titles, sidebar name, footer name
+$fs-nav:     0.95rem;  // masthead links, footer column titles
+
+// Text face (Helvetica Neue)
+$fs-lead:    1.125rem; // intro paragraphs
+$fs-body:    1rem;     // all running text, lists, sidebar, buttons
+$fs-small:   0.875rem; // card text, captions, footer links, dates
+$fs-label:   0.75rem;  // uppercase eyebrows / meta labels
+
+// Palette (talk decks: burgundy + copper)
+$ink:         #2a2326;
+$muted:       #6b5f63;
+$copper:      #a24e2f;
+$copper-dark: #7a3520;
+$copper-soft: #f4e7e1;
+$burgundy:    #260912;
+$hairline:    #e7dfdb;
+$paper:       #ffffff;

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aula 4 &mdash; Banco de Dados II</title>
+  <title>Do texto à árvore &mdash; Banco de Dados II</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -181,7 +181,8 @@
     .phase .dates { font-size: 1.1rem; color: var(--secondary); margin-bottom: 0.6rem; }
     .phase ul { list-style: none; }
     .phase ul li { font-size: 1.1rem; color: var(--text); padding: 0.15rem 0 0.15rem 1.2rem; }
-    .phase ul li::before { content: '·'; position: absolute; left: 0; color: var(--accent); }
+    .phase ul li::before { content: '›'; position: absolute; left: 0; color: var(--accent); font-size: 1.1rem; line-height: inherit; }
+    .phase ul li { line-height: 1.5; }
     .key-dates { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem 2rem; width: 100%; }
     .key-date { display: flex; gap: 0.8rem; align-items: baseline; font-size: 1.25rem; }
     .key-date .kd-date { color: var(--accent); font-weight: 700; white-space: nowrap; min-width: 5rem; }
@@ -238,6 +239,66 @@
     .row-eval    td { background: rgba(251,191,36,0.18) !important; font-weight: 700; color: #78350f; }
     .row-project td { background: rgba(22,101,52,0.08) !important; }
 
+    /* ── Tree diagrams ── */
+    .arvore { width: 100%; height: auto; margin: 0.4rem 0 0.8rem; }
+    .arvore .nd     { fill: #fff; stroke: #64748b; stroke-width: 1.5; }
+    .arvore .nd-int { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 3; }
+    .arvore text    { font-family: 'Menlo', 'Courier New', monospace; font-size: 20px; text-anchor: middle; }
+    .arvore .k      { fill: #0f172a; font-weight: 700; }
+    .arvore .k-int  { fill: #64748b; }
+    .arvore .dado   { fill: #92400e; }
+    .arvore .aresta { stroke: #94a3b8; stroke-width: 1.5; }
+    .arvore .nd-cam { fill: #fff; stroke: #0369a1; stroke-width: 2.5; }
+    .arvore .caminho { stroke: #0369a1; stroke-width: 2.5; }
+    .arvore .nivel  { fill: #475569; font-size: 21px; text-anchor: end; font-family: -apple-system, system-ui, sans-serif; }
+    .arvore .cel-hl { fill: rgba(3,105,161,0.14); stroke: #0369a1; stroke-width: 2.5; }
+    .arvore .elo-hl { stroke: #0369a1; stroke-width: 3.5; }
+    .arvore .ann    { fill: #92400e; font-size: 20px; font-weight: 700; text-anchor: middle; font-family: -apple-system, system-ui, sans-serif; }
+    .cards-h .card { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: auto 1fr; column-gap: 1rem; padding: 1rem 1.3rem; }
+    .cards-h .card h3 { grid-column: 1 / -1; margin-bottom: 0.2rem; }
+    .cards-h .card .arvore { margin: 0; }
+    .cards-h .card p { align-self: center; }
+    .card h3 code   { font-size: 1.3rem; }
+    .arvore .cel-over { fill: rgba(146,64,14,0.14); stroke: #92400e; stroke-width: 2.5; stroke-dasharray: 5 3; }
+    .arvore .elo    { stroke: #0369a1; stroke-width: 2; }
+
+
+    /* ── Tokens ── */
+    .toks { display: flex; flex-wrap: wrap; gap: 0.55rem; width: 100%; }
+    .tok {
+      display: inline-flex; flex-direction: column; align-items: center; gap: 0.15rem;
+      background: #fff; border: 1.5px solid #cbd5e1; border-radius: 0.5rem;
+      padding: 0.35rem 0.75rem; font-family: 'Menlo', 'Courier New', monospace;
+      font-size: 1.35rem; font-weight: 700; color: var(--text);
+    }
+    .tok small {
+      font-family: -apple-system, system-ui, sans-serif; font-size: 0.8rem; font-weight: 600;
+      color: var(--secondary); text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .tok-pal { border-color: rgba(3,105,161,0.45); color: var(--accent); }
+    .tok-lit { border-color: rgba(146,64,14,0.45); color: var(--highlight); }
+    .tok-sim { color: var(--secondary); }
+    .tok-fim { border-style: dashed; color: var(--secondary); }
+    .tok-mal { background: rgba(185,28,28,0.08); border-color: #b91c1c; }
+    .tok-mal small { color: #b91c1c; }
+    .level-x { background: rgba(71,85,105,0.08); border: 1px solid rgba(71,85,105,0.25); }
+    pre .hl { color: #fbbf24; }
+    .slide pre { flex-shrink: 0; }
+    .tab-compacta td { padding: 0.3rem 0.9rem; }
+    .fluxo { display: flex; align-items: center; gap: 1rem; width: 100%; margin-top: 0.6rem; }
+    .etapa { background: #fff; border: 1px solid rgba(0,0,0,0.1); border-radius: var(--radius); padding: 1rem 1.1rem; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+    .etapa-rot { font-size: 0.95rem; font-weight: 700; color: var(--secondary); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.6rem; }
+    .etapa .toks { gap: 0.4rem; }
+    .etapa .tok { font-size: 1.1rem; padding: 0.3rem 0.55rem; }
+    .seta { display: flex; flex-direction: column; align-items: center; font-size: 2.4rem; color: var(--accent); line-height: 1; }
+    .seta small { font-size: 0.95rem; font-family: 'Menlo', monospace; margin-top: 0.3rem; }
+    .slide ul.compacto li .tab-compacta td { font-size: 1.05rem; }
+    .slide ul.compacto li { font-size: 1.3rem; padding: 0.25rem 0 0.25rem 2rem; }
+    .slide ul.compacto li::before { font-size: 1.4rem; }
+    .arvore .rot { fill: #475569; font-size: 17px; font-style: italic; font-family: -apple-system, system-ui, sans-serif; }
+    .arvore .lit { fill: #92400e; font-weight: 700; }
+    .arvore .buraco { fill: rgba(146,64,14,0.08); stroke: #92400e; stroke-width: 2.5; stroke-dasharray: 6 4; }
+
     /* ── Step indicator dots ── */
     #step-dots {
       position: fixed; bottom: 1.4rem; left: 50%; transform: translateX(-50%);
@@ -261,81 +322,489 @@
 <button class="nav-btn" id="btn-next">&rsaquo;</button>
 
 <div class="slides" id="slides">
-
   <div class="slide slide-cover">
     <span class="tag">Banco de Dados II &mdash; 2026.2</span>
-    <h1>Aula 4<br><span class="accent">Parser e catálogo</span></h1>
+    <h1>Módulo 4, parte 1<br><span class="accent">Do texto à árvore</span></h1>
     <div class="cover-meta">
       <span>&#128104;&#8205;&#127979; <strong>Prof. Gustavo Pinto</strong></span>
       <span>&#127963;&#65039; <strong>UFPA</strong></span>
-      <span>&#128197; <strong>15 de outubro de 2026</strong></span>
+      <span>&#128197; <strong>20 de outubro de 2026</strong></span>
       <span>&#128336; <strong>7h30 &ndash; 9h</strong></span>
     </div>
+  </div>
+
+  <div class="slide slide-content" data-steps="2">
+    <h2 style="font-size:2.3rem">Páginas, cache e árvore B+ estão prontos.<br>Quem já roda <code>SELECT * FROM aluno</code>?</h2>
+    <div class="step" data-step="1">
+      <p>Ninguém. Até aqui o <code>minidb</code> é uma biblioteca: quem chama <code>insere</code> e <code>le_pagina</code> é o código de teste de vocês, e não uma consulta.</p>
+    </div>
+    <div class="step" data-step="2">
+      <div class="definition" style="margin-top:1.4rem"><p>Hoje o <code>minidb</code> aprende a ler. Ao fim do M4, ele recebe SQL pela entrada padrão, responde, e o primeiro <code>SELECT</code> roda de verdade.</p></div>
+    </div>
+  </div>
+
+  <div class="slide slide-content">
+    <h2>A meta do M4</h2>
+    <pre style="font-size:1.15rem;margin-top:0">$ ./minidb dados.db
+<span class="cmd">CREATE TABLE aluno (id INT, matricula INT, nome CHAR(20));</span>
+OK
+<span class="cmd">INSERT INTO aluno VALUES (1, 20260001, 'Ana');</span>
+OK 1
+<span class="cmd">INSERT INTO aluno VALUES (2, 20260002, 'Bruno');</span>
+OK 1
+^D
+$ ./minidb dados.db                  <span class="cmt"># outro processo</span>
+<span class="cmd">SELECT * FROM aluno;</span>
+1|20260001|Ana
+2|20260002|Bruno
+(2 linhas)</pre>
+    <p style="font-size:1.45rem">O segundo processo não viu o <code>CREATE TABLE</code>. Ele sabe que <code>aluno</code> existe, e com quais colunas, porque leu isso do disco. É a demonstração 4 do <code>minidb 0.0</code>, consertada.</p>
   </div>
 
   <div class="slide slide-content">
     <h2>O caminho de uma consulta</h2>
     <div class="levels">
-      <div class="level level-v"><div class="level-icon">1</div><div class="level-text"><h4>Tokenizador</h4><p>Quebra o texto em palavras com significado: SELECT, identificador, número</p></div></div>
-      <div class="level level-c"><div class="level-icon">2</div><div class="level-text"><h4>Analisador sintático</h4><p>Monta a árvore, verificando se a ordem das palavras faz sentido</p></div></div>
-      <div class="level level-f"><div class="level-icon">3</div><div class="level-text"><h4>Análise semântica</h4><p>A tabela existe? A coluna existe? O tipo bate? Isso vem do catálogo</p></div></div>
+      <div class="level level-v"><div class="level-icon">1</div><div class="level-text"><h4>Tokenizador</h4><p>Quebra o texto em tokens: palavra reservada, nome, número, texto, símbolo</p></div></div>
+      <div class="level level-c"><div class="level-icon">2</div><div class="level-text"><h4>Parser</h4><p>Confere a ordem dos tokens contra a gramática e monta a árvore sintática</p></div></div>
+      <div class="level level-f"><div class="level-icon">3</div><div class="level-text"><h4>Análise semântica</h4><p>A tabela existe? A coluna existe? O tipo bate? Quem responde é o catálogo</p></div></div>
+      <div class="level level-x"><div class="level-icon">4</div><div class="level-text"><h4>Execução</h4><p>No M4, um <code>if</code> por comando, direto sobre a árvore. No M5, operadores</p></div></div>
+    </div>
+    <p style="font-size:1.4rem;margin-top:1rem">Hoje, as etapas 1 e 2. Na próxima aula, a 3 e a 4. Cada etapa tem o seu tipo de erro, e misturar as três primeiras é o defeito mais comum deste módulo.</p>
+  </div>
+
+  <div class="slide slide-content" data-steps="1">
+    <h2>Tokenizador</h2>
+    <p style="font-size:1.4rem;margin-bottom:0.6rem">O primeiro comando que o <code>minidb</code> vai ler na vida:</p>
+    <pre style="font-size:1.35rem;margin:0 0 1rem">CREATE TABLE aluno (id INT, matricula INT, nome CHAR(20));</pre>
+    <div class="toks"><span class="tok tok-pal">CREATE<small>palavra</small></span><span class="tok tok-pal">TABLE<small>palavra</small></span><span class="tok ">aluno<small>nome</small></span><span class="tok tok-sim">(<small>símbolo</small></span><span class="tok ">id<small>nome</small></span><span class="tok tok-pal">INT<small>palavra</small></span><span class="tok tok-sim">,<small>símbolo</small></span><span class="tok ">matricula<small>nome</small></span><span class="tok tok-pal">INT<small>palavra</small></span><span class="tok tok-sim">,<small>símbolo</small></span><span class="tok ">nome<small>nome</small></span><span class="tok tok-pal">CHAR<small>palavra</small></span><span class="tok tok-sim">(<small>símbolo</small></span><span class="tok tok-lit">20<small>número</small></span><span class="tok tok-sim">)<small>símbolo</small></span><span class="tok tok-sim">)<small>símbolo</small></span><span class="tok tok-sim">;<small>símbolo</small></span><span class="tok tok-fim">FIM<small>fim</small></span></div>
+    <div class="step" data-step="1">
+      <ul class="plain" style="margin-top:1rem">
+        <li>Espaço some, e palavra reservada vira maiúscula: <code>create</code> e <code>CREATE</code> dão o mesmo token</li>
+        <li>O token leva tipo e valor. O <code>20</code> já sai como número, e não como o texto <code>"20"</code></li>
+        <li>O tokenizador não sabe se a ordem faz sentido. <code>TABLE CREATE ( (</code> passa sem reclamar</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="slide slide-content" data-steps="8">
+    <h2>O tokenizador rodando à mão</h2>
+    <pre style="font-size:1.25rem;margin:0 0 0.6rem">nome CHAR(20),
+<span class="cmt">0    5    10 13</span></pre>
+    <table class="rel-table tab-compacta" style="font-size:1.05rem">
+      <tr><th style="width:5.5rem"><code>i</code></th><th style="width:5rem">vê</th><th>decide</th><th>emite</th></tr>
+      <tr class="step" data-step="1"><td>0</td><td><code>n</code></td><td>letra: lê <code>nome</code>, que não é reservada</td><td><code>(NOME, "nome")</code></td></tr>
+      <tr class="step" data-step="2"><td>4</td><td>espaço</td><td>pula</td><td>nada</td></tr>
+      <tr class="step" data-step="3"><td>5</td><td><code>C</code></td><td>letra: lê <code>CHAR</code>, que está na lista</td><td><code>(PALAVRA, "CHAR")</code></td></tr>
+      <tr class="step" data-step="4"><td>9</td><td><code>(</code></td><td>símbolo</td><td><code>(SIMBOLO, "(")</code></td></tr>
+      <tr class="step" data-step="5"><td>10</td><td><code>2</code></td><td>dígito: lê <code>20</code> e converte</td><td><code>(NUMERO, 20)</code></td></tr>
+      <tr class="step" data-step="6"><td>12, 13</td><td><code>)</code> <code>,</code></td><td>símbolo, símbolo</td><td><code>(SIMBOLO, ")")</code> <code>(SIMBOLO, ",")</code></td></tr>
+      <tr class="step" data-step="7"><td>14</td><td>fim</td><td>acabou o texto</td><td><code>(FIM, None)</code></td></tr>
+    </table>
+    <div class="step" data-step="8" style="width:100%">
+      <pre style="font-size:0.98rem;margin:0.7rem 0 0.4rem">[("NOME", "nome"), ("PALAVRA", "CHAR"), ("SIMBOLO", "("), ("NUMERO", 20),
+ ("SIMBOLO", ")"), ("SIMBOLO", ","), ("FIM", None)]</pre>
+      <p style="font-size:1.3rem">A saída é uma <strong>lista de pares, em ordem</strong>. A ordem importa e há repetição, por isso não é um dicionário. O dicionário só aparece no parser.</p>
+    </div>
+  </div>
+
+  <div class="slide slide-content" data-steps="2">
+    <h2>Do tokenizador ao parser</h2>
+    <div class="fluxo">
+      <div class="etapa">
+        <div class="etapa-rot">texto</div>
+        <pre style="font-size:1.2rem;margin:0">nome CHAR(20)</pre>
+      </div>
+      <div class="seta">&#8594;<small>tokeniza</small></div>
+      <div class="etapa step" data-step="1" style="flex:1">
+        <div class="etapa-rot">lista de tokens</div>
+        <div class="toks"><span class="tok ">nome<small>nome</small></span><span class="tok tok-pal">CHAR<small>palavra</small></span><span class="tok tok-sim">(<small>símbolo</small></span><span class="tok tok-lit">20<small>número</small></span><span class="tok tok-sim">)<small>símbolo</small></span><span class="tok tok-fim">FIM<small>fim</small></span></div>
+      </div>
+      <div class="seta step" data-step="2">&#8594;<small>parser</small></div>
+      <div class="etapa step" data-step="2">
+        <div class="etapa-rot">pedaço da árvore</div>
+        <pre style="font-size:1.2rem;margin:0">("nome", "CHAR", 20)</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide slide-content" data-steps="2">
+    <h2>Parser</h2>
+    <p style="font-size:1.35rem;margin-bottom:0.3rem">Os mesmos 13 tokens, em duas ordens. Só o primeiro é válido:</p>
+    <pre style="font-size:1.25rem;margin-top:0">CREATE TABLE aluno (id INT, nome CHAR(20))
+CREATE TABLE aluno (id INT nome, CHAR(20))</pre>
+    <div class="step" data-step="1">
+      <p style="font-size:1.3rem">O tokenizador olha um token de cada vez, sem lembrar o que veio antes. Para ele, os dois são iguais. Quem olha a <strong>ordem</strong> é o parser.</p>
+    </div>
+    <div class="step" data-step="2">
+      <div class="definition" style="margin:0.7rem 0 0.5rem;padding:0.9rem 1.6rem"><p style="font-size:1.5rem">O parser confere a ordem contra a gramática e monta a estrutura: que coluna tem que tipo, que valor pertence a que <code>WHERE</code>.</p></div>
     </div>
   </div>
 
   <div class="slide slide-content">
-    <h2>A gramática do minidb</h2>
-    <pre>comando  := create | insert | select
-create   := CREATE TABLE nome ( coluna+ )
-insert   := INSERT INTO nome VALUES ( valor+ )
-select   := SELECT lista FROM nome [ WHERE coluna = valor ]</pre>
-    <p style="font-size:1.5rem;margin-top:0.8rem">Só isso. Sem junção, sem <code>ORDER BY</code>, sem agregação, sem subconsulta. É o suficiente para o critério de pronto.</p>
-  </div>
-
-  <div class="slide slide-content">
-    <h2>O catálogo</h2>
-    <div class="definition"><p>Catálogo é o conjunto de tabelas em que o banco guarda a descrição das outras tabelas.</p></div>
-    <ul>
-      <li>Quais tabelas existem, com quais colunas, de quais tipos</li>
-      <li>Em que página começa cada tabela, e quais índices existem</li>
-      <li>Um banco de verdade guarda isso em tabelas comuns, consultáveis com SQL</li>
-      <li>No PostgreSQL: <code>pg_class</code>, <code>pg_attribute</code>, <code>pg_index</code></li>
+    <h2>A gramática do <code>minidb</code></h2>
+    <pre style="font-size:1.3rem">comando := ( create | insert | select ) [ ; ]
+create  := CREATE TABLE nome ( coluna { , coluna } )
+coluna  := nome INT  |  nome CHAR ( número )
+insert  := INSERT INTO nome VALUES ( valor { , valor } )
+select  := SELECT ( * | nome { , nome } ) FROM nome [ WHERE nome = valor ]
+valor   := número  |  texto</pre>
+    <ul class="plain" style="margin-top:0.6rem">
+      <li><code>[ ]</code> é opcional, <code>{ }</code> repete zero ou mais vezes, <code>|</code> é escolha</li>
+      <li>Sem junção, sem <code>ORDER BY</code>, sem agregação, sem subconsulta, sem <code>OR</code>. É o suficiente para o critério de pronto</li>
+      <li><code>CHAR(n)</code> ocupa sempre <code>n</code> bytes. O registro continua de tamanho fixo, como no M1</li>
     </ul>
   </div>
 
-  <div class="slide slide-content">
-    <h2>Injeção de SQL</h2>
-    <div class="question"><p>Por que concatenar string quebra, e parâmetro não?</p></div>
-    <pre><span class="cmt"># concatenação: o texto do usuário vira gramática</span>
-sql = "SELECT * FROM aluno WHERE nome = '" + nome + "'"
-<span class="cmt"># nome = "x' OR '1'='1"  &rarr;  a condição sempre é verdadeira</span>
+  <div class="slide slide-split" data-steps="2">
+    <h2>Como escrever um parser</h2>
+    <div class="split-body" style="margin-top:0">
+      <div class="split-left" style="flex:0 0 35rem">
+        <pre style="font-size:1rem;margin-top:0"><span class="cmt">regra</span>
+create := CREATE TABLE nome ( coluna { , coluna } )
 
-<span class="cmt"># parâmetro: o texto do usuário nunca passa pelo parser</span>
-cursor.execute("SELECT * FROM aluno WHERE nome = %s", (nome,))</pre>
+<span class="cmt">vira</span>
+função create():
+    espera CREATE
+    espera TABLE
+    tabela ← espera NOME
+    espera (
+    colunas ← [ coluna() ]
+    enquanto aceita ,
+        acrescenta coluna() em colunas
+    espera )
+    devolve {op: CREATE, tabela, colunas}</pre>
+      </div>
+      <div class="split-right" style="flex:1;justify-content:flex-start">
+        <ul class="plain compacto">
+          <li><span class="accent">1.</span> Uma função por regra da gramática</li>
+          <li class="step" data-step="1"><span class="accent">2.</span> Duas operações sobre a lista de tokens: <code>espera</code> consome o token ou dá erro de sintaxe; <code>aceita</code> consome só se casar</li>
+          <li class="step" data-step="1"><span class="accent">3.</span> Traduza a regra pedaço por pedaço: obrigatório vira <code>espera</code>, <code>[ ]</code> vira <code>se aceita</code>, <code>{ }</code> vira <code>enquanto aceita</code>, <code>|</code> vira <code>se/senão</code> olhando o próximo token</li>
+          <li class="step" data-step="2"><span class="accent">4.</span> Regra que cita outra regra chama a função dela: <code>create</code> chama <code>coluna</code></li>
+          <li class="step" data-step="2"><span class="accent">5.</span> Cada função devolve um pedaço da árvore. No fim, <code>espera FIM</code>: se sobrou token, é erro</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide slide-content">
+    <h2>A árvore sintática</h2>
+    <div class="split-body" style="align-items:center;margin-top:0">
+      <div class="split-left" style="flex:0 0 36rem">
+        <svg class="arvore" viewBox="0 0 700 315"><line class="aresta" x1="350" y1="54" x2="120" y2="130"/><text class="rot" x="220" y="84" text-anchor="end">tabela</text><line class="aresta" x1="350" y1="54" x2="460" y2="130"/><text class="rot" x="420" y="84" text-anchor="start">colunas</text><line class="aresta" x1="440" y1="174" x2="85" y2="230"/><line class="aresta" x1="440" y1="174" x2="330" y2="230"/><line class="aresta" x1="440" y1="174" x2="590" y2="230"/><rect class="nd-cam" x="280" y="10" width="140" height="44" rx="8"/><text class="k" x="350" y="39">CREATE</text><rect class="nd" x="60" y="130" width="120" height="44" rx="8"/><text class="k" x="120" y="159">aluno</text><rect class="nd-int" x="400" y="130" width="120" height="44" rx="8"/><text class="k-int" x="460" y="159">lista</text><rect class="nd" x="5" y="230" width="160" height="44" rx="8"/><text class="k" x="85" y="259">(id, INT, 4)</text><rect class="nd" x="205" y="230" width="250" height="44" rx="8"/><text class="k" x="330" y="259">(matricula, INT, 4)</text><rect class="nd" x="485" y="230" width="210" height="44" rx="8"/><text class="k" x="590" y="259">(nome, CHAR, 20)</text><text class="ann" x="432" y="39" style="text-anchor:start">&#8592; devolvido por create()</text><text class="ann" x="350" y="306">cada tupla: uma chamada a coluna()</text></svg>
+      </div>
+      <div class="split-right" style="flex:1;justify-content:flex-start">
+        <ul class="plain">
+          <li>Os tokens viraram estrutura: o parser sabe que <code>20</code> é o tamanho de <code>nome</code>, e não uma coluna</li>
+          <li><code>CREATE</code>, <code>TABLE</code>, parênteses e vírgulas somem. Serviram para o parser decidir, e acabou</li>
+        </ul>
+      </div>
+    </div>
+    <pre style="font-size:1.02rem">{"op": "CREATE", "tabela": "aluno",
+ "colunas": [("id", "INT", 4), ("matricula", "INT", 4), ("nome", "CHAR", 20)]}</pre>
+    <p style="font-size:1.3rem">A árvore é o que o parser devolve: cada função de regra monta o seu pedaço, e a de cima junta tudo. Em Python, um dicionário basta. Em C, uma <code>struct</code>.</p>
+  </div>
+
+  <div class="slide slide-content">
+    <h2>Gramática, parser e árvore</h2>
+    <div class="levels">
+      <div class="level level-v"><div class="level-text"><h4>Gramática: a especificação</h4><p>Diz o que o parser aceita</p></div></div>
+      <div class="level level-c"><div class="level-text"><h4>Parser: a função</h4><p>Recebe a lista de tokens, confere contra a gramática</p></div></div>
+      <div class="level level-f"><div class="level-text"><h4>Árvore sintática: o resultado</h4><p>O que a função devolve</p></div></div>
+    </div>
+  </div>
+
+  <div class="slide slide-content" data-steps="2">
+    <h2>De ponta a ponta</h2>
+    <pre style="font-size:1.4rem;margin:0 0 1rem">SELECT nome FROM aluno WHERE id = 42</pre>
+    <div class="step" data-step="1">
+      <p style="font-size:1.3rem;margin-bottom:0.5rem"><span class="accent">Tokenizador:</span> nove tokens, contando o <code>FIM</code></p>
+      <div class="toks"><span class="tok tok-pal">SELECT<small>palavra</small></span><span class="tok ">nome<small>nome</small></span><span class="tok tok-pal">FROM<small>palavra</small></span><span class="tok ">aluno<small>nome</small></span><span class="tok tok-pal">WHERE<small>palavra</small></span><span class="tok ">id<small>nome</small></span><span class="tok tok-sim">=<small>símbolo</small></span><span class="tok tok-lit">42<small>número</small></span><span class="tok tok-fim">FIM<small>fim</small></span></div>
+    </div>
+    <div class="step split-body" data-step="2" style="align-items:center;margin-top:1rem">
+      <div class="split-left" style="flex:0 0 27rem"><svg class="arvore" viewBox="0 0 640 285"><line class="aresta" x1="320" y1="54" x2="100" y2="130"/><text class="rot" x="190" y="84" text-anchor="end">colunas</text><line class="aresta" x1="320" y1="54" x2="320" y2="130"/><text class="rot" x="330" y="100" text-anchor="start">tabela</text><line class="aresta" x1="320" y1="54" x2="530" y2="130"/><text class="rot" x="445" y="84" text-anchor="start">where</text><line class="aresta" x1="530" y1="174" x2="470" y2="230"/><text class="rot" x="488" y="207" text-anchor="end">coluna</text><line class="aresta" x1="530" y1="174" x2="590" y2="230"/><text class="rot" x="572" y="207" text-anchor="start">valor</text><rect class="nd-cam" x="250" y="10" width="140" height="44" rx="8"/><text class="k" x="320" y="39">SELECT</text><rect class="nd" x="40" y="130" width="120" height="44" rx="8"/><text class="k" x="100" y="159">nome</text><rect class="nd" x="260" y="130" width="120" height="44" rx="8"/><text class="k" x="320" y="159">aluno</text><rect class="nd" x="495" y="130" width="70" height="44" rx="8"/><text class="k" x="530" y="159">=</text><rect class="nd" x="425" y="230" width="90" height="44" rx="8"/><text class="k" x="470" y="259">id</text><rect class="nd" x="550" y="230" width="80" height="44" rx="8"/><text class="k lit" x="590" y="259">42</text></svg></div>
+      <div class="split-right" style="flex:1;justify-content:flex-start">
+        <p style="font-size:1.4rem"><span class="accent">Parser:</span> o <code>42</code> virou o valor do <code>WHERE</code>, e <code>FROM</code> e <code>WHERE</code> sumiram. A próxima aula executa árvores assim, começando pelo <code>SELECT *</code>. O <code>WHERE</code> fica para o M5.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide slide-content">
+    <h2>Onde isso encaixa no <code>minidb</code> de vocês</h2>
+    <div class="cards" style="max-width:36rem">
+      <div class="card">
+        <h3>Até o M3: quem chama é o teste</h3>
+        <pre style="font-size:0.9rem;line-height:1.5">pager = Pager("dados.db")                <span class="cmt"># M1</span>
+cache = Cache(pager)                     <span class="cmt"># M2</span>
+
+<span class="hl">esquema = Esquema([("id", "INT", 4),
+                   ("matricula", "INT", 4)])</span>
+rid = insere(cache, primeira, esquema,
+             <span class="hl">[1, 20260001]</span>)</pre>
+        <p>O esquema e os valores estão escritos à mão no código.</p>
+      </div>
+    </div>
+    <p style="font-size:1.35rem;margin-top:0.8rem">A partir do M4, o esquema e os valores saem da árvore. Nada do que vocês escreveram é jogado fora: o parser só troca quem fornece os argumentos.</p>
+  </div>
+
+  <div class="slide slide-content" data-steps="1">
+    <h2>Da árvore às funções que vocês já têm</h2>
+    <table class="rel-table" style="font-size:1.15rem">
+      <tr><th>A árvore diz</th><th>O <code>minidb</code> chama</th><th>Módulo</th></tr>
+      <tr><td><code>"colunas": [("id", "INT", 4)]</code></td><td><code>Esquema(colunas)</code>, o mesmo do lab01b</td><td class="pk">M1</td></tr>
+      <tr><td><code>"valores": [1, 20260001]</code></td><td><code>esquema.serializa(valores)</code> e <code>insere</code></td><td class="pk">M1</td></tr>
+      <tr><td><code>"op": "SELECT"</code></td><td>percorrer os registros, como no lab01b</td><td class="pk">M1</td></tr>
+      <tr><td>por baixo de tudo</td><td><code>cache.fixa(n)</code> e <code>cache.solta(n)</code></td><td class="pk">M2</td></tr>
+      <tr><td><code>"where": ("id", 42)</code></td><td>busca na árvore B+</td><td class="pk">M3, ligada no M5</td></tr>
+      <tr class="step" data-step="1"><td><code>"tabela": "aluno"</code></td><td class="fk">em que página <code>aluno</code> começa? com quais colunas?</td><td class="fk">quinta</td></tr>
+    </table>
+    <div class="step" data-step="1">
+      <p style="font-size:1.35rem;margin-top:1rem">A árvore traz o nome da tabela, mas o nome sozinho não diz onde ela mora. Quem sabe isso é o <strong>catálogo</strong>, assunto da próxima aula.</p>
+    </div>
+  </div>
+
+  <div class="slide slide-content">
+    <h2>Exercício 1</h2>
+    <div class="question"><p><code>INSERT INTO aluno VALUES (3, 20260003, 'Carla');</code></p></div>
+    <ul class="plain">
+      <li><span class="accent">1.</span> Liste os tokens, com o tipo de cada um</li>
+      <li><span class="accent">2.</span> Desenhe a árvore que o parser monta</li>
+      <li><span class="accent">3.</span> Tire as aspas de <code>Carla</code>. O que muda nos tokens, e em que etapa o erro aparece?</li>
+    </ul>
+    <p style="font-size:1.4rem;margin-top:0.8rem">No <code>minidb 0.0</code>, <code>Carla</code> sem aspas funcionava. Por quê?</p>
+  </div>
+
+  <div class="slide slide-appendix" data-steps="2">
+    <span class="appendix-tag">Gabarito</span>
+    <h2>Gabarito do exercício 1</h2>
+    <div class="toks"><span class="tok tok-pal">INSERT<small>palavra</small></span><span class="tok tok-pal">INTO<small>palavra</small></span><span class="tok ">aluno<small>nome</small></span><span class="tok tok-pal">VALUES<small>palavra</small></span><span class="tok tok-sim">(<small>símbolo</small></span><span class="tok tok-lit">3<small>número</small></span><span class="tok tok-sim">,<small>símbolo</small></span><span class="tok tok-lit">20260003<small>número</small></span><span class="tok tok-sim">,<small>símbolo</small></span><span class="tok tok-lit">&#x27;Carla&#x27;<small>texto</small></span><span class="tok tok-sim">)<small>símbolo</small></span><span class="tok tok-sim">;<small>símbolo</small></span><span class="tok tok-fim">FIM<small>fim</small></span></div>
+    <div class="split-body step" data-step="1" style="align-items:center;margin-top:1rem">
+      <div class="split-left" style="flex:0 0 30rem"><svg class="arvore" viewBox="0 0 640 285"><line class="aresta" x1="320" y1="54" x2="110" y2="130"/><text class="rot" x="200" y="84" text-anchor="end">tabela</text><line class="aresta" x1="320" y1="54" x2="470" y2="130"/><text class="rot" x="410" y="84" text-anchor="start">valores</text><line class="aresta" x1="470" y1="174" x2="335" y2="230"/><line class="aresta" x1="470" y1="174" x2="450" y2="230"/><line class="aresta" x1="470" y1="174" x2="582" y2="230"/><rect class="nd-cam" x="250" y="10" width="140" height="44" rx="8"/><text class="k" x="320" y="39">INSERT</text><rect class="nd" x="50" y="130" width="120" height="44" rx="8"/><text class="k" x="110" y="159">aluno</text><rect class="nd-int" x="405" y="130" width="130" height="44" rx="8"/><text class="k-int" x="470" y="159">lista</text><rect class="nd" x="300" y="230" width="70" height="44" rx="8"/><text class="k lit" x="335" y="259">3</text><rect class="nd" x="385" y="230" width="130" height="44" rx="8"/><text class="k lit" x="450" y="259">20260003</text><rect class="nd" x="530" y="230" width="104" height="44" rx="8"/><text class="k lit" x="582" y="259">&#x27;Carla&#x27;</text></svg></div>
+      <div class="split-right" style="flex:1;justify-content:flex-start">
+        <p style="font-size:1.4rem"><code>aluno</code> e os três valores ficam. <code>INSERT</code>, <code>INTO</code>, <code>VALUES</code>, os parênteses, as vírgulas e o <code>;</code> somem.</p>
+      </div>
+    </div>
+    <div class="step" data-step="2">
+      <p style="font-size:1.4rem">Sem aspas, <code>Carla</code> vira um token <code>NOME</code>, e o parser diz <code>esperava valor, veio 'Carla'</code>. É erro de sintaxe. O <code>minidb 0.0</code> não tinha tokens: tudo era texto, e por isso nada era errado.</p>
+    </div>
   </div>
 
   <div class="slide slide-content">
     <h2>A lição do módulo</h2>
     <div class="definition"><p>O parser decide o que é comando e o que é dado. Concatenar string apaga essa fronteira, e é por isso que a injeção existe.</p></div>
     <p style="font-size:1.5rem;margin-top:0.8rem">Quem implementou um parser não esquece mais essa distinção. É o motivo de segurança ser ensinada aqui, e não numa aula separada.</p>
+    <p style="font-size:1.35rem;margin-top:0.8rem">Leitura obrigatória de três segundos: xkcd 327, <em>Exploits of a Mom</em>.</p>
+  </div>
+
+  <div class="slide slide-content">
+    <h2>Para ir além</h2>
+    <ul class="plain">
+      <li>Robert Nystrom, <em>Crafting Interpreters</em>, capítulos 4 e 6: tokenizador e descida recursiva, de graça em <code>craftinginterpreters.com</code></li>
+      <li>Sciore, <em>Database Design and Implementation</em>, capítulo 9: parsing</li>
+      <li>OWASP, <em>SQL Injection Prevention Cheat Sheet</em></li>
+    </ul>
   </div>
 
   <div class="slide slide-cover">
     <h1>Dúvidas?</h1>
-    <p style="font-size:2rem;margin-top:1.5rem">Próxima: laboratório do M4, tokenizador e parser. Antes disso, o exercício de hoje</p>
+    <p style="font-size:2rem;margin-top:1.5rem">Próxima aula: o catálogo, e o primeiro <code>SELECT *</code> de verdade. Antes disso, o exercício de hoje</p>
     <div class="cover-meta"><span>&#128231; <strong>gpinto@ufpa.br</strong></span></div>
   </div>
+
   <div class="slide slide-content">
-    <h2>Exercício de hoje</h2>
-    <div class="question"><p>Considere a consulta <code>SELECT nome FROM aluno WHERE id = 42</code>.</p></div>
+    <h2>Exercício 2</h2>
+    <div class="question"><p>Para trazer no papel à próxima aula.</p></div>
     <ul class="plain">
-      <li><span class='accent'>1.</span> Liste os tokens que o tokenizador produz, com o tipo de cada um</li>
-      <li><span class='accent'>2.</span> Desenhe a árvore sintática que a gramática do minidb monta para ela</li>
-      <li><span class='accent'>3.</span> Diga em qual etapa cada erro aparece, entre tokenizador, análise sintática e análise semântica: <code>WHERE id == 42</code>, <code>SELECT * FROM WHERE id = 42</code>, e <code>SELECT idade FROM aluno</code></li>
-      <li><span class='accent'>4.</span> Escreva a entrada de catálogo da tabela <code>aluno</code>, com o que o executor vai precisar consultar</li>
+      <li><span class="accent">1.</span> Em que etapa cada um falha, e com que mensagem: <code>SELECT nome FROM aluno WHERE id == 42</code>, <code>SELECT * FROM WHERE id = 42</code>, <code>SELECT idade FROM aluno</code> e <code>SELECT * FROM aluno WHERE nome = 'O'Brien'</code></li>
+      <li><span class="accent">2.</span> Um site monta <code>"SELECT * FROM aluno WHERE nome = '" + nome + "'"</code> e manda ao <code>minidb</code>, com <code>nome = x' OR '1'='1</code>. Liste os tokens. O que o <code>minidb</code> responde, e em que etapa? Ele está protegido?</li>
     </ul>
-    <p style="font-size:1.4rem;margin-top:0.8rem">O item 3 é a aula de segurança em forma de exercício: separar as três etapas é o que distingue comando de dado.</p>
+    <p style="font-size:1.4rem;margin-top:0.8rem">O item 2 não tem resposta de uma linha. Tragam o argumento.</p>
+  </div>
+
+  <div class="slide slide-appendix">
+    <span class="appendix-tag">Apêndice</span>
+    <h2>O tokenizador em código</h2>
+    <pre style="font-size:1rem;margin-top:0;line-height:1.45">def tokeniza(sql):
+    tokens, i = [], 0
+    while i &lt; len(sql):
+        c = sql[i]
+        if c.isspace(): i += 1
+        elif c.isalpha():                               <span class="cmt"># palavra reservada ou nome</span>
+            j = i
+            while j &lt; len(sql) and (sql[j].isalnum() or sql[j] == "_"): j += 1
+            p = sql[i:j]
+            tokens.append(("PALAVRA", p.upper()) if p.upper() in PALAVRAS else ("NOME", p))
+            i = j
+        elif c.isdigit(): ...                           <span class="cmt"># mesmo laço, com isdigit</span>
+        elif c == "'":                                  <span class="cmt"># texto vai até a próxima aspa</span>
+            j = sql.find("'", i + 1)
+            if j &lt; 0: raise ErroLexico(f"aspas sem fechamento na posição {i}")
+            tokens.append(("TEXTO", sql[i + 1:j]))
+            i = j + 1
+        elif c in "(),;*=":
+            tokens.append(("SIMBOLO", c)); i += 1
+        else: raise ErroLexico(f"caractere inesperado {c!r} na posição {i}")
+    return tokens + [("FIM", None)]</pre>
+  </div>
+
+  <div class="slide slide-appendix" data-steps="1">
+    <span class="appendix-tag">Apêndice</span>
+    <h2>Descida recursiva: uma função por regra</h2>
+    <div class="split-body">
+      <div class="split-left" style="flex:0 0 37rem">
+        <pre style="font-size:0.92rem;margin-top:0;line-height:1.42">def create(self):
+    self.espera("PALAVRA", "CREATE")
+    self.espera("PALAVRA", "TABLE")
+    tabela = self.espera("NOME")
+    self.espera("SIMBOLO", "(")
+    colunas = [self.coluna()]
+    while self.aceita("SIMBOLO", ","):
+        colunas.append(self.coluna())
+    self.espera("SIMBOLO", ")")
+    return {"op": "CREATE", "tabela": tabela, "colunas": colunas}
+
+def coluna(self):
+    nome = self.espera("NOME")
+    if self.aceita("PALAVRA", "INT"):
+        return (nome, "INT", 4)
+    self.espera("PALAVRA", "CHAR")
+    self.espera("SIMBOLO", "(")
+    n = self.espera("NUMERO")
+    self.espera("SIMBOLO", ")")
+    return (nome, "CHAR", n)</pre>
+      </div>
+      <div class="split-right" style="flex:1;justify-content:flex-start">
+        <ul class="plain">
+          <li>Palavra obrigatória vira <code>espera</code></li>
+          <li><code>|</code> e <code>[ ]</code> viram <code>if</code></li>
+          <li><code>{ }</code> vira <code>while</code></li>
+          <li>Regra que chama regra vira chamada de função: <code>create</code> chama <code>coluna</code></li>
+        </ul>
+      </div>
+    </div>
+    <div class="step" data-step="1">
+      <p style="font-size:1.35rem"><code>espera</code> consome o token ou levanta erro de sintaxe. <code>aceita</code> consome só se casar, e diz se casou. As duas estão no próximo slide, e o <code>select</code> logo depois.</p>
+    </div>
+  </div>
+
+  <div class="slide slide-appendix">
+    <span class="appendix-tag">Apêndice</span>
+    <h2>O esqueleto do M4: o parser</h2>
+    <pre style="font-size:0.95rem;margin-top:0;line-height:1.4">class Parser:
+    def __init__(self, tokens):
+        self.tokens, self.i = tokens, 0
+    def olha(self):
+        return self.tokens[self.i]
+    def aceita(self, tipo, valor):
+        if self.tokens[self.i] == (tipo, valor):
+            self.i += 1
+            return True
+        return False
+    def espera(self, tipo, valor=None):
+        t, v = self.tokens[self.i]
+        if t != tipo or (valor is not None and v != valor):
+            raise ErroSintatico(f"esperava {valor or tipo}, veio {v!r}")
+        self.i += 1
+        return v
+    def valor(self):
+        t, v = self.olha()
+        if t in ("NUMERO", "TEXTO"):
+            self.i += 1
+            return v
+        raise ErroSintatico(f"esperava valor, veio {v!r}")</pre>
+  </div>
+
+  <div class="slide slide-appendix">
+    <span class="appendix-tag">Apêndice</span>
+    <h2>O esqueleto do M4: o comando</h2>
+    <pre style="font-size:1.02rem;margin-top:0;line-height:1.5">def comando(self):
+    _, v = self.olha()
+    if v == "CREATE":   arvore = self.create()
+    elif v == "INSERT": arvore = self.insert()     <span class="cmt"># mesmo molde do create, com valor</span>
+    elif v == "SELECT": arvore = self.select()
+    else: raise ErroSintatico(f"comando desconhecido {v!r}")
+    self.aceita("SIMBOLO", ";")
+    self.espera("FIM")                            <span class="cmt"># sobrou token? é erro</span>
+    return arvore
+
+def analisa(sql):                                 <span class="cmt"># o que o resto do minidb chama</span>
+    return Parser(tokeniza(sql)).comando()</pre>
+  </div>
+
+  <div class="slide slide-appendix">
+    <span class="appendix-tag">Apêndice</span>
+    <h2>O esqueleto do M4: o <code>SELECT</code></h2>
+    <pre style="font-size:1rem;margin-top:0;line-height:1.45">def select(self):
+    self.espera("PALAVRA", "SELECT")
+    if self.aceita("SIMBOLO", "*"):
+        colunas = ["*"]
+    else:
+        colunas = [self.espera("NOME")]
+        while self.aceita("SIMBOLO", ","):
+            colunas.append(self.espera("NOME"))
+    self.espera("PALAVRA", "FROM")
+    tabela = self.espera("NOME")
+    where = None
+    if self.aceita("PALAVRA", "WHERE"):
+        coluna = self.espera("NOME")
+        self.espera("SIMBOLO", "=")
+        where = (coluna, self.valor())
+    return {"op": "SELECT", "colunas": colunas, "tabela": tabela, "where": where}</pre>
+    <p style="font-size:1.25rem">O parser já aceita o <code>WHERE</code>. Quem vai executá-lo é o M5.</p>
+  </div>
+
+  <div class="slide slide-appendix">
+    <span class="appendix-tag">Apêndice</span>
+    <h2>O esqueleto do M4: o <code>INSERT</code></h2>
+    <pre style="font-size:1.05rem;margin-top:0;line-height:1.5">def insert(self):
+    self.espera("PALAVRA", "INSERT")
+    self.espera("PALAVRA", "INTO")
+    tabela = self.espera("NOME")
+    self.espera("PALAVRA", "VALUES")
+    self.espera("SIMBOLO", "(")
+    valores = [self.valor()]
+    while self.aceita("SIMBOLO", ","):
+        valores.append(self.valor())
+    self.espera("SIMBOLO", ")")
+    return {"op": "INSERT", "tabela": tabela, "valores": valores}</pre>
+    <p style="font-size:1.3rem">O mesmo molde do <code>create</code>, com <code>valor</code> no lugar de <code>coluna</code>. O parser não confere se o valor bate com o tipo da coluna: isso é semântica, e precisa do catálogo.</p>
+  </div>
+
+  <div class="slide slide-appendix">
+    <span class="appendix-tag">Apêndice</span>
+    <h2>O programa: o laço principal</h2>
+    <pre style="font-size:1.1rem;margin-top:0;line-height:1.55">import sys
+
+def executa(sql, catalogo, cache):
+    arvore = analisa(sql)                    <span class="cmt"># M4, hoje</span>
+    ...                                      <span class="cmt"># M4, parte 2: catálogo, M1 e M2</span>
+
+pager = Pager(sys.argv[1])                   <span class="cmt"># M1</span>
+cache = Cache(pager)                         <span class="cmt"># M2</span>
+catalogo = Catalogo(cache)                   <span class="cmt"># M4, parte 2</span>
+
+for linha in sys.stdin:
+    if linha.strip():
+        print(executa(linha, catalogo, cache))
+
+cache.descarrega()                           <span class="cmt"># M2: páginas sujas vão para o disco</span></pre>
+    <p style="font-size:1.3rem">É isso que transforma a biblioteca do M1 ao M3 num programa que lê SQL da entrada padrão.</p>
+  </div>
+
+  <div class="slide slide-appendix">
+    <span class="appendix-tag">Apêndice</span>
+    <h2>Injeção de SQL em código</h2>
+    <pre style="font-size:1.1rem;margin-top:0;line-height:1.55"><span class="cmt"># concatenação: o texto do usuário vira gramática</span>
+sql = "SELECT * FROM aluno WHERE nome = '" + nome + "'"
+banco.execute(sql)
+<span class="cmt"># nome = x' OR '1'='1    →  devolve a tabela inteira</span>
+
+<span class="cmt"># parâmetro: a consulta é analisada antes, e o valor entra depois</span>
+banco.execute("SELECT * FROM aluno WHERE nome = ?", (nome,))
+<span class="cmt"># nome = x' OR '1'='1    →  devolve nada</span></pre>
+    <p style="font-size:1.3rem">Para rodar: <code>python3 injecao.py</code>, em <code>/assets/code/bd2-2026/</code>. Só precisa do Python. Tente também <code>python3 injecao.py "x' UNION SELECT 0, sql, 0 FROM sqlite_schema --"</code>.</p>
   </div>
 </div>
+
 
 <script>
   const slides   = Array.from(document.querySelectorAll('.slide'));

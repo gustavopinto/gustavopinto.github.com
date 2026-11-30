@@ -1,0 +1,14 @@
+<div class="talk-grid">
+  {% for talk in site.data.talks %}
+  {% if talk.url %}<a class="talk-card" href="{{ talk.url | relative_url }}">{% else %}<div class="talk-card talk-card--static">{% endif %}
+    <div class="talk-card__thumb">
+      <img src="{{ talk.thumb | relative_url }}" alt="First slide of “{{ talk.title }}”" loading="lazy">
+    </div>
+    <div class="talk-card__body">
+      <p class="talk-card__meta">{{ talk.venue }}</p>
+      <h3>{{ talk.title }}</h3>
+      <p>{{ talk.summary }}</p>
+    </div>
+  {% if talk.url %}</a>{% else %}</div>{% endif %}
+  {% endfor %}
+</div>

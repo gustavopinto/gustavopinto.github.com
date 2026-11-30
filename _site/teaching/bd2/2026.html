@@ -10,7 +10,7 @@
     <meta charset="utf-8">
 
 <!-- begin _includes/seo.html --><title>Banco de Dados II - Gustavo Pinto</title>
-<meta name="description" content="Soft Eng Professor and Researcher ">
+<meta name="description" content="Professor and AI Staff Engineer working on software engineering with LLMs ">
 
 
   <meta name="author" content="Gustavo Pinto">
@@ -23,7 +23,7 @@
 <meta property="og:url" content="http://localhost:4000/teaching/bd2/2026">
 
 
-  <meta property="og:description" content="Soft Eng Professor and Researcher ">
+  <meta property="og:description" content="Professor and AI Staff Engineer working on software engineering with LLMs ">
 
 
 
@@ -31,7 +31,7 @@
 
   <meta name="twitter:site" content="@gustavopinto">
   <meta name="twitter:title" content="Banco de Dados II">
-  <meta name="twitter:description" content="Soft Eng Professor and Researcher ">
+  <meta name="twitter:description" content="Professor and AI Staff Engineer working on software engineering with LLMs ">
   <meta name="twitter:url" content="http://localhost:4000/teaching/bd2/2026">
 
   
@@ -107,9 +107,9 @@
 
 
     <!-- start custom head snippets -->
-
-<!-- insert favicons. use https://realfavicongenerator.net/ -->
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600;9..40,700&display=swap">
 <!-- end custom head snippets -->
 
   </head>
@@ -140,17 +140,17 @@
           
         </a>
         <ul class="visible-links"><li class="masthead__menu-item">
+              <a href="/talks/">Talks</a>
+            </li><li class="masthead__menu-item">
+              <a href="/services/">Services</a>
+            </li><li class="masthead__menu-item">
               <a href="/publications/">Publications</a>
             </li><li class="masthead__menu-item">
               <a href="/blog/">Blog</a>
             </li><li class="masthead__menu-item">
-              <a href="/students/">Students</a>
-            </li><li class="masthead__menu-item">
               <a href="/teaching/">Teaching</a>
             </li><li class="masthead__menu-item">
-              <a href="/reading/">Reading</a>
-            </li><li class="masthead__menu-item">
-              <a href="/misc/">Misc</a>
+              <a href="/students/">Students</a>
             </li><li class="masthead__menu-item">
               <a href="/about/">About</a>
             </li></ul>
@@ -189,7 +189,7 @@
   
     <div class="author__avatar">
       
-        <img src="/lost+found/ghlp4.png" alt="Gustavo Pinto" itemprop="image">
+        <img src="/images/ghlp-portrait.jpg" alt="Gustavo Pinto" itemprop="image">
       
     </div>
   
@@ -200,7 +200,7 @@
     
     
       <div class="author__bio" itemprop="description">
-        <p>Professor &amp; Researcher</p>
+        <p>Professor at UFPA · AI Staff Engineer at iFood. Software engineering with LLMs.</p>
 
       </div>
     
@@ -218,19 +218,27 @@
       
         
           
-            <li><a href="https://gustavopinto.org" rel="nofollow noopener noreferrer"><i class="fas fa-fw fa-link" aria-hidden="true"></i><span class="label">Website</span></a></li>
+            <li><a href="/talks/" rel="nofollow noopener noreferrer"><i class="fas fa-fw fa-microphone" aria-hidden="true"></i><span class="label">Talks</span></a></li>
           
         
           
-            <li><a href="https://twitter.com/gustavopinto" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-twitter-square" aria-hidden="true"></i><span class="label">Twitter</span></a></li>
+            <li><a href="/services/" rel="nofollow noopener noreferrer"><i class="fas fa-fw fa-briefcase" aria-hidden="true"></i><span class="label">Services</span></a></li>
           
         
+          
+            <li><a href="https://www.linkedin.com/in/ghlp/" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-linkedin" aria-hidden="true"></i><span class="label">LinkedIn</span></a></li>
+          
+        
+          
+            <li><a href="https://scholar.google.com/citations?user=dOeggYMAAAAJ&hl=en" rel="nofollow noopener noreferrer"><i class="fas fa-fw fa-graduation-cap" aria-hidden="true"></i><span class="label">Google Scholar</span></a></li>
           
         
           
             <li><a href="https://github.com/gustavopinto" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i><span class="label">GitHub</span></a></li>
           
         
+          
+            <li><a href="https://twitter.com/gustavopinto" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-twitter-square" aria-hidden="true"></i><span class="label">Twitter/X</span></a></li>
           
         
       
@@ -329,50 +337,28 @@
 
 <h2 id="objetivo">Objetivo</h2>
 
-<p>Construir um sistema gerenciador de banco de dados do zero, pequeno mas funcional, para entender por dentro o que acontece entre o momento em que você escreve uma consulta e o momento em que o resultado volta.</p>
-
-<p>Em Banco de Dados I aprendemos a escrever SQL. Aqui escrevemos o programa que executa o SQL.</p>
+<p>Construir do zero um sistema gerenciador de banco de dados pequeno, mas funcional. Em Banco de Dados I aprendemos a escrever SQL. Aqui escrevemos o programa que executa o SQL.</p>
 
 <h2 id="ementa">Ementa</h2>
 
 <p>Revisão dos conceitos básicos de bancos de dados. Aspectos operacionais em sistemas de banco de dados: armazenamento e indexação, processamento e otimização de consultas, controle de concorrência, recuperação de falhas, segurança e integridade. Bancos de dados não convencionais.</p>
 
-<h2 id="o-critério-de-pronto">O critério de pronto</h2>
+<h2 id="as-duas-partes">As duas partes</h2>
 
-<p>Devemos construir um  <code class="language-plaintext highlighter-rouge">minidb</code>, em que podemos executar um <code class="language-plaintext highlighter-rouge">SELECT</code> com <code class="language-plaintext highlighter-rouge">WHERE</code>, dentro de uma transação que volta ao ar consistente depois de levar um <code class="language-plaintext highlighter-rouge">kill -9</code> no meio do commit. Sacou? :)</p>
-
-<h2 id="os-sete-módulos">Os sete módulos</h2>
-
-<p>Cada módulo tem uma aula teórica e duas aulas de laboratório. São sete módulos, e cada um adiciona uma peça ao <code class="language-plaintext highlighter-rouge">minidb</code>:</p>
+<p><strong>Parte 1, de 03/09 a 03/11: quatro módulos.</strong> Cada módulo adiciona uma peça ao <code class="language-plaintext highlighter-rouge">minidb</code>:</p>
 
 <ol>
   <li><strong>Página e arquivo de dados.</strong> Registros de tamanho fixo em páginas de tamanho fixo.</li>
-  <li><strong>Cache de páginas.</strong> Páginas em memória, marcação de página suja, escrita no disco.</li>
+  <li><strong>Cache de páginas.</strong> Páginas em memória, página suja, escrita no disco.</li>
   <li><strong>Árvore B+.</strong> Busca e inserção com divisão de nó.</li>
-  <li><strong>Parser e catálogo.</strong> <code class="language-plaintext highlighter-rouge">CREATE TABLE</code>, <code class="language-plaintext highlighter-rouge">INSERT</code> e <code class="language-plaintext highlighter-rouge">SELECT</code> com <code class="language-plaintext highlighter-rouge">WHERE</code> de igualdade.</li>
-  <li><strong>Executor.</strong> Modelo iterador, varredura sequencial, varredura por índice e filtro.</li>
-  <li><strong>Transações.</strong> <code class="language-plaintext highlighter-rouge">BEGIN</code>, <code class="language-plaintext highlighter-rouge">COMMIT</code>, <code class="language-plaintext highlighter-rouge">ROLLBACK</code> e log com valor antes e depois.</li>
-  <li><strong>Recuperação.</strong> Log de escrita antecipada, e refazer e desfazer na partida.</li>
+  <li><strong>Tokenizador, parser e catálogo.</strong> <code class="language-plaintext highlighter-rouge">CREATE TABLE</code>, <code class="language-plaintext highlighter-rouge">INSERT</code> e <code class="language-plaintext highlighter-rouge">SELECT *</code> de ponta a ponta, com o catálogo em disco.</li>
 </ol>
 
-<h2 id="o-que-não-implementamos">O que não implementamos</h2>
-
-<ul>
-  <li><strong>Remoção na árvore B+.</strong> Fusão e redistribuição de nós é a parte mais difícil da estrutura, e o critério de pronto só precisa de busca e inserção.</li>
-  <li><strong>Registros de tamanho variável.</strong> Nada de página com diretório de slots, campo <code class="language-plaintext highlighter-rouge">VARCHAR</code> de tamanho livre ou mapa de nulos. Tudo tem tamanho fixo.</li>
-  <li><strong>Junções e ordenação.</strong> Sem <code class="language-plaintext highlighter-rouge">JOIN</code>, sem <code class="language-plaintext highlighter-rouge">ORDER BY</code>, sem agregação. Uma tabela por consulta.</li>
-  <li><strong>Otimizador.</strong> A escolha entre índice e varredura é uma regra de três linhas, não um modelo de custo.</li>
-  <li><strong>Concorrência.</strong> O <code class="language-plaintext highlighter-rouge">minidb</code> atende uma sessão por vez. Sem bloqueios, sem níveis de isolamento, sem deadlock.</li>
-  <li><strong>Checkpoint e ARIES completo.</strong> A recuperação lê o log inteiro desde o começo, sem número de sequência nem registro de compensação.</li>
-</ul>
-
-<p>Nada disso vira aula minha. Concorrência, segurança e bancos não convencionais são exigências da ementa, e são cobertos pelos seminários de novembro, em que cada dupla estuda um desses temas e apresenta para a turma.</p>
+<p><strong>Parte 2, de 05/11 a 03/12: um tópico por dupla.</strong> Em 05/11 apresento uma implementação de referência, e cada dupla escolhe um dos dez tópicos abaixo, partindo do próprio <code class="language-plaintext highlighter-rouge">minidb</code> ou da referência.</p>
 
 <h2 id="como-a-disciplina-funciona">Como a disciplina funciona</h2>
 
-<p><strong>A linguagem é escolha de vocês.</strong> C, Python, Go, Rust, Java, o que preferirem. Eu forneço o contrato, e não é código. Qualquer linguagem que leia da entrada padrão e escreva na saída padrão passa nos mesmos testes.</p>
-
-<p>O protocolo é o mais simples possível. O <code class="language-plaintext highlighter-rouge">minidb</code> recebe comandos SQL, um por linha, e imprime o resultado em formato definido:</p>
+<p><strong>A linguagem é escolha de vocês</strong>, e não muda depois da primeira semana. O contrato é o protocolo: o <code class="language-plaintext highlighter-rouge">minidb</code> lê comandos SQL da entrada padrão, um por linha, e imprime o resultado em formato definido.</p>
 
 <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>$ ./minidb dados.db &lt; consultas.sql
 CREATE TABLE aluno (id INT, matricula INT);
@@ -384,22 +370,12 @@ SELECT * FROM aluno WHERE id = 1;
 (1 linha)
 </code></pre></div></div>
 
-<p><strong>Escolham a linguagem na primeira semana, e não mudem depois.</strong> C ensina mais sobre memória e disco, e custa perto do dobro do tempo. Python some do caminho e deixa vocês pensarem em estrutura. Não estamos competindo em desempenho com o PostgreSQL, então a escolha é sobre o que vocês querem aprender, não sobre velocidade.</p>
-
-<h2 id="repositório-e-registro-de-avanços">Repositório e registro de avanços</h2>
-
-<p>Cada dupla deve manter um repositório público, no <a href="https://github.com">GitHub</a> criado na primeira semana e usado do começo ao fim.</p>
-
-<p>O repositório precisa mostrar o processo. Commits pequenos e frequentes. Um repositório com sete commits gigantes, um por módulo, na véspera de cada prazo, conta a história de <strong>um trabalho que não aconteceu</strong>.</p>
-
-<p>Cada módulo entra por pull request e traz um <code class="language-plaintext highlighter-rouge">NOTES.md</code> com um parágrafo sobre a decisão de projeto mais difícil daquele módulo. É esse parágrafo, somado ao histórico, que eu leio antes da defesa oral.</p>
-
-<p>Nenhuma biblioteca de banco de dados é permitida dentro do <code class="language-plaintext highlighter-rouge">minidb</code>, pelo motivo óbvio.</p>
+<p>Cada dupla mantém um repositório público no <a href="https://github.com">GitHub</a>, com commits pequenos e frequentes. Cada módulo entra por pull request com um <code class="language-plaintext highlighter-rouge">NOTES.md</code> de um parágrafo sobre a decisão de projeto mais difícil. Nenhuma biblioteca de banco de dados é permitida dentro do <code class="language-plaintext highlighter-rouge">minidb</code>.</p>
 
 <h2 id="bibliografia">Bibliografia</h2>
 
 <ul>
-  <li>SCIORE, E. <em>Database Design and Implementation: Second Edition</em>. Springer, 2020. Referência principal, porque constrói um SGBD inteiro.</li>
+  <li>SCIORE, E. <em>Database Design and Implementation: Second Edition</em>. Springer, 2020. Referência principal.</li>
   <li>ELMASRI, R.; NAVATHE, S. B. <em>Sistemas de Banco de Dados</em>. 7ª edição. Pearson, 2018.</li>
   <li>PETROV, A. <em>Database Internals</em>. O’Reilly, 2019.</li>
 </ul>
@@ -410,49 +386,94 @@ SELECT * FROM aluno WHERE id = 1;
   <li><a href="https://15445.courses.cs.cmu.edu/">CMU 15-445, Intro to Database Systems</a>, aulas em vídeo abertas</li>
   <li><a href="https://cstack.github.io/db_tutorial/"><em>Let’s Build a Simple Database</em></a>, um clone do SQLite construído em C, passo a passo</li>
   <li><a href="https://cacm.acm.org/magazines/2018/8/229762-algorithms-behind-modern-storage-systems/fulltext"><em>Algorithms Behind Modern Storage Systems</em></a>, CACM</li>
-  <li><a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/tr-95-51.pdf"><em>A Critique of ANSI SQL Isolation Levels</em></a>, para a aula de concorrência</li>
+  <li><a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/tr-95-51.pdf"><em>A Critique of ANSI SQL Isolation Levels</em></a></li>
 </ul>
 
 <h2 id="avaliação">Avaliação</h2>
 
 <ol>
-  <li>Módulos M1 a M7: 70 pontos</li>
-  <li>Defesa oral individual do código: 20 pontos</li>
-  <li>Seminário: 10 pontos</li>
+  <li>Avaliação 1, módulos M1 a M4: 30 pontos</li>
+  <li>Avaliação 2, implementação e apresentação de um tópico: 70 pontos</li>
 </ol>
 
-<h2 id="módulos-70-pontos">Módulos (70 pontos)</h2>
+<p>Não haverá outras avaliações na disciplina.</p>
 
-<p>Entrega por pull request no fork da dupla, até as 23h59 da data indicada. Cada um dos sete módulos vale 10 pontos.</p>
+<h2 id="avaliação-1-módulos-m1-a-m4-30-pontos">Avaliação 1: módulos M1 a M4 (30 pontos)</h2>
 
-<p>A nota de cada módulo se divide em: metade pelos testes de aceitação que passam, um terço pela qualidade do código e do histórico de commits, e o restante pelo <code class="language-plaintext highlighter-rouge">NOTES.md</code>.</p>
+<p>Pull request até as 23h59 de 03/11, 7,5 pontos por módulo: metade pelos testes de aceitação, um terço pela qualidade do código e do histórico de commits, e o restante pelo <code class="language-plaintext highlighter-rouge">NOTES.md</code>. Módulo entregue depois de 05/11, quando a referência fica pública, não recebe pontos.</p>
 
-<p>Módulo entregue depois da publicação da implementação de referência não recebe pontos, porque a referência já está pública.</p>
+<h2 id="avaliação-2-o-tópico-70-pontos">Avaliação 2: o tópico (70 pontos)</h2>
 
-<h2 id="defesa-oral-individual-20-pontos">Defesa oral individual (20 pontos)</h2>
+<p>Cada dupla escolhe um tópico em 05/11, no máximo duas duplas por tópico:</p>
 
-<p>Em 03/12 e 10/12, cada aluno explica sozinho um trecho do <code class="language-plaintext highlighter-rouge">minidb</code> da própria dupla, escolhido por mim na hora. Em dupla de implementação é comum um escrever e o outro assistir. Aqui é cada um por sí :)</p>
-
-<h2 id="seminário-10-pontos">Seminário (10 pontos)</h2>
-
-<p>Nos dias 26/11 e 01/12, cada dupla apresenta um dos temas que o <code class="language-plaintext highlighter-rouge">minidb</code> não implementa. São dez minutos de apresentação e três de perguntas, sem relatório escrito. A entrega é a apresentação mais uma página de referências consultadas.</p>
-
-<p>Os temas são sorteados em 10/11, um por dupla:</p>
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Tópico</th>
+      <th>O que o <code class="language-plaintext highlighter-rouge">minidb</code> passa a fazer</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>Executor e filtro</td>
+      <td><code class="language-plaintext highlighter-rouge">WHERE</code> com modelo iterador, varredura sequencial e varredura por índice</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Transações</td>
+      <td><code class="language-plaintext highlighter-rouge">BEGIN</code>, <code class="language-plaintext highlighter-rouge">COMMIT</code> e <code class="language-plaintext highlighter-rouge">ROLLBACK</code> com log de valor antes e depois</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Recuperação</td>
+      <td>Log de escrita antecipada; volta consistente depois de um <code class="language-plaintext highlighter-rouge">kill -9</code> no meio do commit</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Remoção e atualização</td>
+      <td><code class="language-plaintext highlighter-rouge">DELETE</code> e <code class="language-plaintext highlighter-rouge">UPDATE</code>, com fusão e redistribuição de nós na árvore B+</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Junções</td>
+      <td><code class="language-plaintext highlighter-rouge">JOIN</code> por laço aninhado e por hash</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>Ordenação e agregação</td>
+      <td><code class="language-plaintext highlighter-rouge">ORDER BY</code> com ordenação externa; <code class="language-plaintext highlighter-rouge">COUNT</code>, <code class="language-plaintext highlighter-rouge">SUM</code> e <code class="language-plaintext highlighter-rouge">GROUP BY</code></td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>Registros de tamanho variável</td>
+      <td><code class="language-plaintext highlighter-rouge">VARCHAR</code> e nulos em página com diretório de slots</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>Concorrência</td>
+      <td>Várias sessões, bloqueio em duas fases e detecção de deadlock</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>Otimizador por custo</td>
+      <td><code class="language-plaintext highlighter-rouge">ANALYZE</code>, estimativa de cardinalidade e <code class="language-plaintext highlighter-rouge">EXPLAIN</code></td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>LSM-tree</td>
+      <td>Motor de armazenamento alternativo: memtable, SSTables e compactação</td>
+    </tr>
+  </tbody>
+</table>
 
 <ul>
-  <li>Controle de concorrência e bloqueio em duas fases</li>
-  <li>Níveis de isolamento e as anomalias que cada um permite</li>
-  <li>Algoritmos de junção: laço aninhado, ordenação e fusão, hash</li>
-  <li>Otimização baseada em custo: estatísticas e estimativa de cardinalidade</li>
-  <li>Segurança: injeção de SQL, privilégios e segurança em nível de linha</li>
-  <li>Armazenamento colunar e por que ele domina análise de dados</li>
-  <li>LSM-trees e os bancos chave-valor</li>
-  <li>Bancos distribuídos: replicação e particionamento</li>
+  <li><strong>Implementação (40 pontos).</strong> Pull request até as 23h59 de 30/11, com testes escritos pela dupla para o tópico, histórico de commits e <code class="language-plaintext highlighter-rouge">NOTES.md</code>.</li>
+  <li><strong>Apresentação (30 pontos).</strong> Em 01/12 e 03/12. Na semana de 08/12 estarei viajando para um evento, por isso as apresentações foram antecipadas. A ordem das duplas é definida por sorteio na hora, então <strong>todas as duplas devem estar prontas já em 01/12</strong>.</li>
 </ul>
 
-<p>A pergunta que toda apresentação precisa responder é a mesma: <strong>o que precisaria mudar no <code class="language-plaintext highlighter-rouge">minidb</code> para ter isso?</strong> Não quero um resumo de capítulo de livro. Quero que vocês liguem o tema ao código que escreveram.</p>
-
-<p>Quem apresenta lendo material de consulta recebe zero.</p>
+<p>A apresentação é em dupla e <strong>não tem slides</strong>: é a execução do <code class="language-plaintext highlighter-rouge">minidb</code>, em particular da parte nova que a dupla implementou. A demonstração vale 15 pontos. Os outros 15 vêm das perguntas: cada integrante responde sozinho sobre um trecho do código, escolhido por mim na hora. As duas pessoas precisam demonstrar domínio do tópico e responder à pergunta: <strong>o que precisou mudar no <code class="language-plaintext highlighter-rouge">minidb</code> para ter isso?</strong></p>
 
 <h2 id="cronograma">Cronograma</h2>
 
@@ -547,112 +568,112 @@ SELECT * FROM aluno WHERE id = 1;
       <td>Laboratório: divisão de nó. <strong>Entrega M3</strong></td>
     </tr>
     <tr>
-      <td>T4</td>
+      <td>—</td>
       <td>15/10</td>
       <td>Qui</td>
-      <td><strong>Parser e catálogo:</strong> do texto à árvore sintática. Injeção de SQL (<em>confirmar Dia do Professor</em>)</td>
+      <td><strong>Dia do Professor, sem aula</strong></td>
+    </tr>
+    <tr>
+      <td>T4</td>
+      <td>20/10</td>
+      <td>Ter</td>
+      <td><a href="/assets/slides/bd2-2026/aula04.html"><strong>Parser e catálogo, parte 1:</strong> do texto à árvore sintática. Injeção de SQL</a></td>
+    </tr>
+    <tr>
+      <td>T4</td>
+      <td>22/10</td>
+      <td>Qui</td>
+      <td><a href="/assets/slides/bd2-2026/aula04b.html"><strong>Parser e catálogo, parte 2:</strong> o catálogo em disco e o primeiro <code class="language-plaintext highlighter-rouge">SELECT *</code></a></td>
     </tr>
     <tr>
       <td>I4</td>
-      <td>20/10</td>
+      <td>27/10</td>
       <td>Ter</td>
       <td>Laboratório: tokenizador e parser</td>
     </tr>
     <tr>
       <td>I4</td>
-      <td>22/10</td>
-      <td>Qui</td>
-      <td>Laboratório: catálogo de tabelas. <strong>Entrega M4</strong></td>
-    </tr>
-    <tr>
-      <td>T5</td>
-      <td>27/10</td>
-      <td>Ter</td>
-      <td><strong>Executor:</strong> modelo iterador, varredura sequencial, varredura por índice, seletividade</td>
-    </tr>
-    <tr>
-      <td>I5</td>
       <td>29/10</td>
       <td>Qui</td>
-      <td>Laboratório: varredura sequencial e filtro</td>
+      <td>Laboratório: catálogo de tabelas e o primeiro <code class="language-plaintext highlighter-rouge">SELECT *</code></td>
     </tr>
     <tr>
-      <td>I5</td>
+      <td>I4</td>
       <td>03/11</td>
       <td>Ter</td>
-      <td>Laboratório: varredura por índice e a regra de escolha. <strong>Entrega M5</strong></td>
+      <td><a href="/assets/slides/bd2-2026/lab04b.html">Laboratório: fechamento do tokenizador, do parser e do catálogo, com <code class="language-plaintext highlighter-rouge">INSERT</code> e <code class="language-plaintext highlighter-rouge">SELECT</code> rodando</a>. <strong>Entrega da Avaliação 1 (M1 a M4)</strong></td>
     </tr>
     <tr>
-      <td>T6</td>
+      <td>MVP</td>
       <td>05/11</td>
       <td>Qui</td>
-      <td><strong>Transações:</strong> ACID, log com valor antes e depois, atomicidade por desfazer</td>
+      <td><strong>Solução mínima viável:</strong> apresentação da implementação de referência e dos dez tópicos. Escolha dos tópicos</td>
     </tr>
     <tr>
-      <td>I6</td>
+      <td>P2</td>
       <td>10/11</td>
       <td>Ter</td>
-      <td>Laboratório: <code class="language-plaintext highlighter-rouge">BEGIN</code>, <code class="language-plaintext highlighter-rouge">COMMIT</code> e o log. Sorteio dos temas de seminário</td>
+      <td>Laboratório: implementação do tópico</td>
     </tr>
     <tr>
-      <td>I6</td>
+      <td>P2</td>
       <td>12/11</td>
       <td>Qui</td>
-      <td>Laboratório: <code class="language-plaintext highlighter-rouge">ROLLBACK</code>. <strong>Entrega M6</strong></td>
+      <td>Laboratório: implementação do tópico</td>
     </tr>
     <tr>
-      <td>T7</td>
+      <td>P2</td>
       <td>17/11</td>
       <td>Ter</td>
-      <td><strong>Recuperação:</strong> escrever o log antes do dado, <code class="language-plaintext highlighter-rouge">fsync</code> no commit, refazer e desfazer</td>
+      <td>Laboratório: implementação do tópico</td>
     </tr>
     <tr>
-      <td>I7</td>
+      <td>P2</td>
       <td>19/11</td>
       <td>Qui</td>
-      <td>Laboratório: log de escrita antecipada</td>
+      <td>Laboratório: implementação do tópico</td>
     </tr>
     <tr>
-      <td>I7</td>
+      <td>P2</td>
       <td>24/11</td>
       <td>Ter</td>
-      <td>Laboratório: recuperação após o <code class="language-plaintext highlighter-rouge">kill -9</code>. <strong>Entrega M7</strong></td>
+      <td>Laboratório: implementação do tópico</td>
     </tr>
     <tr>
-      <td>S1</td>
+      <td>P2</td>
       <td>26/11</td>
       <td>Qui</td>
-      <td><strong>Seminários</strong>, primeira metade das duplas</td>
+      <td>Laboratório: implementação do tópico. Entrega da implementação até 30/11, 23h59</td>
     </tr>
     <tr>
-      <td>S2</td>
+      <td>A2</td>
       <td>01/12</td>
       <td>Ter</td>
-      <td><strong>Seminários</strong>, segunda metade das duplas</td>
+      <td><strong>Apresentações</strong>, duplas por sorteio. Todas devem estar prontas</td>
     </tr>
     <tr>
-      <td>DO</td>
+      <td>A2</td>
       <td>03/12</td>
       <td>Qui</td>
-      <td><strong>Defesa oral individual</strong>, parte 1</td>
+      <td><strong>Apresentações</strong>, duplas restantes</td>
     </tr>
     <tr>
       <td>—</td>
       <td>08/12</td>
       <td>Ter</td>
-      <td><strong>Nossa Senhora da Conceição, sem aula</strong> (feriado municipal em Belém)</td>
+      <td><strong>Sem aula</strong> (viagem para evento)</td>
     </tr>
     <tr>
-      <td>DO</td>
+      <td>—</td>
       <td>10/12</td>
       <td>Qui</td>
-      <td><strong>Defesa oral individual</strong>, parte 2</td>
+      <td><strong>Sem aula</strong> (viagem para evento)</td>
     </tr>
     <tr>
-      <td>PF</td>
+      <td>—</td>
       <td>15/12</td>
       <td>Ter</td>
-      <td><strong>Apresentações finais</strong>, 15 minutos por dupla</td>
+      <td>Buffer</td>
     </tr>
     <tr>
       <td>—</td>
@@ -669,29 +690,13 @@ SELECT * FROM aluno WHERE id = 1;
   </tbody>
 </table>
 
-<h2 id="atividades-assíncronas">Atividades Assíncronas</h2>
-
-<p>Na semana de 08 a 11/09 estarei no <a href="https://cbsoft.sbc.org.br/2026/">CBSoft 2026</a>, no IME-USP, e não haverá aula em 08/09 e 10/09. Entregas para 15/09:</p>
-
-<ul>
-  <li>Criar o repositório da dupla, escolher a linguagem, rodar o script de testes e enviar a saída, que deve mostrar todos os testes falhando.</li>
-  <li>O exercício da aula de 03/09: <code class="language-plaintext highlighter-rouge">le_pagina</code> e <code class="language-plaintext highlighter-rouge">escreve_pagina</code> funcionando, um registro gravado no slot 0 da página 2 e lido de volta depois de reabrir o arquivo, com o deslocamento em bytes anotado no <code class="language-plaintext highlighter-rouge">NOTES.md</code>.</li>
-  <li>Responder em um parágrafo: por que o SGBD gerencia as próprias páginas em vez de deixar isso para o sistema operacional?</li>
-</ul>
-
 <h2 id="sobre-o-uso-de-ferramentas-de-llm">Sobre o uso de ferramentas de LLM</h2>
 
-<p>Um agente escreve uma árvore B+ inteira em trinta segundos, e ela até passa nos testes. Se vocês fizerem isso, terão um repositório bonito e nenhum aprendizado, e a defesa oral de dezembro vai deixar isso evidente para todo mundo, inclusive para vocês. Ela vale 20 pontos por esse motivo.</p>
+<p>Um agente escreve uma árvore B+ inteira em trinta segundos, e ela até passa nos testes. Mas as perguntas individuais da apresentação vão deixar evidente quem não entendeu o próprio código. Use a ferramenta para explicar, não para produzir: peça para ela desenhar o que acontece quando um nó divide, ou para revisar o código que <strong>vocês</strong> escreveram.</p>
 
-<p>A regra prática: use a ferramenta para explicar, não para produzir. Peça para ela desenhar o que acontece quando um nó divide, peça outro exemplo, peça para revisar o código que <strong>vocês</strong> escreveram. O <code class="language-plaintext highlighter-rouge">NOTES.md</code> de cada módulo existe para registrar a decisão que vocês tomaram, e não sai de código que vocês não entenderam.</p>
+<h2 id="entrega-atrasada-e-plágio">Entrega atrasada e plágio</h2>
 
-<h2 id="entrega-atrasada">Entrega atrasada</h2>
-
-<p>Entregas após o prazo serão aceitas, mas os pontos referentes não serão contabilizados. No caso dos módulos, o prazo é a publicação da implementação de referência.</p>
-
-<h2 id="política-de-plágio">Política de plágio</h2>
-
-<p>Os módulos devem ser implementados pela dupla. Duplas são encorajadas a discutir ideias entre si, mas copiar código de outra dupla, ou do fork de outra dupla, configura plágio, e nesse caso as duplas envolvidas não receberão os pontos do módulo.</p>
+<p>Entregas após o prazo são aceitas, mas não pontuam. Duplas podem discutir ideias entre si, mas copiar código de outra dupla configura plágio, e as duplas envolvidas não recebem os pontos daquela entrega.</p>
 
         
       </section>
@@ -736,37 +741,46 @@ SELECT * FROM aluno WHERE id = 1;
         <!-- start custom footer snippets -->
 
 <!-- end custom footer snippets -->
-        <div class="page__footer-follow">
-  <ul class="social-icons">
-    
-      <li><strong>Follow:</strong></li>
-    
+        <div class="site-footer__grid">
+  <div>
+    <p class="site-footer__name">Gustavo Pinto</p>
+    <p class="site-footer__tagline">Professor at the Federal University of Pará and AI Staff Engineer at iFood. Research and practice on software engineering with LLMs.</p>
+  </div>
 
-    
-      
-        
-          <li><a href="gustavopinto" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-twitter-square" aria-hidden="true"></i> Twitter</a></li>
-        
-      
-        
-      
-        
-          <li><a href="gustavopinto" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
-        
-      
-        
-      
-        
-      
-        
-      
-    
+  <div>
+    <h4>Services</h4>
+    <ul>
+      <li><a href="/talks/">Talks</a></li>
+      <li><a href="/services/">Training, consulting &amp; mentoring</a></li>
+      <li><a href="https://llmbootcamp.dev/">LLM4Devs bootcamps</a></li>
+      <li><a href="https://ml4se.substack.com/">ML4SE newsletter</a></li>
+    </ul>
+  </div>
 
-    <li><a href="/feed.xml"><i class="fas fa-fw fa-rss-square" aria-hidden="true"></i> Feed</a></li>
-  </ul>
+  <div>
+    <h4>Academia</h4>
+    <ul>
+      <li><a href="/publications/">Publications</a></li>
+      <li><a href="/students/">Students</a></li>
+      <li><a href="/reading/">Reading</a></li>
+      <li><a href="/cv-of-failures/">CV of failures</a></li>
+      <li><a href="/misc/">Misc</a></li>
+    </ul>
+  </div>
+
+  <div>
+    <h4>Elsewhere</h4>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/ghlp/" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://scholar.google.com/citations?user=dOeggYMAAAAJ&amp;hl=en" rel="noopener">Google Scholar</a></li>
+      <li><a href="https://github.com/gustavopinto" rel="noopener">GitHub</a></li>
+      <li><a href="https://twitter.com/gustavopinto" rel="noopener">Twitter/X</a></li>
+      <li><a href="/feed.xml">RSS</a></li>
+    </ul>
+  </div>
 </div>
 
-<div class="page__footer-copyright">&copy; 2026 Gustavo Pinto. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/" rel="nofollow">Minimal Mistakes</a>.</div>
+<div class="site-footer__copy">&copy; 2026 Gustavo Pinto · mail<span style="display:none">ignorethis</span>@gustavopinto.org</div>
 
       </footer>
     </div>

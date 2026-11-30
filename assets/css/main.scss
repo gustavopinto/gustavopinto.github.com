@@ -4,7 +4,35 @@
 
 @charset "utf-8";
 
+// --------------------------------------------------------------------------
+// Brand tokens: DM Sans titles, Helvetica Neue text
+// with the talk-deck palette (burgundy ink + copper accent).
+// Set before the skin so they win over its !default values.
+// --------------------------------------------------------------------------
+$serif: "DM Sans", "Helvetica Neue", Arial, sans-serif; // display face for titles and nav
+$sans-serif: "Helvetica Neue", Helvetica, Arial, sans-serif;
+$monospace: "Courier New", Courier, monospace;
+$global-font-family: $sans-serif;
+$header-font-family: $serif;
+
+$background-color: #fbf9f7;
+$text-color: #2a2326;
+$muted-text-color: #6b5f63;
+$primary-color: #a24e2f;           // copper, darkened for AA contrast on light bg
+$border-color: #e7dfdb;
+$link-color: #a24e2f;
+$link-color-hover: #7a3520;
+$link-color-visited: #8c4429;
+$masthead-link-color: #2a2326;
+$masthead-link-color-hover: #a24e2f;
+$navicon-link-color-hover: #a24e2f;
+$footer-background-color: #260912;
+$code-background-color: #f3eeeb;
+
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
 @import "minimal-mistakes"; // main partials
+@import "custom/type";         // single type scale used everywhere
 @import "custom/layout";       // global layout overrides
+@import "custom/theme";        // professional look: type, masthead, sidebar, footer
+@import "custom/landing";      // home page + talk cards
 @import "custom/publications"; // publications page layout

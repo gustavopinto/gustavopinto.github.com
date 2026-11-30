@@ -252,6 +252,24 @@
   
     .phase ul li { padding-left: 0.95rem; line-height: 1.45; }
     .phase ul li::before { content: '·'; font-size: 1.1rem; line-height: 1.45; top: 0.15rem; }
+
+    /* ── Figuras vindas do deck original ── */
+    .slide figure { width: 100%; margin: 0; text-align: center; }
+    .slide figure img { display: block; max-width: 100%; max-height: 56vh; margin: 0 auto;
+                        border-radius: 0.5rem; box-shadow: 0 1px 6px rgba(0,0,0,0.12); }
+    .fig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; width: 100%; }
+    .fig-grid img { width: 100%; max-height: 23vh; object-fit: contain; border-radius: 0.4rem;
+                    display: block; box-shadow: 0 1px 5px rgba(0,0,0,0.12); }
+    .fig-2 { display: flex; gap: 1.6rem; align-items: center; justify-content: center; width: 100%; }
+    .fig-2 img { max-height: 34vh; max-width: 47%; border-radius: 0.4rem;
+                 box-shadow: 0 1px 5px rgba(0,0,0,0.12); }
+    .fonte { font-size: 1.2rem !important; margin-top: 0.6rem; opacity: 0.7; }
+    .slide-fig { padding: 2.2rem 4rem; }
+    .slide-fig h2 { font-size: 2.2rem; margin-bottom: 0.7rem; }
+    .slide-fig figure img { max-height: 70vh; }
+
+    .cards-big .card h3 { font-size: 2rem; }
+    .cards-big .card p  { font-size: 1.65rem; }
   </style>
 </head>
 <body>
@@ -264,59 +282,88 @@
 <button class="nav-btn" id="btn-next">&rsaquo;</button>
 
 <div class="slides" id="slides">
-
   <div class="slide slide-cover">
     <span class="tag">Desenvolvimento de Software Apoiado por IA &mdash; 2026.4</span>
-    <h1>Aula 9<br><span class="accent">Código legado</span></h1>
+    <h1>Aula 9<br><span class="accent">Kickoff da AP2: herdando um projeto legado</span></h1>
     <div class="cover-meta">
       <span>&#128104;&#8205;&#127979; <strong>Prof. Gustavo Pinto</strong></span>
       <span>&#127963;&#65039; <strong>UFPA</strong></span>
-      <span>&#128197; <strong>6 de outubro de 2026</strong></span>
+      <span>&#128197; <strong>22 de outubro de 2026</strong></span>
       <span>&#128336; <strong>20h</strong></span>
     </div>
   </div>
 
-  <div class="slide slide-content">
-    <h2>O cenário real</h2>
-    <div class="definition"><p>Brownfield é o desenvolvimento sobre uma base existente, com histórico, dependências e decisões que você não tomou.</p></div>
+  <div class="slide slide-content" data-steps="1">
+    <h2>A atividade</h2>
     <ul>
-      <li>Quase todo curso da área trabalha só com projeto novo</li>
-      <li>O egresso encontra o oposto na primeira semana de trabalho</li>
+      <li>Mesmas duplas da AP1</li>
+      <li>Cada dupla escolhe <span class="accent">uma AP1 feita por colegas</span>: nunca a própria, um projeto por dupla</li>
+      <li>Estudar, entender o que foi feito, definir o que falta e implementar</li>
+      <li>Como <span class="highlight">FDE</span>: dono do negócio e da técnica. O autor original é o cliente</li>
+    </ul>
+    <div class="definition step" data-step="1"><p>Em hipótese alguma se reescreve o projeto. Projeto reescrito não será considerado.</p></div>
+  </div>
+
+  <div class="slide slide-content" data-steps="3">
+    <h2>Antes de mudar, investiguem</h2>
+    <div class="cards cards-3 cards-big">
+      <div class="card step" data-step="1"><h3>Entender</h3><p>Rodar localmente, mapear a arquitetura, entrevistar o cliente.</p></div>
+      <div class="card step" data-step="2"><h3>Investigar o uso</h3><p>O que foi construído foi usado? Há gamificação, e ela funciona? Toda resposta com evidência.</p></div>
+      <div class="card step" data-step="3"><h3>Evoluir</h3><p>Novas specs, backlog em issues, commits pequenos com teste.</p></div>
+    </div>
+  </div>
+
+  <div class="slide slide-content">
+    <h2>Artefatos e entrega de hoje</h2>
+    <p style="font-size:1.6rem;margin-bottom:1rem">Os de sempre: specs datadas em <code>SPEC/</code>, sessões do agente em <code>prompts/sessoes/</code>, commits com <code>Agent:</code> e <code>Spec:</code>, histórico sem reescrita.</p>
+    <div class="definition"><p>Meta: 100 mil linhas <strong>novas</strong> no <code>cloc</code> da AP1, além do que o projeto já tinha, sem atalhos. Nada de código duplicado, gerado em massa ou morto só para inflar a contagem.</p></div>
+    <ul class="plain">
+      <li><span class="accent">1.</span> Repositório registrado, com 2 ou 3 linhas explicando a escolha</li>
+      <li><span class="accent">2.</span> Fork <code>dsai-ap2-&lt;nome&gt;</code> criado</li>
+      <li><span class="accent">3.</span> Issue &ldquo;Primeiras impressões&rdquo;: roda? O que parece feito? Há sinal de uso? Três perguntas para o cliente</li>
     </ul>
   </div>
 
   <div class="slide slide-content">
-    <h2>Um caso documentado</h2>
-    <ul>
-      <li>Um engenheiro sênior, apoiado por quatro agentes, entregou uma iniciativa dimensionada para quatro pessoas</li>
-      <li>Metade do tempo planejado, com 90% do código gerado aceito na primeira revisão</li>
-      <li>O gargalo não foi o modelo: foi <span class='accent'>qualidade da especificação e conhecimento do domínio</span></li>
+    <h2>Restrições</h2>
+    <ul class="plain">
+      <li><span class="accent">1.</span> <strong>Sem reescrita.</strong> Trocar linguagem ou framework, abrir repositório novo ou apagar módulos para refazer anula a AP2</li>
+      <li><span class="accent">2.</span> <strong>Refatoração localizada</strong>, justificada numa issue e coberta por teste</li>
+      <li><span class="accent">3.</span> <strong>100 mil linhas novas</strong>: a diferença entre o fork e o último commit da AP1 (<code>cloc --diff</code>). O que já existia não conta</li>
+      <li><span class="accent">4.</span> <strong>Fora da contagem:</strong> código duplicado, gerado em massa ou morto, e arquivos gerados (lockfiles, <code>build/</code>, <code>vendor/</code>, minificados)</li>
+      <li><span class="accent">5.</span> <strong>Histórico sem reescrita</strong>: nada de <code>push --force</code> na <code>main</code></li>
+      <li><span class="accent">6.</span> <strong>O cliente não escreve código.</strong> Commits dos autores originais no fork não contam</li>
     </ul>
-    <p style="font-size:1.3rem;margin-top:0.8rem;opacity:0.75">Vilas Boas, Pinto, Monteiro, Carida e Ribeiro, 2026, arXiv:2605.18461</p>
+    <div class="definition"><p>Sem URL pública no ar e CI verde, a AP2 não é avaliada. Critério abaixo do mínimo vale zero.</p></div>
   </div>
 
   <div class="slide slide-content">
-    <h2>Onde a autorrevisão falha</h2>
-    <ul>
-      <li>O agente que escreveu a modernização é mau juiz da própria modernização</li>
-      <li>Ele descreve o que fez de forma convincente, inclusive quando errou</li>
-      <li>Use contexto limpo, ou outro agente, para revisar</li>
-    </ul>
+    <h2>Métricas (1/2): volume e processo <span style="color:var(--secondary)">(27 pts)</span></h2>
+    <table class="rel-table" style="font-size:1.25rem">
+      <tr><th>Critério</th><th>Métrica</th><th>Mínimo</th><th>Pontos</th></tr>
+      <tr><td>Tamanho</td><td>Linhas novas no <code>cloc</code>, descontado o que a AP1 já tinha</td><td>100 mil</td><td>8</td></tr>
+      <tr><td>Duplicação</td><td>Código duplicado medido com <code>jscpd</code></td><td>até 5%</td><td>3</td></tr>
+      <tr><td>Specs</td><td>Spec datada em <code>SPEC/</code> para cada funcionalidade nova, commitada antes do primeiro commit de código que a cita</td><td>100% das funcionalidades</td><td>5</td></tr>
+      <tr><td>Commits com agente</td><td>Commits com os trailers <code>Agent:</code> e <code>Spec:</code></td><td>80% dos commits</td><td>3</td></tr>
+      <tr><td>Frequência</td><td>Dias distintos com commit; tamanho mediano do commit</td><td>2 dias por semana; mediana &lt; 400 linhas</td><td>3</td></tr>
+      <tr><td>Sessões</td><td>Sessão em <code>prompts/sessoes/</code> para cada dia com commit de agente</td><td>100% dos dias</td><td>3</td></tr>
+      <tr><td>Autoria</td><td>Parcela de commits de cada integrante da dupla</td><td>30% cada</td><td>2</td></tr>
+    </table>
   </div>
 
   <div class="slide slide-content">
-    <h2>Estratégia prática</h2>
-    <ul>
-      <li>Primeiro mapeie: peça um resumo da arquitetura e verifique contra o código</li>
-      <li>Depois cubra com teste o que você vai mudar</li>
-      <li>Só então mude, em pedaços pequenos, um commit por mudança</li>
-    </ul>
-  </div>
-
-  <div class="slide slide-cover">
-    <h1>Dúvidas?</h1>
-    <p style="font-size:2rem;margin-top:1.5rem">Próxima: qualidade, segurança e custo</p>
-    <div class="cover-meta"><span>&#128231; <strong>gpinto@ufpa.br</strong></span></div>
+    <h2>Métricas (2/2): qualidade e entrega <span style="color:var(--secondary)">(23 pts)</span></h2>
+    <table class="rel-table" style="font-size:1.25rem">
+      <tr><th>Critério</th><th>Métrica</th><th>Mínimo</th><th>Pontos</th></tr>
+      <tr><td>Testes</td><td>Cobertura de linhas do código novo (diff coverage)</td><td>70%</td><td>5</td></tr>
+      <tr><td>Testes que testam</td><td>Testes novos que falham quando a mudança é revertida</td><td>amostra de 5, todos falham</td><td>4</td></tr>
+      <tr><td>CI</td><td>Pipeline verde no último commit da <code>main</code>; builds verdes ao longo do projeto</td><td>verde; 80% dos builds</td><td>3</td></tr>
+      <tr><td>Revisão</td><td>Merges na <code>main</code> feitos por PR aprovado pela dupla</td><td>100%</td><td>3</td></tr>
+      <tr><td>Segurança</td><td>Segredos no histórico (<code>gitleaks</code>) e alertas críticos de dependência</td><td>zero</td><td>3</td></tr>
+      <tr><td>Produção</td><td>URL pública responde e serve a versão do último commit da <code>main</code></td><td>no ar no dia</td><td>3</td></tr>
+      <tr><td>Custo</td><td>Tokens ou custo registrados em cada sessão</td><td>100% das sessões</td><td>2</td></tr>
+    </table>
+    <p class="fonte">Tudo é extraído do repositório por script. O que não está no repositório não aconteceu.</p>
   </div>
 </div>
 

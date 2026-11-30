@@ -1,0 +1,14 @@
+# Featured industry-focused talks (thumbnail = first slide).
+# `url` is optional: without it the card shows the thumbnail and is not a link.
+# Shown on the home page and on /talks/.
+- title: "Lessons from Building an Enterprise Coding Agent"
+  venue: "SEMLA 2026 · Invited talk"
+  summary: "What we learned taking an internal coding agent from prototype to daily use by engineering teams: adoption, evaluation, and the open questions that remain."
+  url: /assets/slides/semla-2026/
+  thumb: /images/talks/semla-2026.jpg
+
+- title: "Levels of AI Adoption in Software Engineering"
+  venue: "2026 · Industry talk (in Portuguese)"
+  summary: "A practical map from autocomplete to agent factories: what changes at each level, real cases from companies, and the risks teams face along the way."
+  # No url: the deck has internal iFood material; only the first slide is shown.
+  thumb: /images/talks/niveis-adocao.jpg

@@ -1,16 +1,16 @@
 # main links
 main:
+  - title: "Talks"
+    url: /talks/
+  - title: "Services"
+    url: /services/
   - title: "Publications"
     url: /publications/
   - title: "Blog"
     url: /blog/
-  - title: "Students"
-    url: /students/
   - title: "Teaching"
     url: /teaching/
-  - title: "Reading"
-    url: /reading/
-  - title: "Misc"
-    url: /misc/
+  - title: "Students"
+    url: /students/
   - title: "About"
     url: /about/

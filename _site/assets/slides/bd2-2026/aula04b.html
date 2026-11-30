@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Análise semântica e execução &mdash; Banco de Dados II</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #e2e8f0;
+      --slide-bg:  #f8fafc;
+      --text:      #0f172a;
+      --accent:    #0369a1;
+      --secondary: #475569;
+      --highlight: #92400e;
+      --success:   #166534;
+      --radius:    0.75rem;
+    }
+
+    html, body {
+      height: 100%; background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      overflow: hidden;
+    }
+
+    /* ── Progress / counter ── */
+    #progress {
+      position: fixed; top: 0; left: 0; height: 5px;
+      background: var(--accent); transition: width 0.3s ease; z-index: 200;
+    }
+    #counter {
+      position: fixed; bottom: 1.4rem; right: 2rem;
+      font-size: 1.1rem; color: var(--secondary); z-index: 200;
+    }
+    #nav-hint {
+      position: fixed; bottom: 1.4rem; left: 50%; transform: translateX(-50%);
+      font-size: 1rem; color: var(--secondary); opacity: 0.5; z-index: 200; white-space: nowrap;
+    }
+
+    /* ── Nav buttons ── */
+    .nav-btn {
+      position: fixed; top: 50%; transform: translateY(-50%);
+      background: rgba(0,0,0,0.06); border: 1px solid rgba(0,0,0,0.12);
+      color: var(--secondary); width: 3.4rem; height: 3.4rem; border-radius: 50%;
+      cursor: pointer; font-size: 1.8rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s; z-index: 200;
+    }
+    .nav-btn:hover { background: rgba(3,105,161,0.12); color: var(--accent); border-color: var(--accent); }
+    #btn-prev { left: 1rem; }
+    #btn-next { right: 1rem; }
+
+    /* ── Slides ── */
+    .slides { width: 100vw; height: 100vh; position: relative; }
+    .slide {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      padding: 3.5rem 7rem; opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+    }
+    .slide.active { opacity: 1; pointer-events: all; }
+
+    /* ── Variants ── */
+    .slide-cover {
+      background: linear-gradient(140deg, #0f172a 0%, #0c2340 60%, #0f172a 100%);
+      text-align: center; align-items: center;
+    }
+    .slide-cover h1, .slide-cover p, .slide-cover li { color: #f1f5f9; }
+    .slide-cover .cover-meta span { color: #94a3b8; }
+    .slide-cover .cover-meta span strong { color: #f1f5f9; }
+
+    .slide-content {
+      background: var(--slide-bg); text-align: left; align-items: flex-start;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06);
+    }
+    .slide-split {
+      background: var(--slide-bg); align-items: flex-start;
+      flex-direction: column; text-align: left;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06);
+    }
+    .split-body { display: flex; gap: 3rem; align-items: flex-start; width: 100%; margin-top: 0.5rem; }
+    .split-left { flex: 1; }
+    .split-right { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; }
+
+    .slide-appendix {
+      background: #fdf8f0; text-align: left; align-items: flex-start;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06);
+    }
+    .appendix-tag {
+      position: absolute; top: 1.5rem; right: 2rem;
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em;
+      color: var(--secondary); opacity: 0.5; text-transform: uppercase;
+    }
+
+    /* ── Typography ── */
+    .slide h1 { font-size: 4.2rem; font-weight: 800; line-height: 1.15; }
+    .slide h2 { font-size: 2.8rem; font-weight: 700; color: var(--accent); margin-bottom: 1.5rem; }
+    .slide h3 { font-size: 2rem; font-weight: 700; color: var(--highlight); margin-bottom: 0.8rem; }
+    .slide p  { font-size: 1.9rem; line-height: 1.6; color: var(--secondary); }
+    .slide ul { list-style: none; }
+    .slide ul li {
+      font-size: 2rem; line-height: 1.5; padding: 0.6rem 0 0.6rem 2.4rem;
+      position: relative; color: var(--text);
+    }
+    .slide ul li::before {
+      content: '›'; position: absolute; left: 0;
+      color: var(--accent); font-size: 2.1rem; line-height: 1.3;
+    }
+    .slide ul.plain li { font-size: 1.7rem; }
+    .slide ul.plain li::before { font-size: 1.8rem; }
+
+    .tag {
+      display: inline-block; background: var(--accent); color: #fff;
+      font-size: 1rem; font-weight: 700; padding: 0.35rem 1.2rem; border-radius: 999px;
+      margin-bottom: 2rem; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .accent    { color: var(--accent); }
+    .highlight { color: var(--highlight); }
+    .success   { color: var(--success); }
+
+    /* ── Cover meta ── */
+    .cover-meta { display: flex; gap: 2.5rem; margin-top: 2.5rem; flex-wrap: wrap; justify-content: center; }
+    .cover-meta span { font-size: 1.4rem; color: #94a3b8; }
+    .cover-meta span strong { color: #f1f5f9; }
+
+    /* ── Cards ── */
+    .cards { display: grid; gap: 1.3rem; width: 100%; }
+    .cards-2 { grid-template-columns: 1fr 1fr; }
+    .cards-3 { grid-template-columns: 1fr 1fr 1fr; }
+    .cards-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+    .card {
+      background: #fff; border: 1px solid rgba(0,0,0,0.1); border-radius: var(--radius);
+      padding: 1.5rem 1.7rem; box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .card h3  { font-size: 1.55rem; color: var(--highlight); margin-bottom: 0.5rem; }
+    .card p   { font-size: 1.35rem; color: var(--secondary); }
+    .card .note { font-size: 1.1rem; color: var(--secondary); margin-top: 0.6rem; opacity: 0.8; }
+    .card code { font-size: 1.1rem; background: #f1f5f9; padding: 0.1rem 0.4rem; border-radius: 4px; color: var(--accent); }
+
+    /* ── Step system ── */
+    .step {
+      opacity: 0; transform: translateY(10px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      pointer-events: none;
+    }
+    .step.visible { opacity: 1; transform: none; pointer-events: auto; }
+
+    /* ── Question box ── */
+    .question {
+      background: rgba(3,105,161,0.07); border-left: 5px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 1.4rem 2rem; margin-bottom: 1.5rem; width: 100%;
+    }
+    .question p { font-size: 2.1rem; color: var(--text); font-weight: 600; }
+
+    /* ── Definition box ── */
+    .definition {
+      background: rgba(3,105,161,0.07); border-left: 5px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 1.4rem 2rem; margin: 0.8rem 0 1.4rem; max-width: 60rem;
+    }
+    .definition p { font-size: 1.85rem; color: var(--text); font-style: italic; }
+
+    /* ── Eval table ── */
+    .eval-table { width: 100%; border-collapse: collapse; font-size: 1.6rem; }
+    .eval-table tr { border-bottom: 1px solid rgba(0,0,0,0.08); }
+    .eval-table td { padding: 1rem 1.2rem; vertical-align: middle; }
+    .eval-table td:first-child { width: 15rem; }
+    .eval-table td:last-child { color: var(--highlight); font-weight: 700; font-size: 1.9rem; width: 6rem; text-align: right; }
+
+    /* ── Calendar / timeline ── */
+    .phases { display: flex; gap: 1.2rem; width: 100%; margin-bottom: 1.5rem; }
+    .phase {
+      flex: 1; border-radius: var(--radius); padding: 1.2rem 1.4rem;
+      border: 1px solid rgba(0,0,0,0.1);
+    }
+    .phase-1 { background: rgba(3,105,161,0.08); border-color: rgba(3,105,161,0.25); }
+    .phase-2 { background: rgba(146,64,14,0.08); border-color: rgba(146,64,14,0.25); }
+    .phase-3 { background: rgba(22,101,52,0.08); border-color: rgba(22,101,52,0.25); }
+    .phase h3 { font-size: 1.3rem; margin-bottom: 0.4rem; }
+    .phase .dates { font-size: 1.1rem; color: var(--secondary); margin-bottom: 0.6rem; }
+    .phase ul { list-style: none; }
+    .phase ul li { font-size: 1.1rem; color: var(--text); padding: 0.15rem 0 0.15rem 1.2rem; }
+    .phase ul li::before { content: '›'; position: absolute; left: 0; color: var(--accent); font-size: 1.1rem; line-height: inherit; }
+    .phase ul li { line-height: 1.5; }
+    .key-dates { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem 2rem; width: 100%; }
+    .key-date { display: flex; gap: 0.8rem; align-items: baseline; font-size: 1.25rem; }
+    .key-date .kd-date { color: var(--accent); font-weight: 700; white-space: nowrap; min-width: 5rem; }
+    .key-date .kd-label { color: var(--text); }
+
+    /* ── 3-levels diagram ── */
+    .levels { display: flex; flex-direction: column; gap: 1rem; width: 100%; }
+    .level {
+      border-radius: var(--radius); padding: 1.2rem 1.8rem;
+      display: flex; align-items: center; gap: 1.5rem;
+    }
+    .level-v { background: rgba(146,64,14,0.08); border: 1px solid rgba(146,64,14,0.25); }
+    .level-c { background: rgba(3,105,161,0.08);  border: 1px solid rgba(3,105,161,0.25); }
+    .level-f { background: rgba(22,101,52,0.08);  border: 1px solid rgba(22,101,52,0.25); }
+    .level-icon { font-size: 2.4rem; flex-shrink: 0; }
+    .level-text h4 { font-size: 1.6rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .level-text p  { font-size: 1.3rem; color: var(--secondary); }
+
+    /* ── Relational table example ── */
+    .rel-table { border-collapse: collapse; font-size: 1.35rem; width: 100%; }
+    .rel-table th { background: var(--accent); color: #fff; padding: 0.7rem 1.2rem; text-align: left; font-weight: 600; }
+    .rel-table td { padding: 0.65rem 1.2rem; border-bottom: 1px solid rgba(0,0,0,0.08); }
+    .rel-table tr:nth-child(even) td { background: rgba(0,0,0,0.02); }
+    .rel-table .pk { color: var(--accent); font-weight: 700; }
+    .rel-table .fk { color: var(--highlight); font-weight: 700; }
+    .table-label { font-size: 1.2rem; font-weight: 700; color: var(--secondary); margin-bottom: 0.4rem; letter-spacing: 0.05em; text-transform: uppercase; }
+
+    /* ── Code block (installation) ── */
+    pre {
+      background: #1e293b; color: #e2e8f0; border-radius: var(--radius);
+      padding: 1.2rem 1.6rem; font-size: 1.3rem; font-family: 'Menlo', 'Courier New', monospace;
+      margin: 0.8rem 0; overflow-x: auto; line-height: 1.6;
+    }
+    pre .cmd  { color: #38bdf8; }
+    pre .cmt  { color: #64748b; font-style: italic; }
+    .install-section { margin-bottom: 1.2rem; width: 100%; }
+    .install-section h3 { font-size: 1.6rem; margin-bottom: 0.5rem; }
+
+    /* ── Schedule table ── */
+    .sched-table { width: 100%; border-collapse: collapse; font-size: 1.05rem; table-layout: fixed; }
+    .sched-table th {
+      background: var(--accent); color: #fff;
+      padding: 0.45rem 0.7rem; text-align: left; font-weight: 600; font-size: 1rem;
+    }
+    .sched-table th:nth-child(1) { width: 3.5rem; }
+    .sched-table th:nth-child(2) { width: 5rem; }
+    .sched-table th:nth-child(3) { width: 3.5rem; }
+    .sched-table td {
+      padding: 0.35rem 0.7rem; border-bottom: 1px solid rgba(0,0,0,0.06);
+      vertical-align: middle; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .sched-table tr:nth-child(even) td { background: rgba(0,0,0,0.025); }
+    .row-holiday td { background: rgba(239,68,68,0.08) !important; color: #b91c1c; font-style: italic; }
+    .row-eval    td { background: rgba(251,191,36,0.18) !important; font-weight: 700; color: #78350f; }
+    .row-project td { background: rgba(22,101,52,0.08) !important; }
+
+    /* ── Tree diagrams ── */
+    .arvore { width: 100%; height: auto; margin: 0.4rem 0 0.8rem; }
+    .arvore .nd     { fill: #fff; stroke: #64748b; stroke-width: 1.5; }
+    .arvore .nd-int { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 3; }
+    .arvore text    { font-family: 'Menlo', 'Courier New', monospace; font-size: 20px; text-anchor: middle; }
+    .arvore .k      { fill: #0f172a; font-weight: 700; }
+    .arvore .k-int  { fill: #64748b; }
+    .arvore .dado   { fill: #92400e; }
+    .arvore .aresta { stroke: #94a3b8; stroke-width: 1.5; }
+    .arvore .nd-cam { fill: #fff; stroke: #0369a1; stroke-width: 2.5; }
+    .arvore .caminho { stroke: #0369a1; stroke-width: 2.5; }
+    .arvore .nivel  { fill: #475569; font-size: 21px; text-anchor: end; font-family: -apple-system, system-ui, sans-serif; }
+    .arvore .cel-hl { fill: rgba(3,105,161,0.14); stroke: #0369a1; stroke-width: 2.5; }
+    .arvore .elo-hl { stroke: #0369a1; stroke-width: 3.5; }
+    .arvore .ann    { fill: #92400e; font-size: 20px; font-weight: 700; text-anchor: middle; font-family: -apple-system, system-ui, sans-serif; }
+    .cards-h .card { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: auto 1fr; column-gap: 1rem; padding: 1rem 1.3rem; }
+    .cards-h .card h3 { grid-column: 1 / -1; margin-bottom: 0.2rem; }
+    .cards-h .card .arvore { margin: 0; }
+    .cards-h .card p { align-self: center; }
+    .card h3 code   { font-size: 1.3rem; }
+    .arvore .cel-over { fill: rgba(146,64,14,0.14); stroke: #92400e; stroke-width: 2.5; stroke-dasharray: 5 3; }
+    .arvore .elo    { stroke: #0369a1; stroke-width: 2; }
+
+
+    /* ── Tokens ── */
+    .toks { display: flex; flex-wrap: wrap; gap: 0.55rem; width: 100%; }
+    .tok {
+      display: inline-flex; flex-direction: column; align-items: center; gap: 0.15rem;
+      background: #fff; border: 1.5px solid #cbd5e1; border-radius: 0.5rem;
+      padding: 0.35rem 0.75rem; font-family: 'Menlo', 'Courier New', monospace;
+      font-size: 1.35rem; font-weight: 700; color: var(--text);
+    }
+    .tok small {
+      font-family: -apple-system, system-ui, sans-serif; font-size: 0.8rem; font-weight: 600;
+      color: var(--secondary); text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .tok-pal { border-color: rgba(3,105,161,0.45); color: var(--accent); }
+    .tok-lit { border-color: rgba(146,64,14,0.45); color: var(--highlight); }
+    .tok-sim { color: var(--secondary); }
+    .tok-fim { border-style: dashed; color: var(--secondary); }
+    .tok-mal { background: rgba(185,28,28,0.08); border-color: #b91c1c; }
+    .tok-mal small { color: #b91c1c; }
+    .level-x { background: rgba(71,85,105,0.08); border: 1px solid rgba(71,85,105,0.25); }
+    pre .hl { color: #fbbf24; }
+    .slide pre { flex-shrink: 0; }
+    .slide ul.compacto li { font-size: 1.3rem; padding: 0.25rem 0 0.25rem 2rem; }
+    .slide ul.compacto li::before { font-size: 1.4rem; }
+    .arvore .rot { fill: #475569; font-size: 17px; font-style: italic; font-family: -apple-system, system-ui, sans-serif; }
+    .arvore .lit { fill: #92400e; font-weight: 700; }
+    .arvore .buraco { fill: rgba(146,64,14,0.08); stroke: #92400e; stroke-width: 2.5; stroke-dasharray: 6 4; }
+
+    .level.feito { opacity: 0.45; }
+    .rel-table .ok   { color: var(--success); font-weight: 700; }
+    .rel-table .erro { color: #b91c1c; font-weight: 700; }
+
+    /* ── Step indicator dots ── */
+    #step-dots {
+      position: fixed; bottom: 1.4rem; left: 50%; transform: translateX(-50%);
+      display: none; gap: 0.4rem; z-index: 200;
+    }
+    #step-dots.visible { display: flex; }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: rgba(0,0,0,0.2); transition: background 0.2s;
+    }
+    .dot.active { background: var(--accent); }
+  </style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="counter"></div>
+<div id="nav-hint">&larr; &rarr; ou Espaço para navegar &nbsp;|&nbsp; F para tela cheia</div>
+<div id="step-dots"></div>
+<button class="nav-btn" id="btn-prev">&lsaquo;</button>
+<button class="nav-btn" id="btn-next">&rsaquo;</button>
+
+<div class="slides" id="slides">
+  <div class="slide slide-cover">
+    <span class="tag">Banco de Dados II &mdash; 2026.2</span>
+    <h1>Módulo 4, parte 2<br><span class="accent">Análise semântica e execução</span></h1>
+    <div class="cover-meta">
+      <span>&#128104;&#8205;&#127979; <strong>Prof. Gustavo Pinto</strong></span>
+      <span>&#127963;&#65039; <strong>UFPA</strong></span>
+      <span>&#128197; <strong>22 de outubro de 2026</strong></span>
+      <span>&#128336; <strong>7h30 &ndash; 9h</strong></span>
+    </div>
+  </div>
+
+  <div class="slide slide-content" data-steps="1">
+    <h2>O caminho de uma consulta</h2>
+    <div class="levels">
+      <div class="level level-v feito"><div class="level-icon">1</div><div class="level-text"><h4>Tokenizador</h4><p>Quebra o texto em tokens: palavra reservada, nome, número, texto, símbolo</p></div></div>
+      <div class="level level-c feito"><div class="level-icon">2</div><div class="level-text"><h4>Parser</h4><p>Confere a ordem dos tokens contra a gramática e monta a árvore sintática</p></div></div>
+      <div class="level level-f"><div class="level-icon">3</div><div class="level-text"><h4>Análise semântica</h4><p>A tabela existe? A coluna existe? O tipo bate? Quem responde é o catálogo</p></div></div>
+      <div class="level level-x"><div class="level-icon">4</div><div class="level-text"><h4>Execução</h4><p>No M4, um <code>if</code> por comando, direto sobre a árvore. No M5, operadores</p></div></div>
+    </div>
+    <div class="step" data-step="1">
+      <p style="font-size:1.4rem;margin-top:1rem">Na terça, as etapas 1 e 2. Hoje, a 3 e a 4, e a aula inteira usa um único comando.</p>
+    </div>
+  </div>
+
+  <div class="slide slide-content" data-steps="1">
+    <h2>O comando de hoje</h2>
+    <pre style="font-size:1.4rem;margin:0 0 1rem">INSERT INTO aluno VALUES (1, 20260001, 'Ana');</pre>
+    <p style="font-size:1.3rem;margin-bottom:0.5rem"><span class="accent">Etapa 1, tokenizador:</span> treze tokens, contando o <code>FIM</code></p>
+    <div class="toks"><span class="tok tok-pal">INSERT<small>palavra</small></span><span class="tok tok-pal">INTO<small>palavra</small></span><span class="tok ">aluno<small>nome</small></span><span class="tok tok-pal">VALUES<small>palavra</small></span><span class="tok tok-sim">(<small>símbolo</small></span><span class="tok tok-lit">1<small>número</small></span><span class="tok tok-sim">,<small>símbolo</small></span><span class="tok tok-lit">20260001<small>número</small></span><span class="tok tok-sim">,<small>símbolo</small></span><span class="tok tok-lit">&#x27;Ana&#x27;<small>texto</small></span><span class="tok tok-sim">)<small>símbolo</small></span><span class="tok tok-sim">;<small>símbolo</small></span><span class="tok tok-fim">FIM<small>fim</small></span></div>
+    <div class="step" data-step="1" style="width:100%">
+      <p style="font-size:1.3rem;margin:1.2rem 0 0.3rem"><span class="accent">Etapa 2, parser:</span> a árvore</p>
+      <pre style="font-size:1.2rem">{"op": "INSERT", "tabela": "aluno", "valores": [1, 20260001, "Ana"]}</pre>
+      <p style="font-size:1.4rem">É daqui que a aula de hoje parte. O texto acabou: as etapas 3 e 4 só olham a árvore.</p>
+    </div>
+  </div>
+
+  <div class="slide slide-content" data-steps="1">
+    <h2>Análise semântica</h2>
+    <div class="definition"><p>Análise semântica é conferir a árvore contra o que existe no banco.</p></div>
+    <p style="font-size:1.6rem;margin-bottom:0.4rem">Para o nosso <code>INSERT</code>, são três perguntas:</p>
+    <ul class="plain">
+      <li>A tabela <code>aluno</code> existe?</li>
+      <li>Ela tem três colunas, uma para cada valor?</li>
+      <li>Cada valor tem o tipo da sua coluna?</li>
+    </ul>
+    <div class="step" data-step="1">
+      <p style="font-size:1.5rem;margin-top:0.8rem">Nenhuma resposta está na árvore. O parser sabe que veio um nome e três valores, mas não sabe que tabelas existem. Quem sabe é o <strong>catálogo</strong>.</p>
+    </div>
+  </div>
+
+  <div class="slide slide-content">
+    <h2>O catálogo</h2>
+    <div class="definition"><p>O catálogo é uma tabela que descreve as outras tabelas. Uma linha por tabela.</p></div>
+    <pre style="font-size:1.2rem">página 1 do arquivo, registro de 236 bytes
+
+nome      CHAR(32)    "aluno"
+primeira  INT         2                         <span class="cmt">// página onde aluno começa</span>
+colunas   CHAR(200)   "id INT, matricula INT, nome CHAR(20)"</pre>
+    <p style="font-size:1.45rem">As três respostas estão nessa linha: a tabela existe porque a linha existe, e as colunas, com seus tipos, estão no último campo. De brinde, a linha diz em que página escrever.</p>
+  </div>
+
+  <div class="slide slide-content">
+    <h2>O catálogo mora no disco</h2>
+    <pre style="font-size:1.05rem;margin-top:0;line-height:1.5">ESQUEMA_CATALOGO = Esquema([("nome", "CHAR", 32), ("primeira", "INT", 4),
+                            ("colunas", "CHAR", 200)])
+PAGINA_CATALOGO = 1                                <span class="cmt"># fixa, combinada no código</span>
+
+class Catalogo:
+    def __init__(self, cache):                     <span class="cmt"># ao abrir o arquivo</span>
+        self.tabelas = {}
+        for nome, primeira, colunas in le_registros(cache, PAGINA_CATALOGO, ESQUEMA_CATALOGO):
+            self.tabelas[nome] = (primeira, Esquema(analisa_colunas(colunas)))
+
+    def busca(self, nome):
+        if nome not in self.tabelas:
+            raise ErroSemantico(f"tabela {nome} não existe")
+        return self.tabelas[nome]</pre>
+    <p style="font-size:1.4rem">Só duas coisas ficam no código: o esquema do próprio catálogo e a página onde ele está. O resto é lido do disco, e por isso um processo novo sabe que <code>aluno</code> existe.</p>
+  </div>
+
+  <div class="slide slide-content" data-steps="4">
+    <h2>A semântica rodando à mão</h2>
+    <pre style="font-size:1.25rem;margin:0 0 0.6rem">INSERT INTO aluno VALUES (1, 20260001, 'Ana');</pre>
+    <table class="rel-table" style="font-size:1.15rem">
+      <tr><th>Pergunta</th><th>O catálogo responde</th><th style="width:7rem">Veredito</th></tr>
+      <tr class="step" data-step="1"><td><code>aluno</code> existe?</td><td>sim, começa na página 2</td><td class="ok">passa</td></tr>
+      <tr class="step" data-step="2"><td>3 valores para quantas colunas?</td><td>3: <code>id</code>, <code>matricula</code>, <code>nome</code></td><td class="ok">passa</td></tr>
+      <tr class="step" data-step="3"><td><code>id</code> recebe <code>1</code></td><td><code>id</code> é <code>INT</code></td><td class="ok">passa</td></tr>
+      <tr class="step" data-step="3"><td><code>matricula</code> recebe <code>20260001</code></td><td><code>matricula</code> é <code>INT</code></td><td class="ok">passa</td></tr>
+      <tr class="step" data-step="3"><td><code>nome</code> recebe <code>'Ana'</code></td><td><code>nome</code> é <code>CHAR(20)</code>, e <code>'Ana'</code> tem 3 bytes</td><td class="ok">passa</td></tr>
+    </table>
+    <div class="step" data-step="4">
+      <p style="font-size:1.4rem;margin-top:1rem">Tudo passa, e o comando segue para a execução já sabendo duas coisas: o esquema de <code>aluno</code> e a página 2.</p>
+    </div>
+  </div>
+
+  <div class="slide slide-content" data-steps="2">
+    <h2>Quando a semântica recusa</h2>
+    <pre style="font-size:1.25rem;margin:0 0 0.6rem">INSERT INTO aluno VALUES (1, 'Ana', 20260001);</pre>
+    <p style="font-size:1.4rem">Os mesmos valores, em outra ordem. O tokenizador e o parser aceitam: a árvore é válida.</p>
+    <div class="step" data-step="1" style="width:100%">
+      <table class="rel-table" style="font-size:1.15rem;margin-top:0.8rem">
+        <tr><th>Pergunta</th><th>O catálogo responde</th><th style="width:7rem">Veredito</th></tr>
+        <tr><td><code>id</code> recebe <code>1</code></td><td><code>id</code> é <code>INT</code></td><td class="ok">passa</td></tr>
+        <tr><td><code>matricula</code> recebe <code>'Ana'</code></td><td><code>matricula</code> é <code>INT</code></td><td class="erro">falha</td></tr>
+      </table>
+      <pre style="font-size:1.1rem;margin-top:0.8rem">erro semântico: coluna matricula é INT, veio 'Ana'</pre>
+    </div>
+    <div class="step" data-step="2">
+      <p style="font-size:1.4rem">A semântica vem antes da execução, então nenhum byte foi escrito. O banco recusa o comando inteiro, e não fica meio registro na página.</p>
+    </div>
+  </div>
+
+  <div class="slide slide-content">
+    <h2>A semântica em pseudocódigo</h2>
+    <pre style="font-size:1.3rem;margin-top:0;line-height:1.6">confere(tabela, valores):
+    se tabela não está no catálogo:
+        erro "tabela não existe"
+    colunas = colunas da tabela, lidas do catálogo
+    se número de valores ≠ número de colunas:
+        erro "esperava N valores, vieram M"
+    para cada par (coluna, valor):
+        se coluna é INT e valor não é número:
+            erro "coluna é INT"
+        se coluna é CHAR(n) e valor não é texto de até n bytes:
+            erro "coluna é CHAR(n)"</pre>
+    <p style="font-size:1.45rem">É toda a análise semântica do <code>INSERT</code>. Nada aqui olha token: a tabela e os valores vêm da árvore, e as colunas vêm do catálogo.</p>
+  </div>
+
+  <div class="slide slide-content" data-steps="1">
+    <h2>A execução em pseudocódigo</h2>
+    <pre style="font-size:1.3rem;margin-top:0;line-height:1.6">executa(sql):
+    árvore = analisa(sql)                         <span class="cmt">// etapas 1 e 2</span>
+    se árvore é INSERT:
+        confere(árvore.tabela, árvore.valores)    <span class="cmt">// etapa 3</span>
+        registro = serializa(árvore.valores)      <span class="cmt">// etapa 4: 28 bytes</span>
+        página = fixa(primeira página da tabela)
+        escreve registro no primeiro slot livre
+        soma 1 ao número de slots ocupados
+        solta(página), marcada como suja
+        devolve "OK 1"</pre>
+    <div class="step" data-step="1">
+      <p style="font-size:1.4rem">A execução não tem nada novo: <code>serializa</code> é do M1, <code>fixa</code> e <code>solta</code> são do M2. O que muda é quem fornece os argumentos: a página vem do catálogo, os valores vêm da árvore.</p>
+    </div>
+  </div>
+
+  <div class="slide slide-content">
+    <h2>Exercício de hoje</h2>
+    <div class="question"><p>Para trazer no papel ao laboratório.</p></div>
+    <ul class="plain">
+      <li><span class="accent">1.</span> Em que etapa cada comando falha, e com qual mensagem?
+        <pre style="font-size:1.05rem;margin:0.4rem 0 0">(a) INSERT INTO alunos VALUES (2, 20260002, 'Bruno');
+(b) INSERT INTO aluno VALUES (2, 20260002);
+(c) INSERT INTO aluno VALUES (2, 20260002, Bruno);
+(d) INSERT INTO aluno VALUES (2, 20260002, 'Maria Eduarda Albuquerque');</pre></li>
+      <li><span class="accent">2.</span> A página 2 está vazia e roda o <code>INSERT</code> da Ana. Escreva a saída de <code>hexdump -C -s 8192 -n 48 dados.db</code> e marque onde o registro começa e termina</li>
+      <li><span class="accent">3.</span> Quantos <code>INSERT</code> cabem na página 2? O que o <code>executa</code> do slide 10 faz no seguinte?</li>
+    </ul>
+  </div>
+
+  <div class="slide slide-appendix">
+    <span class="appendix-tag">Gabarito</span>
+    <h2>Gabarito do item 2</h2>
+    <pre style="font-size:1.1rem;margin-top:0">$ hexdump -C -s 8192 -n 48 dados.db
+00002000  <span class="cmd">01 00</span> <span class="cmd">1c 00</span> 02 00 00 00  00 00 00 00 00 00 00 00  |................|
+00002010  <span class="hl">01 00 00 00</span> <span class="hl">a1 24 35 01</span>  <span class="hl">41 6e 61</span> 00 00 00 00 00  |.....$5.Ana.....|
+00002020  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|</pre>
+    <ul class="plain">
+      <li><code>00002000</code> é 8192, a página 2. No cabeçalho, um slot ocupado e registro de <code>0x1c</code> = 28 bytes</li>
+      <li>O registro começa em <code>00002010</code>: <code>id = 1</code>, <code>matricula = 0x013524a1</code> = 20260001, e <code>Ana</code></li>
+      <li><code>nome</code> é <code>CHAR(20)</code>: depois de <code>Ana</code> vêm 17 bytes zero. O registro termina em <code>0000202b</code></li>
+    </ul>
+  </div>
+</div>
+
+
+<script>
+  const slides   = Array.from(document.querySelectorAll('.slide'));
+  const progress = document.getElementById('progress');
+  const counter  = document.getElementById('counter');
+  const stepDots = document.getElementById('step-dots');
+  let cur = 0, curStep = 0;
+
+  function totalSteps(sl) { return parseInt(sl.dataset.steps || 0); }
+
+  function applyStep(sl, step) {
+    sl.querySelectorAll('.step').forEach(el => {
+      const s = parseInt(el.dataset.step);
+      el.classList.toggle('visible', s <= step);
+    });
+  }
+
+  function updateDots(sl) {
+    const ts = totalSteps(sl);
+    if (ts === 0) { stepDots.classList.remove('visible'); return; }
+    stepDots.classList.add('visible');
+    stepDots.innerHTML = '';
+    for (let i = 0; i <= ts; i++) {
+      const d = document.createElement('div');
+      d.className = 'dot' + (i === curStep ? ' active' : '');
+      stepDots.appendChild(d);
+    }
+  }
+
+  function updateUI() {
+    progress.style.width = ((cur + 1) / slides.length * 100) + '%';
+    counter.textContent  = (cur + 1) + ' / ' + slides.length;
+    updateDots(slides[cur]);
+  }
+
+  function goTo(n) {
+    if (n < 0 || n >= slides.length) return;
+    slides[cur].classList.remove('active');
+    cur = n; curStep = 0;
+    slides[cur].classList.add('active');
+    applyStep(slides[cur], 0);
+    updateUI();
+  }
+
+  function next() {
+    const ts = totalSteps(slides[cur]);
+    if (curStep < ts) { curStep++; applyStep(slides[cur], curStep); updateDots(slides[cur]); }
+    else goTo(cur + 1);
+  }
+
+  function prev() {
+    if (curStep > 0) { curStep--; applyStep(slides[cur], curStep); updateDots(slides[cur]); }
+    else goTo(cur - 1);
+  }
+
+  document.getElementById('btn-next').addEventListener('click', next);
+  document.getElementById('btn-prev').addEventListener('click', prev);
+
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+    if (e.key === 'Home') goTo(0);
+    if (e.key === 'End')  goTo(slides.length - 1);
+    if (e.key.toLowerCase() === 'f') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    }
+  });
+
+  let touchX = null;
+  document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; });
+  document.addEventListener('touchend',   e => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50) dx < 0 ? next() : prev();
+    touchX = null;
+  });
+
+  goTo(0);
+</script>
+</body>
+</html>

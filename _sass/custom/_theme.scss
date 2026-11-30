@@ -1,0 +1,253 @@
+// ==========================================================================
+// Site-wide look: DM Sans titles + Helvetica Neue text,
+// burgundy/copper palette. Sizes and colours come from _type.scss.
+// ==========================================================================
+
+html {
+  font-size: 15px;
+  @include breakpoint($medium) { font-size: 16px; }
+  @include breakpoint($large) { font-size: 17px; }
+}
+
+body {
+  background: $background-color;
+  color: $ink;
+  -webkit-font-smoothing: antialiased;
+}
+
+// --- Headings -------------------------------------------------------------
+h1, h2, h3, h4,
+.page__title {
+  font-family: $serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: $ink;
+}
+
+.page__title {
+  font-size: $fs-h1;
+  margin-bottom: 0.4em;
+}
+
+.page__content {
+  font-size: $fs-body;
+
+  h1 { font-size: $fs-h1; }
+
+  h2 {
+    font-size: $fs-h2;
+    margin-top: 1.6em;
+    padding-bottom: 0.15em;
+    border-bottom: 1px solid $hairline;
+  }
+
+  h3 { font-size: $fs-h3; margin-top: 1.4em; }
+  h4 { font-size: $fs-nav; }
+
+  p, li, dl, dd, dt, td, th, blockquote { font-size: $fs-body; line-height: 1.65; }
+
+  a {
+    text-decoration: none;
+    border-bottom: 1px solid rgba($copper, 0.35);
+    &:hover { border-bottom-color: $copper; }
+  }
+
+  code { font-size: 0.9em; }
+}
+
+.page__meta, .page__taxonomy, .page__date, .page__related-title,
+.pagination, .archive__item-excerpt, .page__share {
+  font-size: $fs-small;
+}
+
+// --- Masthead -------------------------------------------------------------
+.masthead {
+  background: rgba($background-color, 0.95);
+  border-bottom: 1px solid $hairline;
+  backdrop-filter: saturate(140%) blur(6px);
+}
+
+.masthead__inner-wrap {
+  padding: 0.7em 1em;
+  font-family: $sans-serif;
+}
+
+.greedy-nav {
+  background: transparent;
+
+  .site-title {
+    font-family: $serif;
+    font-weight: 700;
+    font-size: $fs-h3;
+  }
+
+  a {
+    font-family: $serif;
+    font-size: $fs-nav;
+    font-weight: 500;
+    color: $ink;
+    &:hover { color: $copper; }
+  }
+
+  .visible-links a::before {
+    background: $copper;
+    height: 2px;
+  }
+
+  button { background: transparent; }
+}
+
+// --- Author sidebar (inner pages) -----------------------------------------
+// The theme shrinks sidebar text to 0.75em; use the shared scale instead.
+.sidebar {
+  p, li {
+    font-size: $fs-small;
+    line-height: 1.5;
+  }
+
+  .author__avatar img {
+    border: 0;
+    padding: 0;
+    box-shadow: 0 0 0 1px $hairline;
+  }
+
+  .author__name {
+    font-family: $serif;
+    font-size: $fs-h3;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .author__bio {
+    font-size: $fs-small;
+    color: $muted;
+    margin-top: 0.3em;
+  }
+
+  .author__urls {
+    li { margin-bottom: 0.35em; padding-left: 0; }
+    a { font-size: $fs-small; color: $ink; &:hover { color: $copper; } }
+  }
+
+  .author__urls-wrapper button {
+    font-family: $sans-serif;
+    font-size: $fs-small;
+    border-color: $hairline;
+    color: $ink;
+  }
+}
+
+// --- Buttons ----------------------------------------------------------------
+.btn, .btn--ghost {
+  font-family: $sans-serif;
+  font-size: $fs-body !important;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 0.65em 1.15em;
+  border-radius: 4px;
+}
+
+.btn--primary {
+  background: $copper;
+  color: #fff !important;
+  &:hover { background: $copper-dark; }
+}
+
+.btn--ghost {
+  display: inline-block;
+  border: 1px solid $ink;
+  color: $ink;
+  text-decoration: none;
+  &:hover { background: $ink; color: #fff; }
+}
+
+// --- Archive / blog list ----------------------------------------------------
+.archive__item-title {
+  font-family: $serif;
+  font-weight: 700;
+  font-size: $fs-h3;
+  a { border: 0; }
+}
+
+.archive__subtitle {
+  font-family: $sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: $fs-label;
+  color: $muted;
+  border-bottom: 1px solid $hairline;
+}
+
+// --- Notices ---------------------------------------------------------------
+.notice, .notice--info {
+  font-size: $fs-body !important;
+  background: $copper-soft;
+  border-radius: 4px;
+  box-shadow: none;
+  border-left: 3px solid $copper;
+}
+
+// --- Footer -----------------------------------------------------------------
+.page__footer {
+  background: $burgundy;
+  color: #d9cccd !important;
+  margin-top: 4em;
+  border-top: 0;
+
+  footer {
+    max-width: $max-width;
+    margin: 0 auto;
+    padding: 3em 1em 2em;
+  }
+
+  a {
+    color: #f0d6cb;
+    text-decoration: none;
+    &:hover { color: #fff; }
+  }
+}
+
+.site-footer__grid {
+  display: grid;
+  gap: 2em;
+  grid-template-columns: 1fr;
+  font-size: $fs-small;
+
+  @include breakpoint($medium) {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+  }
+
+  h4 {
+    margin: 0 0 0.6em;
+    font-family: $serif;
+    font-size: $fs-nav;
+    font-weight: 700;
+    color: #e3a98f;
+  }
+
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { margin: 0 0 0.45em; }
+}
+
+.site-footer__name {
+  font-family: $serif;
+  font-weight: 700;
+  font-size: $fs-h3;
+  color: #fff;
+  margin: 0 0 0.3em;
+}
+
+.site-footer__tagline {
+  margin: 0;
+  line-height: 1.5;
+  max-width: 28em;
+}
+
+.site-footer__copy {
+  margin-top: 2.5em;
+  padding-top: 1.2em;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: $fs-label;
+  color: #a89496;
+}

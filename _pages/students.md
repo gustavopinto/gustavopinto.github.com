@@ -5,6 +5,8 @@ permalink: /students/
 author_profile: true
 ---
 
+## Work with me
+
 I am continuously looking for good people to join my research group, at all levels: undergraduate students (UROP), M.S. students, Ph.D. students, postdocs, or research programmers. Read more [here](/pos-graduacao) if you are interested.
 
 **UPDATE**: As I hold a position in industry, I only accept 1--3 new students per year, at most.

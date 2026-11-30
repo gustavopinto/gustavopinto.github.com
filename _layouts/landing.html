@@ -1,0 +1,100 @@
+---
+layout: default
+---
+
+<div id="main" role="main" class="landing">
+
+  <!-- Hero: text left, large portrait right -->
+  <section class="hero">
+    <div class="hero__text">
+      <p class="eyebrow eyebrow--dot">Software engineering · LLMs · Research</p>
+      <h1 class="hero__name">Gustavo Pinto</h1>
+      <p class="hero__lead">I study, build, and evaluate LLM-based tools for software development, and help engineering organizations adopt them through talks, hands-on training, and advisory work.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="{{ '/services/' | relative_url }}">Services ↗</a>
+        <a class="hero__textlink" href="#about">About me ↓</a>
+      </div>
+      <p class="hero__creds">AI Staff Engineer at iFood · Professor at UFPA</p>
+    </div>
+    <figure class="hero__photo">
+      <img src="{{ '/images/ghlp-portrait-lg.jpg' | relative_url }}" alt="Portrait of Gustavo Pinto">
+    </figure>
+  </section>
+
+  <!-- 01 / About -->
+  <section class="landing__section about" id="about">
+    <div>
+      <p class="section-num">01 / About</p>
+      <h2 class="about__title">Research, engineering, and teaching.</h2>
+    </div>
+    <div class="about__body">
+      {{ content }}
+      <ul class="about__highlights">
+        <li><strong>100+ papers</strong><span>ICSE, TSE, CACM, and others</span></li>
+        <li><strong>MSR Early Career Award · 2022</strong><span>Ric Holt Early Career Achievement</span></li>
+        <li><strong>5,200+ citations</strong><span>h-index 40 · Google Scholar</span></li>
+        <li><strong>Top 2% · 2024</strong><span>most-cited SE researchers (Elsevier)</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 02 / Talks -->
+  <section class="landing__section">
+    <div class="landing__section-head">
+      <div>
+        <p class="section-num">02 / Talks</p>
+        <h2>Recent talks.</h2>
+      </div>
+      <a href="{{ '/talks/' | relative_url }}">All talks ↗</a>
+    </div>
+    {% include talk-cards.html %}
+  </section>
+
+  <!-- 03 / Research & 04 / Writing -->
+  <section class="landing__section split">
+    <div>
+      <p class="section-num">03 / Research</p>
+      <h2>Current focus.</h2>
+      <p>Machine learning and language models applied to software engineering: coding agents in the enterprise, LLM evaluation, and how developers actually adopt AI tools.</p>
+      <ul>
+        <li>ACM SIGSOFT Distinguished Paper Award, ICSE 2021</li>
+        <li>JSS Paper of the Year, 2019</li>
+        <li>CNPq research productivity fellow since 2020 (renewed 2023 and 2026)</li>
+      </ul>
+      <a class="arrow-link" href="{{ '/publications/' | relative_url }}">All publications, with preprints ↗</a>
+    </div>
+    <div>
+      <p class="section-num">04 / Writing</p>
+      <h2>From the blog.</h2>
+      <ul class="post-list">
+        {% for post in site.posts limit: 4 %}
+        <li>
+          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %Y" }}</time>
+        </li>
+        {% endfor %}
+      </ul>
+      <a class="arrow-link" href="https://ml4se.substack.com/">ML4SE newsletter (in Portuguese) ↗</a>
+    </div>
+  </section>
+
+  <!-- 05 / Services: dark call-to-action block -->
+  <section class="cta">
+    <div>
+      <p class="section-num">05 / Services</p>
+      <h2>Bringing research into engineering teams.</h2>
+      <p>For engineering leaders and teams adopting LLMs in software development who want decisions grounded in evidence.</p>
+      <a class="btn cta__btn" href="{{ '/services/' | relative_url }}">See all services ↗</a>
+    </div>
+    <ol class="cta__list">
+      <li><a href="{{ '/services/#training' | relative_url }}"><span>01</span>Training for engineering teams</a></li>
+      <li><a href="{{ '/services/#consulting' | relative_url }}"><span>02</span>Consulting on AI adoption</a></li>
+      <li><a href="{{ '/services/#mentoring' | relative_url }}"><span>03</span>Mentoring for tech leads &amp; managers</a></li>
+      <li><a href="{{ '/services/#development' | relative_url }}"><span>04</span>Research &amp; development projects</a></li>
+      <li><a href="{{ '/talks/' | relative_url }}"><span>05</span>Keynotes &amp; internal tech talks</a></li>
+    </ol>
+  </section>
+
+  <p class="landing__quick">Quick links: <a href="{{ '/students/' | relative_url }}">students: work with me</a> · <a href="{{ '/about/' | relative_url }}">full bio</a> · <a href="{{ '/cv-of-failures/' | relative_url }}">CV of failures</a> · mail<span style="display:none">ignorethis</span>@gustavopinto.org</p>
+
+</div>

@@ -10,7 +10,7 @@
     <meta charset="utf-8">
 
 <!-- begin _includes/seo.html --><title>Home - Gustavo Pinto</title>
-<meta name="description" content="Soft Eng Professor and Researcher ">
+<meta name="description" content="Professor and AI Staff Engineer working on software engineering with LLMs ">
 
 
   <meta name="author" content="Gustavo Pinto">
@@ -23,7 +23,7 @@
 <meta property="og:url" content="http://localhost:4000/">
 
 
-  <meta property="og:description" content="Soft Eng Professor and Researcher ">
+  <meta property="og:description" content="Professor and AI Staff Engineer working on software engineering with LLMs ">
 
 
 
@@ -31,7 +31,7 @@
 
   <meta name="twitter:site" content="@gustavopinto">
   <meta name="twitter:title" content="Home">
-  <meta name="twitter:description" content="Soft Eng Professor and Researcher ">
+  <meta name="twitter:description" content="Professor and AI Staff Engineer working on software engineering with LLMs ">
   <meta name="twitter:url" content="http://localhost:4000/">
 
   
@@ -107,14 +107,14 @@
 
 
     <!-- start custom head snippets -->
-
-<!-- insert favicons. use https://realfavicongenerator.net/ -->
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600;9..40,700&display=swap">
 <!-- end custom head snippets -->
 
   </head>
 
-  <body class="layout--single">
+  <body class="layout--landing">
     <nav class="skip-links">
   <h2 class="screen-reader-text">Skip links</h2>
   <ul>
@@ -140,17 +140,17 @@
           
         </a>
         <ul class="visible-links"><li class="masthead__menu-item">
+              <a href="/talks/">Talks</a>
+            </li><li class="masthead__menu-item">
+              <a href="/services/">Services</a>
+            </li><li class="masthead__menu-item">
               <a href="/publications/">Publications</a>
             </li><li class="masthead__menu-item">
               <a href="/blog/">Blog</a>
             </li><li class="masthead__menu-item">
-              <a href="/students/">Students</a>
-            </li><li class="masthead__menu-item">
               <a href="/teaching/">Teaching</a>
             </li><li class="masthead__menu-item">
-              <a href="/reading/">Reading</a>
-            </li><li class="masthead__menu-item">
-              <a href="/misc/">Misc</a>
+              <a href="/students/">Students</a>
             </li><li class="masthead__menu-item">
               <a href="/about/">About</a>
             </li></ul>
@@ -174,216 +174,146 @@
 
 
     <div class="initial-content">
-      
+      <div id="main" role="main" class="landing">
 
-
-
-<div id="main" role="main">
-  
-  <div class="sidebar sticky">
-  
-
-
-<div itemscope itemtype="https://schema.org/Person">
-
-  
-    <div class="author__avatar">
-      
-        <img src="/lost+found/ghlp4.png" alt="Gustavo Pinto" itemprop="image">
-      
-    </div>
-  
-
-  <div class="author__content">
-    
-      <h3 class="author__name" itemprop="name">Gustavo Pinto</h3>
-    
-    
-      <div class="author__bio" itemprop="description">
-        <p>Professor &amp; Researcher</p>
-
+  <!-- Hero: text left, large portrait right -->
+  <section class="hero">
+    <div class="hero__text">
+      <p class="eyebrow eyebrow--dot">Software engineering · LLMs · Research</p>
+      <h1 class="hero__name">Gustavo Pinto</h1>
+      <p class="hero__lead">I study, build, and evaluate LLM-based tools for software development, and help engineering organizations adopt them through talks, hands-on training, and advisory work.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="/services/">Services ↗</a>
+        <a class="hero__textlink" href="#about">About me ↓</a>
       </div>
-    
+      <p class="hero__creds">AI Staff Engineer at iFood · Professor at UFPA</p>
+    </div>
+    <figure class="hero__photo">
+      <img src="/images/ghlp-portrait-lg.jpg" alt="Portrait of Gustavo Pinto">
+    </figure>
+  </section>
+
+  <!-- 01 / About -->
+  <section class="landing__section about" id="about">
+    <div>
+      <p class="section-num">01 / About</p>
+      <h2 class="about__title">Research, engineering, and teaching.</h2>
+    </div>
+    <div class="about__body">
+      <p>I’m an <strong>AI Staff Engineer</strong> at <a href="https://www.ifoodpago.com.br/">iFood Pago</a>, working on LLM assessments, and an <strong>Assistant Professor</strong> at the <a href="http://www.computacao.ufpa.br/">Faculty of Computing</a> of the <a href="http://www.ufpa.br/">Federal University of Pará</a>, Brazil.</p>
+
+<p>In 2021 I moved to industry while keeping my (now part-time) role at UFPA, and spent five years at <a href="https://www.zup.com.br/">Zup Innovation</a> leading R&amp;D on software development processes and tools. My research today focuses on machine learning and language models for software engineering; earlier, I worked on refactoring, human aspects of software development, and open source.</p>
+
+<p>Outside work: jiu jitsu (<a href="/blog/got-another-phd/">black belt</a>), judo, running, biking, and three kids.</p>
+
+      <ul class="about__highlights">
+        <li><strong>100+ papers</strong><span>ICSE, TSE, CACM, and others</span></li>
+        <li><strong>MSR Early Career Award · 2022</strong><span>Ric Holt Early Career Achievement</span></li>
+        <li><strong>5,200+ citations</strong><span>h-index 40 · Google Scholar</span></li>
+        <li><strong>Top 2% · 2024</strong><span>most-cited SE researchers (Elsevier)</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 02 / Talks -->
+  <section class="landing__section">
+    <div class="landing__section-head">
+      <div>
+        <p class="section-num">02 / Talks</p>
+        <h2>Recent talks.</h2>
+      </div>
+      <a href="/talks/">All talks ↗</a>
+    </div>
+    <div class="talk-grid">
+  
+  <a class="talk-card" href="/assets/slides/semla-2026/">
+    <div class="talk-card__thumb">
+      <img src="/images/talks/semla-2026.jpg" alt="First slide of “Lessons from Building an Enterprise Coding Agent”" loading="lazy">
+    </div>
+    <div class="talk-card__body">
+      <p class="talk-card__meta">SEMLA 2026 · Invited talk</p>
+      <h3>Lessons from Building an Enterprise Coding Agent</h3>
+      <p>What we learned taking an internal coding agent from prototype to daily use by engineering teams: adoption, evaluation, and the open questions that remain.</p>
+    </div>
+  </a>
+  
+  <div class="talk-card talk-card--static">
+    <div class="talk-card__thumb">
+      <img src="/images/talks/niveis-adocao.jpg" alt="First slide of “Levels of AI Adoption in Software Engineering”" loading="lazy">
+    </div>
+    <div class="talk-card__body">
+      <p class="talk-card__meta">2026 · Industry talk (in Portuguese)</p>
+      <h3>Levels of AI Adoption in Software Engineering</h3>
+      <p>A practical map from autocomplete to agent factories: what changes at each level, real cases from companies, and the risks teams face along the way.</p>
+    </div>
   </div>
-
-  <div class="author__urls-wrapper">
-    <button class="btn btn--inverse">Follow</button>
-    <ul class="author__urls social-icons">
-      
-        <li itemprop="homeLocation" itemscope itemtype="https://schema.org/Place">
-          <i class="fas fa-fw fa-map-marker-alt" aria-hidden="true"></i> <span itemprop="name">Belém, Brazil</span>
-        </li>
-      
-
-      
-        
-          
-            <li><a href="https://gustavopinto.org" rel="nofollow noopener noreferrer"><i class="fas fa-fw fa-link" aria-hidden="true"></i><span class="label">Website</span></a></li>
-          
-        
-          
-            <li><a href="https://twitter.com/gustavopinto" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-twitter-square" aria-hidden="true"></i><span class="label">Twitter</span></a></li>
-          
-        
-          
-        
-          
-            <li><a href="https://github.com/gustavopinto" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i><span class="label">GitHub</span></a></li>
-          
-        
-          
-        
-      
-
-      
-
-      
-        <li>
-          <a href="mailto:gpinto@ufpa.br">
-            <meta itemprop="email" content="gpinto@ufpa.br" />
-            <i class="fas fa-fw fa-envelope-square" aria-hidden="true"></i><span class="label">Email</span>
-          </a>
-        </li>
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      <!--
-  <li>
-    <a href="http://link-to-whatever-social-network.com/user/" itemprop="sameAs" rel="nofollow noopener noreferrer">
-      <i class="fas fa-fw" aria-hidden="true"></i> Custom Social Profile Link
-    </a>
-  </li>
--->
-    </ul>
-  </div>
+  
 </div>
 
-  
-  </div>
+  </section>
 
-
-
-  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
-    <meta itemprop="headline" content="Home">
-    
-    
-    
-
-    <div class="page__inner-wrap">
-      
-        <header>
-          <h1 id="page-title" class="page__title" itemprop="headline">Home
-</h1>
-          
-        </header>
-      
-
-      <section class="page__content" itemprop="text">
-        
-        <p>Hi, I’m <strong>Gustavo Pinto</strong>.</p>
-
-<p>I’m an <strong>Assistant Professor</strong> at the <a href="http://www.computacao.ufpa.br/">Faculty of Computing</a> of the <a href="http://www.ufpa.br/">Federal University of Pará</a>, Brazil, and a <strong>Staff Engineer</strong> at <a href="https://tech.ifood.com.br/">iFood Tech</a>.</p>
-
-<p>I’m a <a href="/publications/">well-published author</a> with over 100 papers published in venues like <a href="/publications/cacm2017">CACM</a>, <a href="http://gustavopinto.github.io/lost+found/tse2019.pdf">TSE</a>, and <a href="http://gustavopinto.github.io/lost+found/icse2018.pdf">ICSE</a>. I also give <a href="https://speakerdeck.com/gustavopinto">talks</a> at conferences and write on my <a href="/blog/">blog</a>.</p>
-
-<p>If you are a student looking to work with me, <a href="https://gustavopinto.org/students/">read this first</a>.</p>
-
-<h3 id="frequently-needed-info">Frequently needed info</h3>
-
-<ul>
-  <li>Email: mail<span style="display:none">ignorethis</span>@gustavopinto.org (short emails preferred)</li>
-  <li><a href="https://speakerdeck.com/gustavopinto">Talks and slides</a> — if you’d like me to speak at your event, feel free to reach out</li>
-  <li><a href="/publications/">Publications</a> — all papers, including preprints</li>
-  <li><a href="/cv-of-failures/">CV of failures</a> — to remember that every publication hides a rejection</li>
-  <li>LinkedIn: <a href="https://www.linkedin.com/in/ghlp/">ghlp</a></li>
-  <li>Twitter/X: <a href="http://twitter.com/gustavopinto/">@gustavopinto</a></li>
-</ul>
-
-<h3 id="research--development">Research &amp; Development</h3>
-
-<p>In 2021 I’ve transitioned to industry, while maintaining my (now part time) role at UFPA. I’ve worked five years at <a href="https://www.zup.com.br/">Zup Innovation</a>, conducting research &amp; development initiatives to improve the software development process and tools. In 2026 I started at <a href="https://tech.ifood.com.br/">iFood Tech</a>, working on LLM assessments. This move reflected a lot in my research agenda. My current research focuses on machine learning and language models to improve software engineering tasks.</p>
-
-<p>In the past, I had broader interests, including refactoring (<em>e.g.</em>, <a href="http://gustavopinto.org/lost+found/jss2019b.pdf">JSS’2019</a>), human aspects of software development (<em>e.g.</em>, <a href="http://gustavopinto.github.io/lost+found/icse2018.pdf">ICSE’2018</a>), and open source software (<em>e.g.</em>, <a href="http://gustavopinto.github.io/lost+found/icse-seet2019.pdf">ICSE-SEET’2019</a>).</p>
-
-<p>You can see my list of <a href="/publications/">publications here</a>, along with <strong><em>all</em></strong> preprints. I also maintain my <a href="/cv-of-failures/">cv of failure</a>.</p>
-
-<h3 id="minibio">Minibio</h3>
-
-<p>Gustavo is an Assistant Professor at the Federal University of Pará and a Staff Engineer at iFood, in Brazil. He is currently focused on applying machine learning and LLMs to improve software engineering tasks. He is a well-published author, with over 100 research papers. He also offers training and consulting services for Brazilian companies.</p>
-
-<h3 id="fun">Fun</h3>
-
-<p>Beyond the above, I also enjoy:</p>
-<ul>
-  <li>Training jiu jitsu (<a href="/blog/got-another-phd/">black belt</a>) &amp; judo (yellow belt)</li>
-  <li>Running and biking</li>
-  <li>Having fun with my three kids :)</li>
-</ul>
-
-        
-      </section>
-
-      <footer class="page__meta">
-        
-        
-
-
-        
-      </footer>
-
-      
-
-      
+  <!-- 03 / Research & 04 / Writing -->
+  <section class="landing__section split">
+    <div>
+      <p class="section-num">03 / Research</p>
+      <h2>Current focus.</h2>
+      <p>Machine learning and language models applied to software engineering: coding agents in the enterprise, LLM evaluation, and how developers actually adopt AI tools.</p>
+      <ul>
+        <li>ACM SIGSOFT Distinguished Paper Award, ICSE 2021</li>
+        <li>JSS Paper of the Year, 2019</li>
+        <li>CNPq research productivity fellow since 2020 (renewed 2023 and 2026)</li>
+      </ul>
+      <a class="arrow-link" href="/publications/">All publications, with preprints ↗</a>
     </div>
+    <div>
+      <p class="section-num">04 / Writing</p>
+      <h2>From the blog.</h2>
+      <ul class="post-list">
+        
+        <li>
+          <a href="/blog/tips-for-being-a-good-student/">Tips and Tricks for Being a Good Student in the LLM Era</a>
+          <time datetime="2026-06-10T00:00:00-03:00">June 2026</time>
+        </li>
+        
+        <li>
+          <a href="/blog/from-academia-to-industry/">From Academia to Industry: A Letter to My 2021 Self</a>
+          <time datetime="2026-04-19T00:00:00-03:00">April 2026</time>
+        </li>
+        
+        <li>
+          <a href="/blog/got-another-phd/">Got Another PhD</a>
+          <time datetime="2025-12-24T00:00:00-03:00">December 2025</time>
+        </li>
+        
+        <li>
+          <a href="/blog/10-years-in-academia-from-passion-to-profession/">10 Years in Academia: From Passion to Profession</a>
+          <time datetime="2025-03-06T00:00:00-03:00">March 2025</time>
+        </li>
+        
+      </ul>
+      <a class="arrow-link" href="https://ml4se.substack.com/">ML4SE newsletter (in Portuguese) ↗</a>
+    </div>
+  </section>
 
-    
-  </article>
+  <!-- 05 / Services: dark call-to-action block -->
+  <section class="cta">
+    <div>
+      <p class="section-num">05 / Services</p>
+      <h2>Bringing research into engineering teams.</h2>
+      <p>For engineering leaders and teams adopting LLMs in software development who want decisions grounded in evidence.</p>
+      <a class="btn cta__btn" href="/services/">See all services ↗</a>
+    </div>
+    <ol class="cta__list">
+      <li><a href="/services/#training"><span>01</span>Training for engineering teams</a></li>
+      <li><a href="/services/#consulting"><span>02</span>Consulting on AI adoption</a></li>
+      <li><a href="/services/#mentoring"><span>03</span>Mentoring for tech leads &amp; managers</a></li>
+      <li><a href="/services/#development"><span>04</span>Research &amp; development projects</a></li>
+      <li><a href="/talks/"><span>05</span>Keynotes &amp; internal tech talks</a></li>
+    </ol>
+  </section>
 
-  
-  
+  <p class="landing__quick">Quick links: <a href="/students/">students: work with me</a> · <a href="/about/">full bio</a> · <a href="/cv-of-failures/">CV of failures</a> · mail<span style="display:none">ignorethis</span>@gustavopinto.org</p>
+
 </div>
 
     </div>
@@ -406,37 +336,46 @@
         <!-- start custom footer snippets -->
 
 <!-- end custom footer snippets -->
-        <div class="page__footer-follow">
-  <ul class="social-icons">
-    
-      <li><strong>Follow:</strong></li>
-    
+        <div class="site-footer__grid">
+  <div>
+    <p class="site-footer__name">Gustavo Pinto</p>
+    <p class="site-footer__tagline">Professor at the Federal University of Pará and AI Staff Engineer at iFood. Research and practice on software engineering with LLMs.</p>
+  </div>
 
-    
-      
-        
-          <li><a href="gustavopinto" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-twitter-square" aria-hidden="true"></i> Twitter</a></li>
-        
-      
-        
-      
-        
-          <li><a href="gustavopinto" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
-        
-      
-        
-      
-        
-      
-        
-      
-    
+  <div>
+    <h4>Services</h4>
+    <ul>
+      <li><a href="/talks/">Talks</a></li>
+      <li><a href="/services/">Training, consulting &amp; mentoring</a></li>
+      <li><a href="https://llmbootcamp.dev/">LLM4Devs bootcamps</a></li>
+      <li><a href="https://ml4se.substack.com/">ML4SE newsletter</a></li>
+    </ul>
+  </div>
 
-    <li><a href="/feed.xml"><i class="fas fa-fw fa-rss-square" aria-hidden="true"></i> Feed</a></li>
-  </ul>
+  <div>
+    <h4>Academia</h4>
+    <ul>
+      <li><a href="/publications/">Publications</a></li>
+      <li><a href="/students/">Students</a></li>
+      <li><a href="/reading/">Reading</a></li>
+      <li><a href="/cv-of-failures/">CV of failures</a></li>
+      <li><a href="/misc/">Misc</a></li>
+    </ul>
+  </div>
+
+  <div>
+    <h4>Elsewhere</h4>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/ghlp/" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://scholar.google.com/citations?user=dOeggYMAAAAJ&amp;hl=en" rel="noopener">Google Scholar</a></li>
+      <li><a href="https://github.com/gustavopinto" rel="noopener">GitHub</a></li>
+      <li><a href="https://twitter.com/gustavopinto" rel="noopener">Twitter/X</a></li>
+      <li><a href="/feed.xml">RSS</a></li>
+    </ul>
+  </div>
 </div>
 
-<div class="page__footer-copyright">&copy; 2026 Gustavo Pinto. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/" rel="nofollow">Minimal Mistakes</a>.</div>
+<div class="site-footer__copy">&copy; 2026 Gustavo Pinto · mail<span style="display:none">ignorethis</span>@gustavopinto.org</div>
 
       </footer>
     </div>

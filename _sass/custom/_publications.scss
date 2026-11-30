@@ -8,12 +8,13 @@
     margin-top: 2em;
     margin-bottom: 0.5em;
     padding: 0.15em 0.5em;
-    border-left: 3px solid #2e4057;
+    border-left: 3px solid #a24e2f;
     background-color: transparent;
-    font-size: 0.95em;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    color: #2e4057;
+    font-family: $serif;
+    font-size: $fs-h3;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: #a24e2f;
     line-height: 1.3;
     border-radius: 0;
   }
@@ -22,33 +23,32 @@
     margin-top: 0.3em;
   }
 
-  // Botões/links de recurso ao final de cada publicação (Preprint, Blog, Slides, etc.)
+  // Links de recurso ao final de cada publicação (Preprint, Blog, Slides, etc.):
+  // discretos, em texto pequeno e cinza, sem caixa.
   a:has(> .fa),
   a:has(> .fas),
   a:has(> .far) {
-    display: inline-block;
-    margin: 0.2em 0.35em 0.2em 0;
-    padding: 0.35em 0.7em;
-    font-size: 0.9em;
-    font-weight: 500;
+    display: inline;
+    margin: 0;
+    padding: 0;
+    font-size: $fs-small;
+    font-weight: 400;
     text-decoration: none;
-    color: #2e4057;
-    background-color: #e8ecf1;
-    border: 1px solid #c5cdd9;
-    border-radius: 6px;
-    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+    color: $muted;
+    background: none;
+    border: 0;
 
     &:hover {
-      background-color: #2e4057;
-      border-color: #2e4057;
-      color: #fff;
+      color: $copper;
+      text-decoration: underline;
     }
 
     .fa,
     .fas,
     .far {
-      margin-right: 0.35em;
-      opacity: 0.95;
+      margin-right: 0.2em;
+      font-size: 0.9em;
+      opacity: 0.8;
     }
   }
 
@@ -59,4 +59,10 @@
     margin-left: 0;
   }
 
+}
+
+// Author/title links: colour is enough, underlines make long lists noisy.
+.publications-page .page__content a {
+  border-bottom: 0;
+  &:hover { text-decoration: underline; }
 }

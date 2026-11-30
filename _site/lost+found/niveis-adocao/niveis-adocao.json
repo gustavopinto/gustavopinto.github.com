@@ -1,0 +1,686 @@
+{
+ "title": "Níveis de adoção de IA na engenharia de software",
+ "lang": "pt-BR",
+ "handle": "linkedin.com/in/ghlp",
+ "author": {
+  "name": "Gustavo Pinto",
+  "roles": [
+   "AI Staff Engineer, iFood",
+   "Professor, UFPA"
+  ],
+  "contacts": [
+   [
+    "linkedin",
+    "linkedin.com/in/ghlp"
+   ],
+   [
+    "mail",
+    "mail@gustavopinto.org"
+   ],
+   [
+    "web",
+    "gustavopinto.org"
+   ],
+   [
+    "news",
+    "ML4SE.substack.com"
+   ]
+  ]
+ },
+ "slides": [
+  {
+   "layout": "cover",
+   "title": "Níveis de adoção de IA",
+   "subtitle": "do autocomplete à fábrica: um guia para FDEs"
+  },
+  {
+   "layout": "qr",
+   "lines": [
+    "Pegue o celular! 📱",
+    "Entre em **menti.com**",
+    "e use o código",
+    "**4392 9443**"
+   ],
+   "image": "img/menti-qr.png"
+  },
+  {
+   "layout": "stairs",
+   "title": "Sete degraus: quem muda é você, não a ferramenta",
+   "lead": "A cada degrau, você escreve menos código e cuida mais da **verificação**",
+   "steps": [
+    [
+     "0",
+     "Sem IA",
+     "Escreve tudo"
+    ],
+    [
+     "1",
+     "Autocomplete e chat",
+     "Escreve e pergunta"
+    ],
+    [
+     "2",
+     "Agente supervisionado",
+     "Aprova cada passo"
+    ],
+    [
+     "3",
+     "Contexto codificado",
+     "Revisa o diff"
+    ],
+    [
+     "4",
+     "Trabalho em segundo plano",
+     "Distribui tarefas"
+    ],
+    [
+     "5",
+     "Workflow e orquestração",
+     "Desenha o processo"
+    ],
+    [
+     "6",
+     "Fábrica autônoma",
+     "Desenha os testes"
+    ]
+   ],
+   "gradient": true
+  },
+  {
+   "layout": "sidebar",
+   "side": "Nível 0",
+   "title": "Sem IA",
+   "bullets": [
+    "Samsung vazou código no `ChatGPT`[^samsung] e cortou o acesso",
+    "JPMorgan também bloqueou, por regulação[^jpm]",
+    "`Gentoo` e `NetBSD` proíbem código gerado, com medo de **copyright**[^gentoo]"
+   ],
+   "shots": [
+    [
+     "img/niveis/netbsd-regra.jpg",
+     "NetBSD Commit Guidelines",
+     "netbsd"
+    ]
+   ],
+   "desc": "Ninguém usa IA: ou a empresa proibiu, ou o time não quis."
+  },
+  {
+   "layout": "sidebar",
+   "side": "Nível 1",
+   "title": "Autocomplete e chat",
+   "bullets": [
+    "`Copilot` e `Cursor Tab` completam; `ChatGPT` tira a dúvida",
+    "Peng et al.: com `Copilot`, 55,8% mais rápido[^peng]"
+   ],
+   "shots": [
+    [
+     "img/niveis/copilot-ghost-hover.jpg",
+     "Copilot no VS Code: Tab aceita a sugestão",
+     "vscode-copilot"
+    ]
+   ],
+   "desc": "A IA completa a linha ou tira dúvida; você copia, cola e ajeita.",
+   "shots_width": 470
+  },
+  {
+   "layout": "howto",
+   "title": "Nível 1: por onde começar",
+   "cards": [
+    {
+     "title": "O que passar",
+     "bullets": [
+      "Aquele regex, o mapper de JSON, a query chata",
+      "A API que você nunca usou"
+     ]
+    },
+    {
+     "title": "Como passar",
+     "bullets": [
+      "Cole o contrato OpenAPI e um payload de verdade",
+      "Uma pergunta por vez"
+     ]
+    },
+    {
+     "title": "Como confiar",
+     "bullets": [
+      "Rode antes de colar",
+      "Confira se o pacote sugerido existe mesmo"
+     ]
+    }
+   ],
+   "fill": true
+  },
+  {
+   "layout": "sidebar",
+   "side": "Nível 2",
+   "title": "Agente supervisionado",
+   "bullets": [
+    "`Claude Code`, `Cursor` e o modo agente do `Copilot`",
+    "O modelo **raciocina**, escolhe uma _tool_ (ler, editar, rodar) e repete[^cc-how]",
+    "Na Zup, fizemos o nosso: o `CodeGen`, por segurança e compliance[^codegen]"
+   ],
+   "shots": [
+    [
+     "img/niveis/claude-code-permissao.jpg",
+     "Claude Code pedindo permissão",
+     "cc-perms"
+    ],
+    [
+     "img/niveis/agentic-loop.jpg",
+     "O loop agêntico do Claude Code",
+     "cc-how"
+    ]
+   ],
+   "desc": "O agente lê, edita e roda comando; você aprova (ou não) cada passo.",
+   "shots_width": 470
+  },
+  {
+   "layout": "practice",
+   "title": "Nível 2: quem já faz e onde deu ruim",
+   "shots": [
+    [
+     "img/niveis/sandbox.jpg",
+     "Anthropic, out/2025",
+     "sandbox"
+    ],
+    [
+     "img/niveis/replit-admite.jpg",
+     "Agente do Replit se explica, jul/2025",
+     "replit-reg"
+    ]
+   ],
+   "left": {
+    "title": "Deu certo",
+    "bullets": [
+     "Zup + `Claude Code` + `Figma`: 8 telas em **2 horas**, não 10 dias[^zup-claude]",
+     "Anthropic: com sandbox, 84% menos pedidos de permissão[^sandbox]",
+     "METR: devs experientes ficaram **19% mais lentos** e juravam estar mais rápidos[^metr25]"
+    ]
+   },
+   "right": {
+    "title": "Deu ruim",
+    "bullets": [
+     "`Replit`: o agente **apagou o banco de produção** no code freeze[^replit]",
+     "Cansou de aprovar? Vira YOLO, e sem sandbox",
+     "Cada passo reenvia o contexto: **US$ 13** por dev/dia no `Claude Code`[^cc-costs]"
+    ],
+    "shots": [
+     1
+    ]
+   }
+  },
+  {
+   "layout": "howto",
+   "title": "Nível 2: por onde começar",
+   "cards": [
+    {
+     "title": "O que passar",
+     "bullets": [
+      "Mudança pequena: um endpoint, um mapper",
+      "Bug que você sabe reproduzir"
+     ]
+    },
+    {
+     "title": "Como passar",
+     "bullets": [
+      "Peça um plano antes do código",
+      "Diga quais arquivos e qual teste tem que passar",
+      "Modelo caro só quando precisa"
+     ]
+    },
+    {
+     "title": "Como confiar",
+     "bullets": [
+      "Commit antes de cada pedido[^anthropic-teams]",
+      "Credencial de homologação, nunca de produção"
+     ]
+    }
+   ],
+   "example": [
+    "o iFood liberou LLM para os **8 mil** colaboradores, mas por uma plataforma própria que tira os dados pessoais antes de o prompt sair de casa[^ifood]",
+    "no iFood, cada pessoa tem **US$ 100** por mês para modelos de fronteira e uso livre de modelos baratos, como o `DeepSeek` (política interna)"
+   ],
+   "image": [
+    "img/niveis/ifood-jacare.png",
+    "iFood, 2026 (dados internos)"
+   ]
+  },
+  {
+   "layout": "sidebar",
+   "side": "Nível 3",
+   "title": "Contexto codificado",
+   "bullets": [
+    "`AGENTS.md`[^agentsmd], `CLAUDE.md` e `.cursor/rules`",
+    "Skills e MCP com a documentação da casa",
+    "Tudo isso junto ganhou nome: _harness_[^harness]"
+   ],
+   "shots": [
+    [
+     "img/niveis/harness-fowler.jpg",
+     "Harness: guias antes, sensores depois, Böckeler",
+     "fowler-harness"
+    ],
+    [
+     "img/niveis/agentsmd.jpg",
+     "agents.md",
+     "agentsmd"
+    ]
+   ],
+   "desc": "O repositório aprende a se explicar[^factory-ready]: regras, docs e testes que o agente lê sozinho.",
+   "shots_width": 470
+  },
+  {
+   "layout": "practice",
+   "title": "Nível 3: quem já faz e onde deu ruim",
+   "shots": [],
+   "left": {
+    "title": "Deu certo",
+    "bullets": [
+     "iFood: **502 skills** num catálogo para ~8 mil engenheiros",
+     "`AGENTS.md` já está em 60 mil projetos abertos[^agentsmd]"
+    ]
+   },
+   "right": {
+    "title": "Deu ruim",
+    "bullets": [
+     "No iFood, **1 em cada 3** skills não faz o que promete",
+     "74% dos arquivos de regras nunca mais são mexidos[^ramp]",
+     "Rules File Backdoor: unicode invisível escondido nas regras[^pillar]"
+    ],
+    "image": [
+     "img/niveis/n3-rules-backdoor-crop.jpg",
+     "O que o agente lê escondido nas regras, Pillar, mar/2025",
+     "pillar"
+    ]
+   }
+  },
+  {
+   "layout": "howto",
+   "title": "Nível 3: por onde começar",
+   "cards": [
+    {
+     "title": "O que passar",
+     "bullets": [
+      "O que o time faz toda semana: endpoint novo no padrão, política nova no gateway"
+     ]
+    },
+    {
+     "title": "Como passar",
+     "bullets": [
+      "`AGENTS.md` com o guia de APIs da casa",
+      "Poucas ferramentas e erros que explicam o que fazer[^tools-agents]",
+      "Capriche no _harness_, não no prompt[^codegen]"
+     ]
+    },
+    {
+     "title": "Como confiar",
+     "bullets": [
+      "Lint e teste de contrato no CI",
+      "Leia o que a skill executa, não só a descrição",
+      "_Hooks_ rodam os testes a cada edição[^hooks]"
+     ]
+    }
+   ],
+   "example": "no iFood, `Copilot`, `Cursor` e `Claude Code` consultam a mesma documentação de engenharia, via um MCP interno, o `Tompero Docs`[^ifood]"
+  },
+  {
+   "layout": "sidebar",
+   "side": "Nível 4",
+   "title": "Trabalho em segundo plano",
+   "bullets": [
+    "`Codex`, `Devin`, `Jules` e o coding agent do `Copilot`",
+    "Shapiro: o dev vira gerente de agentes[^shapiro]",
+    "Ferino et al.: quanto você passa depende da **confiança**[^ferino]"
+   ],
+   "shots": [
+    [
+     "img/niveis/n4-copilot-agent-pr.jpg",
+     "PR do Copilot mergeado no dotnet/runtime",
+     "copilot-pr"
+    ],
+    [
+     "img/niveis/ferino.jpg",
+     "Ferino et al., ICSE 2027",
+     "ferino"
+    ]
+   ],
+   "desc": "Você abre a issue, vai tomar um café, e o agente volta com um **PR**."
+  },
+  {
+   "layout": "practice",
+   "title": "Nível 4: quem já faz e onde deu ruim",
+   "shots": [
+    [
+     "img/niveis/n4-meli-resultados.jpg",
+     "Mercado Livre: resultados com Claude Code",
+     "meli-claude"
+    ],
+    [
+     "img/niveis/n4-stripe-minion-run.jpg",
+     "Minion da Stripe pronto para abrir o PR",
+     "stripe"
+    ]
+   ],
+   "left": {
+    "title": "Deu certo",
+    "bullets": [
+     "Mercado Livre: **40% do código** em produção escrito pelo `Claude` e revisado por gente[^meli-claude]",
+     "Stripe: mais de 1.000 PRs de agente por semana[^stripe]"
+    ]
+   },
+   "right": {
+    "title": "Deu ruim",
+    "bullets": [
+     "Agora o gargalo é a **revisão** humana[^spotify]",
+     "Uber torrou o orçamento de IA de 2026 em **abril**[^uber]",
+     "Ninguém mais lembra como o código funciona"
+    ]
+   }
+  },
+  {
+   "layout": "howto",
+   "title": "Nível 4: por onde começar",
+   "cards": [
+    {
+     "title": "O que passar",
+     "bullets": [
+      "Issue bem fechada: migração, teste, CVE"
+     ]
+    },
+    {
+     "title": "Como passar",
+     "bullets": [
+      "Spec com critério de aceite, tipo `OpenSpec`[^openspec]",
+      "Modelo caro planeja, modelo barato executa"
+     ]
+    },
+    {
+     "title": "Como confiar",
+     "bullets": [
+      "PR com prova: teste, print, log[^ramp-inspect]",
+      "Gente lê o que mexe em auth e dados[^aula08]",
+      "Meça custo por PR, não por pessoa"
+     ]
+    }
+   ],
+   "example": [
+    "no iFood, um `Claude Code` com MCP de GitLab, banco e Kubernetes roda a **cada minuto**: olha logs e pods, consulta produção e ajusta MRs (uso interno)",
+    "no Itaú, com spec, playbook e revisão humana, o `Devin` migrou 59 BFFs de .NET para Java **6x** mais rápido[^itau-devin]"
+   ]
+  },
+  {
+   "layout": "sidebar",
+   "side": "Nível 5",
+   "title": "Workflow e orquestração",
+   "bullets": [
+    "`CodeRabbit` e `Copilot` fazem a primeira revisão do PR",
+    "Mercado Livre: **20% do código** passa por IA antes de produção[^meli-20]",
+    "Subagentes: um planeja, outro codifica, outro revisa[^subagents]"
+   ],
+   "shots": [
+    [
+     "img/niveis/copilot-review-comentario.jpg",
+     "Copilot revisando um PR",
+     "copilot-review"
+    ],
+    [
+     "img/niveis/agent-view.jpg",
+     "Claude Code: vários agentes em paralelo",
+     "agent-view"
+    ]
+   ],
+   "desc": "Agente vira etapa do processo: um evento dispara, vários rodam juntos.",
+   "shots_width": 460
+  },
+  {
+   "layout": "practice",
+   "title": "Nível 5: quem já faz e onde deu ruim",
+   "shots": [
+    [
+     "img/niveis/fahz-impacto-tecnico.jpg",
+     "Zup, case FAHZ",
+     "fahz"
+    ],
+    [
+     "img/niveis/airbnb-etapas-migracao.jpg",
+     "Airbnb: etapas por arquivo",
+     "airbnb"
+    ]
+   ],
+   "left": {
+    "title": "Deu certo",
+    "bullets": [
+     "FAHZ (Ambev) + Zup: revisão automática foi de 11% para **94%** dos PRs[^fahz]",
+     "iFood: um gestor montou um revisor que comenta em **todo MR** (uso interno)",
+     "Airbnb: 3.500 testes migrados em 6 semanas[^airbnb]"
+    ]
+   },
+   "right": {
+    "title": "Deu ruim",
+    "bullets": [
+     "PromptPwnd: uma issue injeta prompt no CI[^aikido]",
+     "s1ngularity: malware usou os CLIs de IA da vítima[^nx]"
+    ]
+   }
+  },
+  {
+   "layout": "howto",
+   "title": "Nível 5: por onde começar",
+   "cards": [
+    {
+     "title": "O que passar",
+     "bullets": [
+      "Etapas do pipeline: alerta de SAST, migração em lote, primeira revisão"
+     ]
+    },
+    {
+     "title": "Como passar",
+     "bullets": [
+      "Gatilho por evento: alerta, issue, PR",
+      "APIs viram MCP com escopo mínimo, como no gateway da Sensedia[^sensedia]",
+      "Roteador de modelos: AT&T gastou 56% menos[^att]"
+     ]
+    },
+    {
+     "title": "Como confiar",
+     "bullets": [
+      "Menor privilégio e filtro de dado pessoal",
+      "Gente aprova o que não tem volta",
+      "Teto e painel de tokens por agente[^uber]"
+     ]
+    }
+   ],
+   "example": "o Mercado Livre pôs **4 provedores** de LLM atrás de um gateway só: roteia, troca de provedor quando um cai e centraliza consumo e custo de 150+ casos de uso[^meli-gw]"
+  },
+  {
+   "layout": "sidebar",
+   "side": "Nível 6",
+   "title": "Fábrica autônoma",
+   "bullets": [
+    "StrongDM: cenários fora do repo conferem o resultado[^factory]",
+    "OpenAI: **1 milhão de linhas**, nenhuma escrita à mão[^harness]",
+    "Shapiro chama isso de _dark factory_[^shapiro]"
+   ],
+   "shots": [
+    [
+     "img/niveis/openspec-ls.jpg",
+     "OpenSpec: 44 funcionalidades, 44 specs",
+     "openspec-specs"
+    ]
+   ],
+   "desc": "Entra spec, sai software; ninguém escreve nem lê o código, você desenha a **verificação**.",
+   "shots_width": 470
+  },
+  {
+   "layout": "howto",
+   "title": "Nível 6: por onde começar",
+   "cards": [
+    {
+     "title": "O que passar",
+     "bullets": [
+      "Um serviço inteiro, a partir da spec"
+     ]
+    },
+    {
+     "title": "Como passar",
+     "bullets": [
+      "Cenários de negócio fora do repositório",
+      "Gêmeos das APIs de terceiros: mocks e sandboxes"
+     ]
+    },
+    {
+     "title": "Como confiar",
+     "bullets": [
+      "Conte cenários que passam, não linhas",
+      "Canário e rollback automático"
+     ]
+    }
+   ],
+   "image": [
+    "img/niveis/zarathon-debate.jpg",
+    "Debate no LinkedIn, nov/2026",
+    "zarathon"
+   ],
+   "image_height": 330
+  },
+  {
+   "layout": "titlebar",
+   "title": "Em qualquer degrau, isto continua sendo seu",
+   "bullets": [
+    "**Escopo**: o que entra, o que fica fora, o que é pronto",
+    "**Contrato**: a API é sua, e dependência nova passa por você",
+    "**Revisão**: auth, dado pessoal e segredo, você lê linha a linha",
+    "**Produção**: rollback, orçamento e o que falar pro cliente quando cair"
+   ],
+   "refs": [
+    "aula08"
+   ],
+   "big": true
+  },
+  {
+   "layout": "table",
+   "title": "Quer ir além?[^cs146s]",
+   "number_col": true,
+   "columns": [
+    "Nível",
+    "Conteúdo"
+   ],
+   "widths": [
+    90,
+    854
+   ],
+   "late_columns": 0,
+   "rows": [
+    [
+     "0–1",
+     "Gateways de LLM, roteamento de modelos e custo"
+    ],
+    [
+     "2",
+     "O agente por dentro, contexto e MCP"
+    ],
+    [
+     "3",
+     "Skills, `CLAUDE.md`, _hooks_, repositório pronto"
+    ],
+    [
+     "4",
+     "Agentes em segundo plano"
+    ],
+    [
+     "5",
+     "Revisão por agentes e segurança"
+    ],
+    [
+     "6",
+     "A fábrica de software"
+    ]
+   ]
+  },
+  {
+   "layout": "folks"
+  }
+ ],
+ "bib": {
+  "yegge-gt": "https://steve-yegge.medium.com/welcome-to-gas-town-4f25ee16dd04",
+  "yegge-pe": "https://newsletter.pragmaticengineer.com/p/steve-yegge-on-ai-agents-and-the",
+  "shapiro": "https://simonwillison.net/2026/Jan/28/the-five-levels/",
+  "acmm": "https://arxiv.org/abs/2604.09388",
+  "ramp": "https://arxiv.org/abs/2608.25241",
+  "ai4se": "https://arxiv.org/abs/2409.18048",
+  "metr25": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+  "metr26": "https://metr.org/blog/2026-02-24-uplift-update/",
+  "gentoo": "https://linuxiac.com/gentoo-council-implements-ban-on-ai-assisted-contributions/",
+  "curl": "https://www.theregister.com/2026/01/21/curl_ends_bug_bounty/",
+  "consensus": "https://theconsensus.dev/p/2026/03/02/source-available-projects-and-their-ai-contribution-policies.html",
+  "peng": "https://arxiv.org/abs/2302.06590",
+  "barke": "https://arxiv.org/abs/2206.15000",
+  "karpathy": "https://www.latent.space/p/s3",
+  "so25": "https://survey.stackoverflow.co/2025/ai",
+  "google22": "https://research.google/blog/ml-enhanced-code-completion-improves-developer-productivity/",
+  "google24": "https://itdaily.com/news/cloud/google-ai-code",
+  "slop": "https://arxiv.org/abs/2406.10279",
+  "sandbox": "https://www.anthropic.com/engineering/claude-code-sandboxing",
+  "replit": "https://www.thestack.technology/vibe-coding-ceo-deletes-production-database/",
+  "fowler": "https://martinfowler.com/articles/exploring-gen-ai/context-engineering-coding-agents.html",
+  "agentsmd": "https://agents.md/",
+  "pillar": "https://www.pillar.security/blog/new-vulnerability-in-github-copilot-and-cursor-how-hackers-can-weaponize-code-agents",
+  "osmani": "https://addyosmani.com/blog/future-agentic-coding/",
+  "ferino": "https://arxiv.org/abs/2610.34317",
+  "stripe": "https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents",
+  "spotify": "https://engineering.atspotify.com/2025/11/spotifys-background-coding-agent-part-1",
+  "aidev": "https://arxiv.org/abs/2507.15003",
+  "park": "https://arxiv.org/abs/2609.24234",
+  "airbnb": "https://medium.com/airbnb-engineering/accelerating-large-scale-test-migration-with-llms-9565c208023b",
+  "googlemig": "https://arxiv.org/abs/2501.06972",
+  "aikido": "https://www.aikido.dev/blog/promptpwnd-github-actions-ai-agents",
+  "nx": "https://www.kaspersky.com/blog/nx-build-s1ngularity-supply-chain-attack/54223/",
+  "factory": "https://simonwillison.net/2026/Feb/7/software-factory/",
+  "harness": "https://openai.com/index/harness-engineering/",
+  "attractor": "https://github.com/strongdm/attractor",
+  "porto": "https://tiinside.com.br/25/08/2025/porto-acelera-transformacao-digital-e-alcanca-38-de-ganho-em-eficiencia-com-plataforma-flow/",
+  "ifood": "https://tech.ifood.com.br/en/engenharia/escalando-a-engenharia-com-confianca-o-papel-da-ia-rag-e-governanca-no-ifood/",
+  "itau-devin": "https://devin.ai/customers/itau",
+  "nubank": "https://devin.ai/customers/nubank",
+  "itau-produto": "https://tiinside.com.br/03/06/2026/como-agentes-de-ia-estao-redefinindo-o-desenvolvimento-de-produtos-e-software-no-itau/",
+  "anthropic-teams": "https://claude.com/blog/how-anthropic-teams-use-claude-code",
+  "aula08": "https://gustavopinto.org/assets/slides/dsai-2026/aula08.html",
+  "samsung": "https://techcrunch.com/2023/05/02/samsung-bans-use-of-generative-ai-tools-like-chatgpt-after-april-internal-data-leak/",
+  "uber": "https://startupfortune.com/uber-burned-its-entire-2026-ai-budget-by-april-then-fixed-it/",
+  "att": "https://www.pymnts.com/news/artificial-intelligence/2026/att-slashes-ai-costs-by-adopting-model-routers-and-open-source/",
+  "revolut": "https://startupfortune.com/revolut-says-self-hosted-open-ai-models-cut-its-coding-costs-90/",
+  "cc-costs": "https://code.claude.com/docs/en/costs",
+  "codegen": "https://arxiv.org/abs/2604.09805",
+  "claude-code": "https://www.claude.com/product/claude-code",
+  "jpm": "https://edition.cnn.com/2023/02/22/tech/jpmorgan-chatgpt-employees/index.html",
+  "zup-claude": "https://zup.com.br/zup-parceira-claude-code-telecom/",
+  "shapiro-orig": "https://www.danshapiro.com/blog/2026/01/the-five-levels-from-spicy-autocomplete-to-the-software-factory/",
+  "fahz": "https://zup.com.br/cases/fahz-code-review-ia-generativa/",
+  "sensedia": "https://www.sensedia.com/post/sensedia-advances-ai-gateway-giving-enterprises-control-in-the-agentic-era",
+  "jpm-llmsuite": "https://fortune.com/2024/07/26/jpmorgan-chatbot-llm-suite-chatgpt-ai-machine-learning-wall-street-banking-finance/",
+  "tools-agents": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+  "hooks": "https://code.claude.com/docs/en/hooks",
+  "factory-ready": "https://factory.ai/news/agent-readiness",
+  "openspec": "https://github.com/Fission-AI/OpenSpec",
+  "ramp-inspect": "https://builders.ramp.com/post/why-we-built-our-background-agent",
+  "subagents": "https://code.claude.com/docs/en/sub-agents",
+  "cs146s": "https://themodernsoftware.dev/",
+  "meli-20": "https://www.mobiletime.com.br/noticias/26/09/2025/mercado-livre-ia/",
+  "meli-claude": "https://claude.com/customers/mercado-libre",
+  "itau-zup": "https://www.baguete.com.br/noticias/itau-automatiza-desenvolvimento-de-software-com-zup",
+  "agent-view": "https://code.claude.com/docs/en/agent-view",
+  "netbsd": "https://www.netbsd.org/developers/commit-guidelines.html",
+  "vscode-copilot": "https://code.visualstudio.com/docs/copilot/ai-powered-suggestions",
+  "cc-perms": "https://code.claude.com/docs/en/permissions",
+  "replit-reg": "https://www.theregister.com/2025/07/21/replit_saastr_vibe_coding_incident/",
+  "cc-action-md": "https://github.com/anthropics/claude-code-action/blob/main/CLAUDE.md",
+  "copilot-pr": "https://github.com/dotnet/runtime/pull/115735",
+  "copilot-review": "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/request-a-code-review/use-code-review",
+  "strongdm": "https://factory.strongdm.ai",
+  "fowler-harness": "https://martinfowler.com/articles/harness-engineering.html",
+  "cc-how": "https://code.claude.com/docs/en/how-claude-code-works",
+  "openspec-specs": "https://github.com/Fission-AI/OpenSpec/tree/main/openspec/specs",
+  "meli-gw": "https://www.zenml.io/llmops-database/building-a-scalable-llm-gateway-for-e-commerce-recommendations",
+  "zarathon": "https://www.linkedin.com/feed/update/urn:li:activity:7530605584824463360/"
+ }
+}

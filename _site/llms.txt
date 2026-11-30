@@ -1,0 +1,113 @@
+# Gustavo Pinto
+
+> Software engineering research applied to LLMs, coding agents, and developer productivity.
+
+Gustavo Pinto is an AI Staff Engineer at iFood and an Assistant Professor at the Federal University of Pará (UFPA), Brazil.
+He holds a PhD in Computer Science from the Federal University of Pernambuco (UFPE) and spent five years leading R&D at Zup Innovation.
+He has published 100+ peer-reviewed papers (ICSE, TSE, CACM, among others) and received the MSR Ric Holt Early Career Achievement Award (2022) and an ACM SIGSOFT Distinguished Paper Award (ICSE 2021).
+He gives talks, runs hands-on LLM training, and advises engineering teams adopting AI.
+
+Content reflects the author's view at the date of publication. The site is in English; some blog posts and the ML4SE newsletter are in Brazilian Portuguese.
+
+## Sections
+
+- [Home](https://gustavopinto.org/): Overview, recent talks, research focus, and latest writing.
+- [Talks](https://gustavopinto.org/talks/): Recent talks, topics, keynotes, formats, and a speaker kit with a short bio.
+- [Services](https://gustavopinto.org/services/): Training, consulting, mentoring, and R&D projects for companies adopting LLMs.
+- [Publications](https://gustavopinto.org/publications/): All peer-reviewed papers by year, with preprints.
+- [About](https://gustavopinto.org/about/): Full bio, awards, and research highlights.
+- [Blog](https://gustavopinto.org/blog/): Essays on research, academia, industry, and AI.
+- [Teaching](https://gustavopinto.org/teaching/): Current and past courses at UFPA.
+- [Students](https://gustavopinto.org/students/): Joining my research group as a student, current students and alumni.
+- [CV of failures](https://gustavopinto.org/cv-of-failures/): Rejected papers and grants.
+- [ML4SE newsletter](https://ml4se.substack.com/): Machine learning for software engineering, in Portuguese.
+- [RSS](https://gustavopinto.org/feed.xml): Recent blog posts.
+
+## Main topics
+
+- Coding agents in the enterprise: building, deploying, and evaluating internal coding agents.
+- Levels of AI adoption in software engineering: from autocomplete to agent pipelines.
+- Evaluating LLM-based tools and measuring their impact on engineering work.
+- Developer experience and human aspects of software development.
+- Open source software communities and contributors.
+- Empirical software engineering and mining software repositories.
+
+## Talks
+
+- [Lessons from Building an Enterprise Coding Agent](https://gustavopinto.org/assets/slides/semla-2026/) (SEMLA 2026 · Invited talk): What we learned taking an internal coding agent from prototype to daily use by engineering teams: adoption, evaluation, and the open questions that remain.
+- Levels of AI Adoption in Software Engineering (2026 · Industry talk (in Portuguese)): A practical map from autocomplete to agent factories: what changes at each level, real cases from companies, and the risks teams face along the way.
+- [Building an Internal Coding Agent at Zup](https://gustavopinto.org/assets/slides/boatse-2026/) (BoatSE 2026): Lessons and open questions from an internal coding agent.
+- [Cognitive-Driven Development: A Research Agenda](https://speakerdeck.com/gustavopinto/cognitive-driven-development-a-research-agenda/) (VEM 2024 keynote).
+
+## Selected publications
+
+- [Lessons from Building StackSpot AI: A Contextualized AI Coding Assistant](https://arxiv.org/abs/2311.18450) (ICSE 2024, SEIP track).
+- [What Makes a Great Maintainer of Open Source Projects?](http://gustavopinto.github.io/lost+found/icse2021.pdf) (ICSE 2021): ACM SIGSOFT Distinguished Paper Award.
+- [Adopting DevOps in the Real World: A Theory, a Model, and a Case Study](http://gustavopinto.github.io/lost+found/jss2019.pdf) (JSS 2019): Paper of the Year.
+- [Mining Questions About Software Energy Consumption](http://gustavopinto.github.io/lost+found/msr2014.pdf) (MSR 2014): the most cited Brazilian SE paper of 2013–2018 (CSIndexBR).
+- Full list: [https://gustavopinto.org/publications/](https://gustavopinto.org/publications/)
+
+## Blog posts
+
+- [Tips and Tricks for Being a Good Student in the LLM Era](https://gustavopinto.org/blog/tips-for-being-a-good-student/) (2026-06-10): In the last few years, I’ve watched students use LLMs for nearly everything: brainstorming research questions, writing code, searching the literature, summarizing what they were...
+- [From Academia to Industry: A Letter to My 2021 Self](https://gustavopinto.org/blog/from-academia-to-industry/) (2026-04-19): In 2021, I joined Zup Innovation and became a part-time professor. Before Zup, my last full-time industry experience was right before I started my PhD, when I worked with a few ...
+- [Got Another PhD](https://gustavopinto.org/blog/got-another-phd/) (2025-12-24): A few days ago, I tied a new belt around my waist — a black belt in Brazilian jiu-jitsu.
+- [10 Years in Academia: From Passion to Profession](https://gustavopinto.org/blog/10-years-in-academia-from-passion-to-profession/) (2025-03-06): February 24th marked the 10th anniversary of my PhD defense. YAY! 🥳
+- [From Research to Pull-Requests](https://gustavopinto.org/blog/from-research-to-pull-requests/) (2023-10-01): In the past, I wrote a blog post summarizing the first year of my transition to the software development industry. This October marks my second year working full-time in the ind...
+- [Studying: The Underrated Skill](https://gustavopinto.org/blog/studying-the-underrated-skill/) (2023-05-23): After a bit more than one year working full time in the industry, I have come to realize the immense value of a particular skill that we, as academics, may unconsciously develop...
+- [Why is 42 the answer to the meaning of life, the universe, and everything?](https://gustavopinto.org/blog/why-is-42-the-answer-to-the-meaning-of-life-the-universe-and-everything/) (2022-10-17): During research studies, a vital part of the work is to think about the methodologies of the study. Although the method is perhaps an essential part of one research, the researc...
+- [Rigor vs Value in Industrial Research](https://gustavopinto.org/blog/rigor-vs-value-in-industrial-research/) (2022-10-04): Today marks my first year working as a Researcher for Zup Innovation, a Brazilian tech company. When I joined Zup, I often told people that the last time I had a contract with a...
+- [Extensão de deadlines é considerado prejudicial](https://gustavopinto.org/blog/extensao-de-deadlines-considerado-prejudicial/) (2021-04-19): This post was written in Portuguese because it was aimed to Brazilian scholars.
+- [HOWTO: Academic collaboration](https://gustavopinto.org/blog/howto-academic-collaboration/) (2021-04-03): The proverb “If You Want to Go Fast, Go Alone. If You Want to Go Far, Go Together” is also true for academic settings. No matter how good work you could do alone, chances are th...
+- [What does it mean a license be OSI-approved?](https://gustavopinto.org/blog/what-does-it-mean-a-license-be-osi-approved/) (2021-03-02): The Open Source Initiative (or OSI for short), is a global, non-profit institution that promotes the adoption and awareness of open source software.
+- [Explaining the MIT license](https://gustavopinto.org/blog/explaining-the-mit-license/) (2021-01-29): The MIT license is one of the shortest open source license available out there. It has only 167 words, grouped into four paragraphs.
+- [How to find a good venue to submit your research paper](https://gustavopinto.org/blog/how-to-find-a-good-venue-to-submit-your-research-paper) (2020-05-17): Some days ago I made an YouTube live about this topic (in PT-BR, sorry). This blog post is a text version of that video.
+- [How to deal with rejections](https://gustavopinto.org/blog/how-to-deal-with-rejections/) (2020-05-16): Some days ago I made an YouTube live about how to deal with rejections (in PT-BR, sorry). This blog post is a text version of that video.
+- [How to start doing research](https://gustavopinto.org/blog/how-to-start-doing-research/) (2020-05-06): I’m selling a book about good habits that young scholars could foster while finding their path in academia, for only $ 5.
+- [How to write a short book in 20 hours](https://gustavopinto.org/blog/how-to-write-a-short-book-in-20-hours/) (2020-04-28): A short book
+- [1+5 Good Habits for Young Scholars](https://gustavopinto.org/blog/1-5-Good-Habits-for-Young-Scholars) (2020-04-26): Promoting a book
+- [Why the MIT licensed is 18x more used then GPL-3?](https://gustavopinto.org/blog/Why-the-MIT-licensed-is-18x-more-used-then-GPL-3/) (2020-04-20): I am writing a book to make open source licensing easier to understand!I want this!
+- [What can go wrong when one misuses open source licenses?](https://gustavopinto.org/blog/what-can-go-wrong-when-one-misuses-open-source-licenses/) (2020-04-14): I am writing a book to make open source licensing easier to understand!I want this!
+- [New Book: Demystifying Open Source Licensing](https://gustavopinto.org/blog/new-book-demystifying-open-source-licensing/) (2020-04-13): I am writing a book to make open source licensing easier to understand! 
+- [Lack of focus in Academia](https://gustavopinto.org/blog/lack-of-focus-in-academia/) (2020-04-11): Too many things to do
+- [Got tenure; What does it mean?](https://gustavopinto.org/blog/got-tenure-what-does-it-mean/) (2020-04-04): As of April the 4th, 2020, I am a tenured professor at UFPA, Brazil.
+- [Rethinking academic priorities during a pandemic](https://gustavopinto.org/blog/rethinking-academic-priorities-during-a-pandemic/) (2020-03-27): How to cope with work during COVID-19
+- [It's OK to be unproductive during COVID-19 outbreak](https://gustavopinto.org/blog/Its-OK-to-be-unproductive-during-COVID-19/) (2020-03-21): Many other things matter
+- [Initial thoughts on collaboration with the industry](https://gustavopinto.org/blog/initial-thoughts-on-collaboration-with-the-industry/) (2020-02-14): How to start?
+- [Third year of professoring](https://gustavopinto.org/blog/third-year-of-professoring/) (2020-01-02): This is the third blog post of this topic. Go read the summary of the firstyear and the second year, if you didn’t yet.
+- [How it's like to do research in Brazil?](https://gustavopinto.org/blog/how-it-is-like-to-do-research-in-brazil/) (2019-12-02): How much does it cost to attend a conference?
+- [On the registration costs of software engineering conferences](https://gustavopinto.org/blog/how-much-does-it-cost-to-attend-a-conference/) (2019-11-09): During this 2019 year I have been collecting the registration fee of academicsoftware engineering conferences. I did not cover all software engineeringconferences that exist out...
+- [Detecting and Reporting Object-Relational Mapping Problems](https://gustavopinto.org/blog/detecting-and-reporting-orm-problems/) (2019-07-26): Developers often take advantage of Object-Relation Mapping (ORM) frameworks toprovide a conceptual abstraction between objects in object-oriented languagesand data stored in the...
+- [Resumo da disciplina de Tópicos Especiais em Software Livre](https://gustavopinto.org/blog/resumo-da-disciplina-topicos-especiais-em-software-livre/) (2019-07-16): No primeiro semestre de 2019, em conjunto com Filipe Saraiva, ministramos a disciplina deTópicos Especiais em Software Livre (TESL) para alunos da graduação e pós-graduaçãoda UF...
+- [Continuous Integration Theater](https://gustavopinto.org/blog/continuous-integration-theater/) (2019-07-10): According to this post,“CI theatre describes the illusion of practising continuous integration (CI)while not really practising it.” Common failure modes include:
+- [Tips on how to find a phd advisor](https://gustavopinto.org/blog/tips-on-how-to-find-a-phd-advisor/) (2019-05-27): Look for active internet users
+- [Thinking about teaching](https://gustavopinto.org/blog/thinking about teaching) (2019-05-14): Although I am a professor, teaching is not the part of my work that I love themost. I do like teaching, but I do not love teaching. And when I have a heavyteaching working, I te...
+- [Why blogging in academia is important](https://gustavopinto.org/blog/why-blogging-is-important/) (2019-04-29): Researchers are busy people. We always have many things to do, and we oftendelay in delivering our projects. How many times did you receive an email thatstarted with “sorry for ...
+- [Changing roles in the academic system](https://gustavopinto.org/blog/changing-roles-academic-system/) (2019-04-11): I have been reflecting on the roles that I took in academia over these last 10+years and I finally decided to write them down. I believe I have passed through atleast four diffe...
+- [How to send a student to attend ICSE (with zero budget)](https://gustavopinto.org/blog/how-to-sent-a-student-to-icse/) (2019-03-31): This year, an undergraduate student of mine first-authored a paper in the MSRchallenge track on thepresence of violations in JavaScript code snippets available on StackOverflow....
+- [Characterizing the Roles of Contributors in Scientific OSS Projects](https://gustavopinto.org/blog/characterizing-the-roles-of-contributors-in-scientific-oss-projects/) (2019-03-05): Recently some colleagues and I have been trying to understand the roles of contributors in open source scientific software projects. We studied 7 well-known scientific software ...
+- [Parem com essa discussão sobre Qualis](https://gustavopinto.org/blog/parem-com-essa-discussao-sobre-qualis/) (2019-01-12): This post was written in Portuguese because it was aimed to Brazilian scholars.
+- [Second year of professoring](https://gustavopinto.org/blog/second-year-of-professoring/) (2018-12-28): Following my blog post about my first year of professoring, in this blog weupdate the status for the current year. Let me revisit this wonderful year.
+- [How do Scientists Develop Software](https://gustavopinto.org/blog/how-do-scientists-develop-software/) (2018-02-26): This is a summary of the paper “How Do Scientists Develop Scientific Software? An External Replication”. As the name suggests, we conducted an external replication (different au...
+- [What are quasi-contributors and how common are them?](https://gustavopinto.org/blog/what-are-quasi-contributors/) (2018-02-11): TL;DR
+- [A call for good figures in research papers](https://gustavopinto.org/blog/a-call-for-good-figures-in-research-papers/) (2018-01-09): Over the last few years, I became more and more into creating good figures to use in research papers. It probably started when I was reading a book about data science in the mid...
+- [First year of professoring](https://gustavopinto.org/blog/first-year-of-professoring/) (2018-01-03): While I’m starting my second year of Assistant professor, it is worth to lookback and see how was my first year. It may help to improve my professoringskills or maybe help someo...
+- [Training students with open-source software](https://gustavopinto.org/blog/training-students-with-open-source-software/) (2017-08-30): Following my recent experience with POSSE workshop, I went back decided to put all of that in practice as soon as possible. My setting was an operating system lab, which consist...
+- [POSSE 2017 An experience report](https://gustavopinto.org/blog/posse2017-experience-report/) (2017-07-03): POSSE (Professors’ Open Source Software Experience) is a workshop aimed at bringing world-wide professors to discuss how they can improve their CS courses in order to take advan...
+- [msr17 in 5 tweets](https://gustavopinto.org/blog/msr17-in-5-tweets/) (2017-05-25): The Mining Software Repositories (MSR) conference is the real place to go, if you want to learn the new advances regarding msr techniques, datasets, and tools. As data science i...
+- [Where did I submit papers during my phd](https://gustavopinto.org/blog/where-did-i-submit-papers-during-my-phd/) (2017-04-08): TL;DR
+- [Transferring Knowledge from Systematic Reviews to Practitioners](https://gustavopinto.org/blog/evidence-briefings/) (2016-05-05): Researchers have few incentives to write to the general public. On the other hand, practitioners are not used to consume software engineering research. This “Two Solitude” probl...
+- [The story behind casual contributors](https://gustavopinto.org/blog/the-story-behind-casual-contributors/) (2016-01-01): TL;DR
+- [Do developers care about software energy consumption?](https://gustavopinto.org/blog/do-developers-care-about-software-energy-consumption/) (2014-11-25): Is energy consumption a real issue in the software development process? Do developer really care about that?
+- [Why do you keep doing surveys?](https://gustavopinto.org/blog/yhy-keep-doing-surveys/) (2013-12-03): When I say survey, I mean online questionnaires.
+- [Tips to attend OOPSLA with low budget](https://gustavopinto.org/blog/tips-to-attend-oopsla-with-low-budget/) (2013-11-01): Are you a [under]grad student who is wondering how amazing it could be to attend a flagship conference such as OOPSLA? But, as a student, you might have a low budget, right? If ...
+- [Pycon 2014 - Call for posters](https://gustavopinto.org/blog/pycon-2014-call-for-poster/) (2013-07-19): PyCon is the premier Python Conference, and in 2014 it is being held for the first very time outside US - in the beautify Montéal/CA. It is not only a great opportunity to met t...
+- [From where come the Brazilian open-source contributions?](https://gustavopinto.org/blog/from-where-come-the-brazilian-open-source-contributions/) (2013-07-19): Some days ago I was wondering why open-source communities are so cool! You can meet a lot of interesting people, who devote a lot time of their time-lifes just to create stuffs ...
+- [Improving our line plots with R](https://gustavopinto.org/blog/from-where-come-the-brazilian-open-source-contributions/) (2013-05-08): Hi there.
+
+## Contact
+
+- Email: mail@gustavopinto.org
+- LinkedIn: https://www.linkedin.com/in/ghlp/
+- Google Scholar: https://scholar.google.com/citations?user=dOeggYMAAAAJ
+- GitHub: https://github.com/gustavopinto

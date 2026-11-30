@@ -1,0 +1,66 @@
+---
+layout: null
+permalink: /llms.txt
+sitemap: false
+---
+{%- assign base = "https://gustavopinto.org" -%}
+# Gustavo Pinto
+
+> Software engineering research applied to LLMs, coding agents, and developer productivity.
+
+Gustavo Pinto is an AI Staff Engineer at iFood and an Assistant Professor at the Federal University of Pará (UFPA), Brazil.
+He holds a PhD in Computer Science from the Federal University of Pernambuco (UFPE) and spent five years leading R&D at Zup Innovation.
+He has published 100+ peer-reviewed papers (ICSE, TSE, CACM, among others) and received the MSR Ric Holt Early Career Achievement Award (2022) and an ACM SIGSOFT Distinguished Paper Award (ICSE 2021).
+He gives talks, runs hands-on LLM training, and advises engineering teams adopting AI.
+
+Content reflects the author's view at the date of publication. The site is in English; some blog posts and the ML4SE newsletter are in Brazilian Portuguese.
+
+## Sections
+
+- [Home]({{ base }}/): Overview, recent talks, research focus, and latest writing.
+- [Talks]({{ base }}/talks/): Recent talks, topics, keynotes, formats, and a speaker kit with a short bio.
+- [Services]({{ base }}/services/): Training, consulting, mentoring, and R&D projects for companies adopting LLMs.
+- [Publications]({{ base }}/publications/): All peer-reviewed papers by year, with preprints.
+- [About]({{ base }}/about/): Full bio, awards, and research highlights.
+- [Blog]({{ base }}/blog/): Essays on research, academia, industry, and AI.
+- [Teaching]({{ base }}/teaching/): Current and past courses at UFPA.
+- [Students]({{ base }}/students/): Joining my research group as a student, current students and alumni.
+- [CV of failures]({{ base }}/cv-of-failures/): Rejected papers and grants.
+- [ML4SE newsletter](https://ml4se.substack.com/): Machine learning for software engineering, in Portuguese.
+- [RSS]({{ base }}/feed.xml): Recent blog posts.
+
+## Main topics
+
+- Coding agents in the enterprise: building, deploying, and evaluating internal coding agents.
+- Levels of AI adoption in software engineering: from autocomplete to agent pipelines.
+- Evaluating LLM-based tools and measuring their impact on engineering work.
+- Developer experience and human aspects of software development.
+- Open source software communities and contributors.
+- Empirical software engineering and mining software repositories.
+
+## Talks
+{% for talk in site.data.talks %}
+- {% if talk.url %}[{{ talk.title }}]({{ base }}{{ talk.url }}){% else %}{{ talk.title }}{% endif %} ({{ talk.venue }}): {{ talk.summary }}
+{%- endfor %}
+- [Building an Internal Coding Agent at Zup]({{ base }}/assets/slides/boatse-2026/) (BoatSE 2026): Lessons and open questions from an internal coding agent.
+- [Cognitive-Driven Development: A Research Agenda](https://speakerdeck.com/gustavopinto/cognitive-driven-development-a-research-agenda/) (VEM 2024 keynote).
+
+## Selected publications
+
+- [Lessons from Building StackSpot AI: A Contextualized AI Coding Assistant](https://arxiv.org/abs/2311.18450) (ICSE 2024, SEIP track).
+- [What Makes a Great Maintainer of Open Source Projects?](http://gustavopinto.github.io/lost+found/icse2021.pdf) (ICSE 2021): ACM SIGSOFT Distinguished Paper Award.
+- [Adopting DevOps in the Real World: A Theory, a Model, and a Case Study](http://gustavopinto.github.io/lost+found/jss2019.pdf) (JSS 2019): Paper of the Year.
+- [Mining Questions About Software Energy Consumption](http://gustavopinto.github.io/lost+found/msr2014.pdf) (MSR 2014): the most cited Brazilian SE paper of 2013–2018 (CSIndexBR).
+- Full list: [{{ base }}/publications/]({{ base }}/publications/)
+
+## Blog posts
+{% for post in site.posts %}
+- [{{ post.title | strip }}]({{ base }}{{ post.url }}) ({{ post.date | date: "%Y-%m-%d" }}): {{ post.excerpt | strip_html | strip_newlines | normalize_whitespace | truncate: 180 }}
+{%- endfor %}
+
+## Contact
+
+- Email: mail@gustavopinto.org
+- LinkedIn: https://www.linkedin.com/in/ghlp/
+- Google Scholar: https://scholar.google.com/citations?user=dOeggYMAAAAJ
+- GitHub: https://github.com/gustavopinto
