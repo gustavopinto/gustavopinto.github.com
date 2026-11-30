@@ -23,6 +23,8 @@ I am continuously looking for good people to join my research group, at all leve
 - Kael da Rocha Carvalho (UROP)
 - You?
 
+If you are seriously considering working with me, please talk to at least one of my current students first. Ask them about my advising style, my availability, and what their routine looks like. They will give you an honest picture of what to expect.
+
 ## Alumni (sorted by graduation year)
 
 - Benito Fernandes (MS, co-supervised with [Fernando Castor](https://sites.google.com/a/cin.ufpe.br/castor/), UFPE), March 2017

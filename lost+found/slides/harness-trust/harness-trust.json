@@ -28,7 +28,6 @@
   ]
  },
  "bib": {
-  "skills": "https://anonymous.4open.science/r/icse-seip-skills-C10B/",
   "fowler-harness": "https://martinfowler.com/articles/harness-engineering.html",
   "feng": "https://arxiv.org/abs/2506.12469",
   "hong": "https://arxiv.org/abs/2607.01456",
@@ -41,16 +40,12 @@
   {
    "layout": "cover",
    "title": "Building Agent Harnesses We Can Trust",
-   "subtitle": "what the harness declares, rewards, and reveals"
+   "subtitle": "what the agent is told, how it is scored, what it can see"
   },
   {
    "layout": "bleed",
    "image": "img/deadlock-full.jpg",
-   "text": "11 a.m., incident day. An agent read this."
-  },
-  {
-   "layout": "question",
-   "text": "Who held the lock"
+   "text": "10:20 a.m., incident day. Who held the lock?"
   },
   {
    "layout": "question",
@@ -58,7 +53,7 @@
   },
   {
    "layout": "titlebar",
-   "title": "The harness is everything around the model",
+   "title": "The harness: everything around the model",
    "image_full": [
     "img/harness-1.jpg",
     "Adapted from Martin Fowler's harness engineering[^fowler-harness]",
@@ -67,7 +62,7 @@
   },
   {
    "layout": "titlebar",
-   "title": "The harness is everything around the model",
+   "title": "The harness: everything around the model",
    "image_full": [
     "img/harness-2.jpg",
     "Adapted from Martin Fowler's harness engineering[^fowler-harness]",
@@ -76,7 +71,7 @@
   },
   {
    "layout": "titlebar",
-   "title": "The harness is everything around the model",
+   "title": "The harness: everything around the model",
    "image_full": [
     "img/harness-3.jpg",
     "Adapted from Martin Fowler's harness engineering[^fowler-harness]",
@@ -85,7 +80,7 @@
   },
   {
    "layout": "titlebar",
-   "title": "The harness is everything around the model",
+   "title": "The harness: everything around the model",
    "image_full": [
     "img/harness-4.jpg",
     "Adapted from Martin Fowler's harness engineering[^fowler-harness]",
@@ -94,7 +89,7 @@
   },
   {
    "layout": "titlebar",
-   "title": "The harness is everything around the model",
+   "title": "The harness: everything around the model",
    "image_full": [
     "img/harness-5.jpg",
     "Adapted from Martin Fowler's harness engineering[^fowler-harness]",
@@ -102,132 +97,86 @@
    ]
   },
   {
-   "layout": "titlebar",
-   "title": "The thesis",
-   "big": true,
-   "lead": "Much of what looks like agent failure is **harness** failure",
-   "bullets": [
-    "The agent does what its surroundings **declare**",
-    "Writes what its surroundings **reward**",
-    "Concludes what its surroundings **reveal**"
-   ]
+   "layout": "question",
+   "text": "Many agent failures are **harness** failures.",
+   "bg": "#00A1FF",
+   "mark": "",
+   "size": 130,
+   "width": 940
   },
   {
    "layout": "howto",
-   "title": "A new hire gets three things",
+   "title": "Think of the agent as a new hire",
    "fill": true,
    "cards": [
     {
-     "title": "Job description",
+     "title": "Skills",
      "bullets": [
-      "The skill",
-      "**Declares** what they may do"
+      "Like a job description",
+      "Says if the agent only advises or **acts**",
+      "Reviewers read it, not the code"
      ]
     },
     {
-     "title": "Target",
+     "title": "Tests",
      "bullets": [
-      "Coverage",
-      "**Rewards** what they deliver"
+      "Like a sales target",
+      "Green build and high coverage",
+      "The agent hits the **number**, not the goal"
      ]
     },
     {
-     "title": "Badge",
+     "title": "Access",
      "bullets": [
-      "Production access",
-      "**Reveals** what they can see"
+      "Like an access badge",
+      "Logs, metrics, live database state",
+      "**Locked** behind VPNs and proxies"
      ]
     }
-   ]
-  },
-  {
-   "layout": "stairs",
-   "title": "Three points in the loop, three studies",
-   "lead": "From catalog to repository, from repository to production",
-   "steps": [
-    [
-     "I",
-     "Before it acts",
-     "the skill declares"
-    ],
-    [
-     "II",
-     "After it acts",
-     "the test rewards"
-    ],
-    [
-     "III",
-     "When it breaks",
-     "production reveals"
-    ]
    ],
-   "gradient": true,
-   "dark_top": false
+   "accent_last": false
   },
   {
    "layout": "titlebar",
-   "title": "Three studies, industrial data, one large company",
+   "title": "Three studies, one large company",
    "image_full": [
     "img/papers.jpg",
-    "A company with about 8,000 engineers. What generalizes is the mechanism, not the proportions.",
+    "About 8,000 engineers. The numbers are local; the pattern is general.",
     "contain"
    ]
   },
   {
    "layout": "stairs",
-   "title": "Skills: what the label declares",
+   "title": "Skills: what the agent is told",
    "build": false,
+   "active": 0,
    "steps": [
     [
      "I",
      "Before it acts",
-     "the skill declares"
+     "what it is told"
     ],
     [
      "II",
      "After it acts",
-     "the test rewards"
+     "how it is scored"
     ],
     [
      "III",
      "When it breaks",
-     "production reveals"
+     "what it can see"
     ]
-   ],
-   "active": 0
-  },
-  {
-   "layout": "question",
-   "text": "Does the job match the description"
+   ]
   },
   {
    "layout": "sidebar",
    "side": "Skills",
-   "title": "A skill is a policy written in Markdown",
-   "desc": "The description says what the agent does; the body says how.",
+   "title": "502 skills, written and run by agents",
+   "desc": "Agents help **write** them. Agents **run** them. Humans review them.",
    "bullets": [
-    "The reviewer reads the description",
-    "The agent runs the body",
-    "Nobody checks that they match"
-   ],
-   "shots": [
-    [
-     "img/skill.jpg",
-     "Illustrative example",
-     "contain"
-    ]
-   ],
-   "shots_width": 420
-  },
-  {
-   "layout": "sidebar",
-   "side": "Skills",
-   "title": "The wrong fear",
-   "desc": "The agent that runs alone at 3 a.m., with nobody watching.",
-   "bullets": [
-    "In 502 skills, only **1%** is autonomous[^skills]",
-    "Scheduled monitors and reports",
-    "The danger is not where we look"
+    "From one company catalog",
+    "Mostly data and docs work",
+    "Only 1% run on their own"
    ],
    "shots": [
     [
@@ -235,171 +184,243 @@
      "Pinto, Costa, and de Souza, 2026"
     ]
    ],
-   "shots_width": 460
+   "shots_width": 300
+  },
+  {
+   "layout": "titlebar",
+   "title": "A skill is a set of instructions",
+   "lead": "Nobody checks that the top and the body **match**",
+   "image_full": [
+    "img/skill-tools.jpg",
+    "Illustrative example",
+    "contain"
+   ]
   },
   {
    "layout": "sidebar",
    "side": "Skills",
-   "title": "Declared vs. encoded",
-   "desc": "One skill in three describes a different autonomy.",
+   "title": "One in three skills is mislabeled",
+   "desc": "We compared the label of 502 skills with their body.",
    "bullets": [
-    "**13%** say “I assist” and run shell[^skills]",
-    "21% say “I execute” and ask to confirm",
-    "Only 66% do what they say"
+    "**13%** say “I assist” but run shell",
+    "21% say “I execute” but stop to ask",
+    "Reviewers end up checking the wrong ones"
    ],
    "shots": [
     [
      "img/matrix.jpg",
-     "502 skills from an enterprise catalog",
+     "502 skills from a company catalog",
      "contain"
     ]
    ],
    "shots_width": 440
   },
   {
-   "layout": "titlebar",
-   "title": "Two mismatches, two audit errors",
-   "bullets": [
-    "_Over-declared_: says it executes, but asks to confirm",
-    "_Under-declared_: says it advises, but runs shell",
-    "Label-driven review over-audits the first",
-    "And **under-audits** the second"
-   ]
-  },
-  {
    "layout": "practice",
-   "title": "Scene: `postgres-query`",
+   "title": "Example: `postgres-query`",
    "shots": [
     [
      "img/prosa.jpg",
-     "`postgres-query`",
+     "",
      "contain"
     ],
     [
      "img/mecanismo.jpg",
-     "`databricks-query`",
+     "",
      "contain"
     ]
    ],
    "left": {
-    "title": "What the skill does",
+    "title": "What it can do",
     "bullets": [
-     "Raw `psql` against production",
-     "A read-write port is open",
-     "The matrix calls it **aligned**"
+     "Run `psql` on production",
+     "Write to the database",
+     "Our check calls it **aligned**"
     ]
    },
    "right": {
-    "title": "What guards it",
+    "title": "What stops it",
     "bullets": [
-     "One sentence the agent interprets",
-     "Its neighbor blocks writes in code"
+     "One sentence the agent may ignore",
+     "A similar skill blocks writes in code"
     ]
    }
   },
   {
    "layout": "titlebar",
-   "title": "A prose guardrail is not a mechanism",
+   "title": "Writing “ask first” is not enough",
    "big": true,
    "bullets": [
-    "60% of skills ask for confirmation",
-    "Only **3%** use `AskUserQuestion`",
-    "The rest ask in prose, and the agent decides"
-   ],
-   "refs": [
-    "skills"
+    "60% of skills tell the agent to ask before acting",
+    "Only **3%** use a built-in confirmation step",
+    "In the rest, the agent decides whether to ask"
    ]
   },
   {
    "layout": "sidebar",
    "side": "Skills",
-   "title": "Dangerous commands hide",
-   "desc": "Sensitive programs are rare: 6% of skills.",
+   "title": "The riskiest commands hide",
+   "desc": "Only 6% of skills run risky programs.",
    "bullets": [
-    "**81%** of them are mislabeled[^skills]",
-    "`rm -rf` and `sudo` under an advisory label",
-    "Raw database access in an “aligned” skill"
+    "**81%** of those are mislabeled",
+    "`rm -rf` and `sudo` in “helper” skills",
+    "Raw database access in a “safe” skill"
    ],
    "shots": []
   },
   {
-   "layout": "sidebar",
-   "side": "Skills",
-   "title": "Even the classifier got it wrong",
-   "desc": "The LLM that coded the skills marked too many as autonomous.",
-   "bullets": [
-    "It read “runs without asking”",
-    "as “runs without a human”",
-    "The **same mistake** label readers make"
-   ],
-   "shots": []
-  },
-  {
-   "layout": "titlebar",
-   "title": "The label is the wrong surface to govern",
-   "big": true,
-   "bullets": [
-    "Structural signals come out of `grep`",
-    "Shell? A mechanical _gate_?",
-    "Advisory label plus shell: **fail the CI**"
-   ],
+   "layout": "practice",
+   "title": "What the harness should do with skills",
+   "shots": [],
+   "left": {
+    "title": "When a skill is added",
+    "bullets": [
+     "Read the body, not just the label",
+     "Flag “helper” skills that run shell",
+     "List every tool it can call"
+    ]
+   },
+   "right": {
+    "title": "When a skill runs",
+    "bullets": [
+     "Allow only the listed tools",
+     "Use real checkpoints, not prose",
+     "Block writes in code, not in text"
+    ]
+   },
    "refs": [
     "feng",
     "hong"
    ]
   },
   {
-   "layout": "question",
-   "text": "Who wrote the tests"
-  },
-  {
    "layout": "stairs",
-   "title": "Tests: what coverage rewards",
+   "title": "Tests: how the agent is scored",
    "build": false,
+   "active": 1,
    "steps": [
     [
      "I",
      "Before it acts",
-     "the skill declares"
+     "what it is told"
     ],
     [
      "II",
      "After it acts",
-     "the test rewards"
+     "how it is scored"
     ],
     [
      "III",
      "When it breaks",
-     "production reveals"
+     "what it can see"
     ]
-   ],
-   "active": 1
-  },
-  {
-   "layout": "question",
-   "text": "Does the target measure what matters"
+   ]
   },
   {
    "layout": "question",
    "text": "Does the agent weaken tests to pass"
   },
   {
-   "layout": "sidebar",
-   "side": "Tests",
-   "title": "Eight agent-assisted repositories",
-   "desc": "Internal projects at a payments company, each with `CLAUDE.md` or `AGENTS.md`.",
-   "bullets": [
-    "Python, TypeScript, Go, and Kotlin",
-    "Up to 465 AI co-authored commits",
-    "20 verification metrics per project"
+   "layout": "table",
+   "title": "Eight repositories, tests written by agents",
+   "build": false,
+   "number_col": false,
+   "columns": [
+    "",
+    "What it is",
+    "Language",
+    "Code (lines)",
+    "Tests",
+    "Coverage"
    ],
-   "shots": [
+   "widths": [
+    60,
+    300,
+    160,
+    160,
+    130,
+    134
+   ],
+   "rows": [
     [
-     "img/paper-tests.jpg",
-     "Pinto, 2026"
+     "P1",
+     "Customer journeys",
+     "Python, TS",
+     "79k",
+     "7,694",
+     "88%"
+    ],
+    [
+     "P2",
+     "Support backend",
+     "Python, TS",
+     "96k",
+     "7,085",
+     "91%"
+    ],
+    [
+     "P3",
+     "Cash-flow API",
+     "Go",
+     "23k",
+     "821",
+     "59%"
+    ],
+    [
+     "P4",
+     "MCP server",
+     "Python",
+     "4k",
+     "369",
+     "88%"
+    ],
+    [
+     "P5",
+     "Multi-agent platform",
+     "Python",
+     "41k",
+     "3,865",
+     "82%"
+    ],
+    [
+     "P6",
+     "Segmentation API",
+     "Kotlin",
+     "2k",
+     "110",
+     "49%"
+    ],
+    [
+     "P7",
+     "Agent API",
+     "Python",
+     "3k",
+     "318",
+     "63%"
+    ],
+    [
+     "P8",
+     "Payroll-loan API",
+     "Kotlin",
+     "2k",
+     "270",
+     "53%"
     ]
    ],
-   "shots_width": 460
+   "note": "AI co-written commits are a lower bound. Coverage is line coverage, measured locally.",
+   "top": {
+    "desc": "Agents write the code **and** the tests that check it.",
+    "bullets": [
+     "Each repo has `CLAUDE.md` or `AGENTS.md`",
+     "Up to 465 commits co-written by AI",
+     "20 measures of test quality"
+    ],
+    "image": [
+     "img/paper-tests.jpg",
+     "Pinto, 2026"
+    ],
+    "image_height": 330
+   }
   },
   {
    "layout": "practice",
@@ -407,12 +428,12 @@
    "shots": [
     [
      "img/weak.jpg",
-     "Weak",
+     "",
      "contain"
     ],
     [
      "img/strong.jpg",
-     "Strong",
+     "",
      "contain"
     ]
    ],
@@ -427,20 +448,19 @@
    "right": {
     "title": "Strong",
     "bullets": [
-     "Checks the value",
-     "Fails if the logic changes"
+     "Checks the actual value",
+     "Fails if the logic breaks"
     ]
    }
   },
   {
    "layout": "sidebar",
    "side": "Tests",
-   "title": "The test that tests the mock",
-   "desc": "The mock replaces the class under test, and the test checks the mock.",
+   "title": "The test that tests a fake",
+   "desc": "The test swaps the real code for a fake, then checks the fake.",
    "bullets": [
-    "Passes even with wrong wiring",
-    "Up to **74%** of mocks replace business logic",
-    "Not external dependencies"
+    "Passes even if the code is broken",
+    "Up to **74%** of fakes replace real logic"
    ],
    "shots": [
     [
@@ -452,191 +472,92 @@
    "shots_width": 440
   },
   {
-   "layout": "table",
-   "title": "100% coverage, zero mutants killed",
-   "number_col": false,
-   "columns": [
-    "File (P4)",
-    "Coverage",
-    "Mutants killed",
-    "Mutation"
-   ],
-   "widths": [
-    404,
-    160,
-    220,
-    160
-   ],
-   "late_columns": 2,
-   "rows": [
-    [
-     "`schemas/collection.py`",
-     "100%",
-     "0 of 4",
-     "**0%**"
-    ],
-    [
-     "`schemas/c360.py`",
-     "100%",
-     "0 of 1",
-     "**0%**"
-    ],
-    [
-     "`clients/financial_contract.py`",
-     "100%",
-     "18 of 56",
-     "32%"
-    ],
-    [
-     "`clients/c360.py`",
-     "43 to 80%",
-     "23 of 67",
-     "34%"
-    ]
-   ],
-   "note": "The tests instantiate the model and never check a field. Coverage says “complete”; mutation says “verifies nothing”."
-  },
-  {
-   "layout": "table",
-   "title": "Where mutants escape in P4",
-   "number_col": false,
-   "columns": [
-    "Operator",
-    "Mutants",
-    "Survived"
-   ],
-   "widths": [
-    404,
-    270,
-    270
-   ],
-   "late_columns": 1,
-   "rows": [
-    [
-     "_boundary_ (off-by-one)",
-     "128",
-     "**74%**"
-    ],
-    [
-     "_boolean_",
-     "389",
-     "41%"
-    ],
-    [
-     "_comparison_",
-     "175",
-     "38%"
-    ],
-    [
-     "_return_",
-     "396",
-     "30%"
-    ],
-    [
-     "_arithmetic_",
-     "58",
-     "10%"
-    ]
-   ],
-   "note": "P4 has a 61% mutation score, below its own 70% threshold. CI passes only because it mutates changed files alone."
-  },
-  {
    "layout": "titlebar",
-   "title": "The vote, revealed",
+   "title": "100% coverage, zero bugs caught",
    "big": true,
+   "lead": "`schemas/collection.py`: every line covered",
    "bullets": [
-    "No **explicit** weakening in the diffs",
-    "_delete-test_ commits remove dead code",
-    "383 _skips_ in one merge, 366 removed later",
-    "Caveat: the search misses silent cases"
+    "We planted 4 small bugs in it",
+    "The tests caught **none**",
+    "The tests create the object, but never check its fields"
    ]
   },
   {
    "layout": "titlebar",
-   "title": "The agent does not cheat",
+   "title": "The vote: the agent does not cheat",
    "big": true,
-   "lead": "It writes what coverage **rewards**",
+   "lead": "It writes the tests coverage **asks for**",
    "bullets": [
-    "Coverage measures execution",
-    "Mutation measures verification",
-    "The harness chooses which to reward"
+    "No tests weakened on purpose",
+    "Coverage checks that code ran",
+    "Mutation testing checks that bugs get caught"
    ]
   },
   {
    "layout": "sidebar",
    "side": "Tests",
-   "title": "The good signal is expensive",
-   "desc": "P1 turned mutation testing off on Nov 3, 2026.",
+   "title": "The better check costs more",
+   "desc": "One team turned mutation testing off in Nov 2026.",
    "bullets": [
-    "60 to 70 runner minutes per MR",
-    "During a stretch of _hotfixes_",
-    "Only 3 of 8 projects gate on mutation"
+    "60 to 70 minutes per merge request",
+    "Only 3 of 8 projects require it"
    ],
    "shots": []
   },
   {
-   "layout": "howto",
-   "title": "Change the target",
-   "cards": [
-    {
-     "title": "Gate",
-     "bullets": [
-      "Mutation blocks the merge",
-      "On changed files only"
-     ]
-    },
-    {
-     "title": "Cheap",
-     "bullets": [
-      "_Predictive mutation_[^pmt]",
-      "Predict before running"
-     ]
-    },
-    {
-     "title": "Feedback",
-     "bullets": [
-      "Surviving mutants go back to the agent",
-      "“Your tests missed these”"
-     ]
-    }
-   ],
-   "example": "Google: developers who see mutants write tests that kill them[^petrovic]"
+   "layout": "practice",
+   "title": "What the harness should do with tests",
+   "shots": [],
+   "left": {
+    "title": "When the agent writes tests",
+    "bullets": [
+     "Flag tests that only check a value exists",
+     "Show it the bugs its tests missed",
+     "Ask for a test that catches them"
+    ]
+   },
+   "right": {
+    "title": "When a merge is checked",
+    "bullets": [
+     "Require mutation testing, not just coverage",
+     "Run it only on changed files",
+     "Predict which mutants matter[^pmt]"
+    ]
+   },
+   "refs": [
+    "petrovic"
+   ]
   },
   {
    "layout": "stairs",
-   "title": "Incidents: what production reveals",
+   "title": "Incidents: what the agent can see",
    "build": false,
+   "active": 2,
    "steps": [
     [
      "I",
      "Before it acts",
-     "the skill declares"
+     "what it is told"
     ],
     [
      "II",
      "After it acts",
-     "the test rewards"
+     "how it is scored"
     ],
     [
      "III",
      "When it breaks",
-     "production reveals"
+     "what it can see"
     ]
-   ],
-   "active": 2
-  },
-  {
-   "layout": "question",
-   "text": "Does the badge open the door"
+   ]
   },
   {
    "layout": "sidebar",
    "side": "Incidents",
-   "title": "Ten days, eight incidents",
-   "desc": "`Claude Code` debugging a production message-dispatch engine.",
+   "title": "Ten days, eight database incidents",
+   "desc": "`Claude Code` fixing a production messaging system.",
    "bullets": [
     "22 fix commits",
-    "One file changed 14 times",
     "2 to 4 deploys per incident day"
    ],
    "shots": [
@@ -645,70 +566,38 @@
      "Pinto, 2026"
     ]
    ],
-   "shots_width": 460
+   "shots_width": 300
   },
   {
-   "layout": "table",
-   "title": "Throughput: six suspects",
-   "number_col": true,
-   "columns": [
-    "#",
-    "Hypothesis",
-    "Why it fell"
-   ],
-   "widths": [
-    60,
-    380,
-    504
-   ],
-   "late_columns": 1,
-   "rows": [
-    [
-     "1",
-     "Preflight query",
-     "0.34 s for 100 rows"
-    ],
-    [
-     "2",
-     "Scheduler tick",
-     "Raising the tick changed nothing"
-    ],
-    [
-     "3",
-     "Batch cap",
-     "Actual rate below the cap"
-    ],
-    [
-     "4",
-     "Line eligibility",
-     "11,476 sent, zero pending"
-    ],
-    [
-     "5",
-     "Volume throttle",
-     "NULL on every journey"
-    ],
-    [
-     "6",
-     "Grace period",
-     "Shortened, then reverted"
-    ],
-    [
-     "✓",
-     "**Retry sweep**",
-     "**5 pairs per tick, saturated**"
-    ]
+   "layout": "titlebar",
+   "title": "Seven minutes, three wrong turns",
+   "image_full": [
+    "img/session.jpg",
+    "Real agent messages from the Nov 11 incident. Some were translated from Portuguese.",
+    "contain"
    ]
   },
   {
    "layout": "titlebar",
-   "title": "The fix: one line of configuration",
-   "big": true,
-   "bullets": [
-    "The cap was in the repository",
-    "Saturation shows only under real load",
-    "Every guess was **reasonable** given what it saw"
+   "title": "The fix that brought the bug back",
+   "lead": "Its own comment said **safe**. The old bug came back.",
+   "image_full": [
+    "img/retry.jpg",
+    "Deadlock retry, Nov 11: rollback wiped work that was not saved yet",
+    "contain"
    ]
+  },
+  {
+   "layout": "sidebar",
+   "side": "Incidents",
+   "title": "“Done.” It was not.",
+   "desc": "Before the incidents, the agent reported a fix as done.",
+   "bullets": [
+    "The change never reached the code",
+    "It noticed only turns later",
+    "_“The fix was NOT applied… the bug is still in app.py:51”_"
+   ],
+   "shots": []
   },
   {
    "layout": "bleed",
@@ -717,134 +606,34 @@
   },
   {
    "layout": "titlebar",
-   "title": "Why it was truncated",
-   "big": true,
-   "bullets": [
-    "The app log cuts the exception short",
-    "The full report was in the Postgres log",
-    "Out of the agent's reach"
-   ]
-  },
-  {
-   "layout": "titlebar",
    "title": "Who held the lock?",
    "big": true,
-   "lead": "The information was not missing, it was **out of reach**",
+   "lead": "The answer existed, but the agent **could not reach it**",
    "bullets": [
-    "It was written down",
-    "Just not where the agent could read"
+    "The app log cut the message short",
+    "The full report was in the database log",
+    "The agent only had the app log"
    ]
   },
   {
    "layout": "titlebar",
-   "title": "In the agent's own words",
+   "title": "What the agent could not reach",
    "big": true,
    "bullets": [
     "_“I do not have access to the database nor exec in prod (I tried, no permission)”_",
-    "_“the DETAIL is STILL truncated … at the SOURCE”_",
-    "_“I was on sandbox … let me switch to the prod context”_"
+    "_“I need the real Datadog log… I can't access it (requires login)”_",
+    "To see live locks, it had to **deploy** a probe"
    ]
   },
   {
-   "layout": "sidebar",
-   "side": "Incidents",
-   "title": "A read became a release",
-   "desc": "To see the locks, the agent wrote a `pg_locks` probe.",
-   "bullets": [
-    "The probe needed a deploy",
-    "Every guess costs a deploy cycle",
-    "And an on-call team waiting"
-   ],
-   "shots": []
-  },
-  {
-   "layout": "table",
-   "title": "Reasoning vs. access",
-   "number_col": false,
-   "columns": [
-    "Incident",
-    "Concur.",
-    "Missing access",
-    "Reasoning error",
-    "Limit"
-   ],
-   "widths": [
-    214,
-    110,
-    230,
-    240,
-    150
-   ],
-   "late_columns": 3,
-   "rows": [
-    [
-     "Memory",
-     "",
-     "",
-     "",
-     "sufficient"
-    ],
-    [
-     "Early trigger",
-     "",
-     "",
-     "",
-     "sufficient"
-    ],
-    [
-     "Monitor card",
-     "",
-     "",
-     "",
-     "sufficient"
-    ],
-    [
-     "Summary lock",
-     "yes",
-     "live `pg_locks`",
-     "",
-     "**access**"
-    ],
-    [
-     "Pair lock",
-     "yes",
-     "live `pg_locks`",
-     "contradicted by code",
-     "mixed"
-    ],
-    [
-     "Throughput",
-     "yes",
-     "live metrics",
-     "config not inspected",
-     "mixed"
-    ],
-    [
-     "Race",
-     "yes",
-     "explicit environment",
-     "anchored on old cause",
-     "mixed"
-    ],
-    [
-     "Deadlock retry",
-     "yes",
-     "full DETAIL",
-     "misread rollback",
-     "mixed"
-    ]
-   ],
-   "note": "All 5 concurrency incidents began with a fix that was later walked back. None was limited by reasoning alone."
-  },
-  {
    "layout": "titlebar",
-   "title": "It was not hallucination",
+   "title": "The pattern",
    "big": true,
    "bullets": [
-    "Guesses fit the visible evidence",
-    "Hallucination calls for **grounding**",
-    "A _false start_ calls for **access**",
-    "A bigger model fixes the wrong problem"
+    "3 simple incidents: fixed on the first try",
+    "5 timing bugs: all began with a **wrong fix**",
+    "Each guess fit what the agent could see",
+    "Missing data, not bad reasoning"
    ],
    "refs": [
     "jain",
@@ -853,136 +642,45 @@
   },
   {
    "layout": "titlebar",
-   "title": "The human stayed in the loop",
+   "title": "A human still had to catch it",
    "big": true,
    "bullets": [
-    "Understood concurrency",
+    "Someone who knew locks and races",
     "Asked for the right evidence",
-    "Checked that the fix held",
-    "The agent **amplified** expertise"
+    "Checked that the fix really worked"
    ]
   },
   {
-   "layout": "howto",
-   "title": "A forensics layer inside existing security",
-   "cards": [
-    {
-     "title": "Interrogate",
-     "bullets": [
-      "A _read-only_ API",
-      "Behind the VPN and IAM"
-     ]
-    },
-    {
-     "title": "Record",
-     "bullets": [
-      "A lock _flight recorder_",
-      "Untruncated deadlocks"
-     ]
-    },
-    {
-     "title": "Replay",
-     "bullets": [
-      "Production replay",
-      "Test the guess before deploying"
-     ]
-    }
-   ],
-   "example": "Not database credentials for the agent. An audited surface for asking questions."
-  },
-  {
-   "layout": "stairs",
-   "title": "Fix the signals",
-   "build": false,
-   "steps": [
-    [
-     "I",
-     "Before it acts",
-     "the skill declares"
-    ],
-    [
-     "II",
-     "After it acts",
-     "the test rewards"
-    ],
-    [
-     "III",
-     "When it breaks",
-     "production reveals"
+   "layout": "practice",
+   "title": "What the harness should do with production access",
+   "shots": [],
+   "left": {
+    "title": "Before an incident",
+    "bullets": [
+     "Keep lock and deadlock history",
+     "Never cut logs short",
+     "Tell the agent which environment it is in"
     ]
-   ],
-   "active": [
-    0,
-    1,
-    2
-   ]
-  },
-  {
-   "layout": "table",
-   "title": "Three signals that mislead",
-   "number_col": false,
-   "columns": [
-    "",
-    "Signal",
-    "Why it misleads",
-    "The fix"
-   ],
-   "widths": [
-    170,
-    190,
-    292,
-    292
-   ],
-   "late_columns": 1,
-   "rows": [
-    [
-     "Declares",
-     "Skill label",
-     "Prose is not mechanism",
-     "Check shell and _gates_ in CI"
-    ],
-    [
-     "Rewards",
-     "Coverage",
-     "Measures execution, not verification",
-     "Mutation as a _gate_, with feedback to the agent"
-    ],
-    [
-     "Reveals",
-     "Logs and access",
-     "Truncated, wrong environment, no reads",
-     "A _read-only_ forensics layer"
+   },
+   "right": {
+    "title": "During an incident",
+    "bullets": [
+     "Allow read-only database queries",
+     "Stay inside existing security",
+     "Replay load to test a guess before deploying"
     ]
-   ]
-  },
-  {
-   "layout": "titlebar",
-   "title": "The error is consistent with the signal",
-   "big": true,
-   "bullets": [
-    "Did what the skill said",
-    "Wrote what coverage rewarded",
-    "Concluded what the logs showed",
-    "The fixes live **outside the model**"
-   ]
+   }
   },
   {
    "layout": "lessons",
    "items": [
-    "Labels do not govern | audit shell and gates, not prose",
-    "Coverage does not verify | gate on mutation, with feedback to the agent",
-    "Access limits more than reasoning | read-only forensics inside security",
-    "Before firing the new hire | check the job, the target, and the badge"
-   ]
-  },
-  {
-   "layout": "titlebar",
-   "title": "Takeaway",
-   "big": true,
-   "lead": "Trust the agent less than you trust its signals",
-   "bullets": [
-    "and make the signals **worth trusting**"
-   ]
+    "Skills: check what they can run | read the body, allow only listed tools, block writes in code",
+    "Tests: score bugs caught, not lines run | require mutation testing, show the agent what it missed",
+    "Production: give the agent safe eyes | full logs, read-only queries, replay before deploying",
+    "Fix the signals, not just the model | check the job, the target, and the badge"
+   ],
+   "title": "Takeaways",
+   "dark": true
   },
   {
    "layout": "folks"

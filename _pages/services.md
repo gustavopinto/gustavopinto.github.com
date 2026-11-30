@@ -9,7 +9,7 @@ I work with companies that are adopting LLMs in software development. My service
 
 ## Training {#training}
 
-Live, hands-on training for engineering teams, delivered in-company and adapted to your stack, codebase, and use cases. Sessions are live and online, about 3 hours each. Past participants include engineers from Petrobras, Globo, and PicPay.
+Live, hands-on training for engineering teams, delivered in-company and adapted to your stack, codebase, and use cases. The format is flexible: from a single 3-hour session to programs of 10+ hours split across several sessions. I have delivered several in-company trainings, as well as open courses for individual professionals, with participants from companies such as Petrobras, Globo, and PicPay.
 
 - **Building applications that talk to documents**: LLM fundamentals, prompt engineering, embeddings, similarity search, vector databases, and retrieval.
 - **Building LLM-based agents**: agent architecture (LLM + memory + tools), tool use, advanced prompting, and design practices.
