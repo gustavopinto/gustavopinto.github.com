@@ -67,53 +67,53 @@ LAYERS = build()
 STEPS = {f'layers-{k}': build(k) for k in range(8)}
 
 
-# Slide seguinte ao howto de produção: a mesma pilha com uma camada nova, a "forensics layer" do paper
-# (seção Implications for Tooling): uma cópia read-only e auditada do estado da produção (locks, log do
-# banco, métricas), que sobe pelas camadas existentes e fica ao alcance do agente. O agente não entra na produção.
-PLATES_F = [
-    PLATES[0], PLATES[1],
-    ("Forensics layer", "locks, the database’s log, live metrics", "#FFF6C7", "ok"),
-    PLATES[2], PLATES[3], PLATES[4], PLATES[5],
-]
-
+# Slide seguinte ao howto de produção: a mesma pilha, e ao lado dela (fora do fluxo de acesso) a "forensics
+# layer" do paper (seção Implications for Tooling): uma cópia read-only e auditada do estado da produção
+# (locks, log do banco, métricas). Os dados saem da produção até ela; o agente lê dela, sem atravessar as camadas.
 def build_f(k=99):
-    """k: 0 = pilha com a camada nova; 1 = dados sobem da produção; 2 = o agente chega à camada nova."""
+    """k: 0 = pilha e o agente barrado; 1 = camada nova e os dados saindo da produção; 2 = o agente lê a camada nova."""
     vis = lambda st: '' if st <= k else ' visibility="hidden"'
-    W, X0, A, B, T, Y0, STEP = 944, 250, 196, 58, 16, 78, 86
-    ys = [Y0 + i * STEP for i in range(len(PLATES_F))]
-    H = ys[-1] + B + T + 14
-    NEW = 2
+    W, X0, A, B, T, Y0, STEP = 944, 420, 150, 45, 14, 64, 88
+    ys = [Y0 + i * STEP for i in range(len(PLATES))]
+    H = ys[-1] + B + T + 16
     o = [f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" style="display:block">']
-    for i in reversed(range(len(PLATES_F))):
-        lab, note, c, mark = PLATES_F[i]
+    def plate(x0, y, a, b, t, c, line=""):
+        return (f'<polygon points="{x0-a},{y} {x0},{y+b} {x0},{y+b+t} {x0-a},{y+t}" fill="{shade(c, .86)}"{line}/>'
+                f'<polygon points="{x0},{y+b} {x0+a},{y} {x0+a},{y+t} {x0},{y+b+t}" fill="{shade(c, .74)}"{line}/>'
+                f'<polygon points="{x0},{y-b} {x0+a},{y} {x0},{y+b} {x0-a},{y}" fill="{c}"{line}/>')
+    for i in reversed(range(len(PLATES))):
+        lab, note, c, mark = PLATES[i]
+        o.append(plate(X0, ys[i], A, B, T, c, ' stroke="#D0D7E2" stroke-width="1.5"' if c == "#FFFFFF" else ""))
+    LX = 610
+    for i, (lab, note, c, mark) in enumerate(PLATES):
         y = ys[i]
-        line = (' stroke="#D0D7E2" stroke-width="1.5"' if c == "#FFFFFF" else
-                ' stroke="#E0B800" stroke-width="2"' if i == NEW else "")
-        o.append(f'<polygon points="{X0-A},{y} {X0},{y+B} {X0},{y+B+T} {X0-A},{y+T}" fill="{shade(c, .86)}"{line}/>')
-        o.append(f'<polygon points="{X0},{y+B} {X0+A},{y} {X0+A},{y+T} {X0},{y+B+T}" fill="{shade(c, .74)}"{line}/>')
-        o.append(f'<polygon points="{X0},{y-B} {X0+A},{y} {X0},{y+B} {X0-A},{y}" fill="{c}"{line}/>')
-    LX = 500
-    for i, (lab, note, c, mark) in enumerate(PLATES_F):
-        y = ys[i]
-        o.append(f'<line x1="{X0+A+6}" y1="{y+T/2}" x2="{LX-12}" y2="{y+T/2}" stroke="#B8C2D0" stroke-width="1.5" stroke-dasharray="2 4"/>')
+        o.append(f'<line x1="{X0+A+6}" y1="{y+T/2}" x2="{LX-10}" y2="{y+T/2}" stroke="#B8C2D0" stroke-width="1.5" stroke-dasharray="2 4"/>')
         sym = {"ok": ('✓ ', "#2E9E5B"), "no": ('✗ ', "#EE220C"), None: ("", "#555")}[mark]
-        col = "#EE220C" if i == NEW else INK
-        o.append(f'<text x="{LX}" y="{y+2}" font-family="Yanone Kaffeesatz" font-weight="700" font-size="30" fill="{col}">{lab}</text>')
-        o.append(f'<text x="{LX}" y="{y+26}" font-family="Helvetica Neue, Helvetica" font-size="18" fill="{sym[1]}">{sym[0]}<tspan fill="#444">{note}</tspan></text>')
-    # dados sobem da produção até a camada nova (read-only, pelas camadas que já existem)
-    hx = X0 + 62
+        o.append(f'<text x="{LX}" y="{y+2}" font-family="Yanone Kaffeesatz" font-weight="700" font-size="28" fill="{INK}">{lab}</text>')
+        o.append(f'<text x="{LX}" y="{y+24}" font-family="Helvetica Neue, Helvetica" font-size="16" fill="{sym[1]}">{sym[0]}<tspan fill="#444">{note}</tspan></text>')
+    # o agente, barrado na Identity (como no slide das camadas)
+    cx = X0 - 40
+    o.append(f'<line x1="{cx}" y1="{ys[0]+4}" x2="{cx}" y2="{ys[2]-26}" stroke="#D97757" stroke-width="5" stroke-linecap="round"/>')
+    o.append(f'<circle cx="{cx}" cy="{ys[2]-14}" r="14" fill="#EE220C"/><text x="{cx}" y="{ys[2]-8}" text-anchor="middle" font-family="Helvetica" font-weight="700" font-size="17" fill="#fff">✗</text>')
+    # a camada nova, fora da pilha
+    FX, FA, FB, FT, FY = 118, 100, 30, 12, ys[2] + 30
     o.append(f'<g{vis(1)}>')
-    o.append(f'<line x1="{hx}" y1="{ys[-1]-10}" x2="{hx}" y2="{ys[NEW]+22}" stroke="#E0B800" stroke-width="5" stroke-dasharray="9 7" stroke-linecap="round"/>')
-    o.append(f'<polygon points="{hx-10},{ys[NEW]+26} {hx+10},{ys[NEW]+26} {hx},{ys[NEW]+10}" fill="#E0B800"/>')
-    ty = (ys[NEW] + ys[-1]) / 2 + 6
-    o.append(f'<rect x="{hx+12}" y="{ty-17}" width="124" height="24" rx="6" fill="#fff" stroke="#E0B800" stroke-width="1.5"/>')
-    o.append(f'<text x="{hx+74}" y="{ty}" text-anchor="middle" font-family="Helvetica Neue, Helvetica" font-weight="700" font-size="15" fill="#9A7B00">read-only copy</text></g>')
-    # agente: desce do laptop, passa a VPN e chega à camada nova
-    cx = X0 - 62
+    o.append(plate(FX, FY, FA, FB, FT, "#FFF6C7", ' stroke="#E0B800" stroke-width="2"'))
+    o.append(f'<text x="{FX}" y="{FY+FB+FT+34}" text-anchor="middle" font-family="Yanone Kaffeesatz" font-weight="700" font-size="30" fill="#EE220C">Forensics layer</text>')
+    o.append(f'<text x="{FX}" y="{FY+FB+FT+58}" text-anchor="middle" font-family="Helvetica Neue, Helvetica" font-size="16" fill="#444">locks, the database’s log,</text>')
+    o.append(f'<text x="{FX}" y="{FY+FB+FT+78}" text-anchor="middle" font-family="Helvetica Neue, Helvetica" font-size="16" fill="#444">live metrics</text>')
+    # dados: saem da produção, por fora das camadas, até a camada nova
+    py = ys[-1] + T / 2
+    fy = FY + FB + FT + 92
+    o.append(f'<path d="M{X0-A-6},{py} H{FX} V{fy}" fill="none" stroke="#E0B800" stroke-width="5" stroke-dasharray="9 7" stroke-linecap="round"/>')
+    o.append(f'<polygon points="{FX-10},{fy+4} {FX+10},{fy+4} {FX},{fy-12}" fill="#E0B800"/>')
+    o.append(f'<rect x="{FX+10}" y="{(fy+py)/2-14}" width="124" height="24" rx="6" fill="#fff" stroke="#E0B800" stroke-width="1.5"/>')
+    o.append(f'<text x="{FX+72}" y="{(fy+py)/2+3}" text-anchor="middle" font-family="Helvetica Neue, Helvetica" font-weight="700" font-size="15" fill="#9A7B00">read-only copy</text></g>')
+    # o agente lê a camada nova, sem atravessar as portas
     o.append(f'<g{vis(2)}>')
-    o.append(f'<line x1="{cx}" y1="{ys[0]+4}" x2="{cx}" y2="{ys[NEW]-14}" stroke="#D97757" stroke-width="5" stroke-linecap="round"/>')
-    o.append(f'<circle cx="{cx}" cy="{ys[NEW]-2}" r="15" fill="#2E9E5B"/><text x="{cx}" y="{ys[NEW]+4}" text-anchor="middle" font-family="Helvetica" font-weight="700" font-size="18" fill="#fff">✓</text>')
-    o.append(f'<text x="{cx-30}" y="{ys[1]+6}" text-anchor="end" font-family="Helvetica Neue, Helvetica" font-weight="700" font-size="15" fill="#D97757">the agent</text></g>')
+    o.append(f'<path d="M{cx-22},{ys[0]+4} Q{FX+20},{ys[0]+20} {FX+10},{FY-22}" fill="none" stroke="#D97757" stroke-width="5" stroke-linecap="round"/>')
+    o.append(f'<circle cx="{FX+8}" cy="{FY-8}" r="14" fill="#2E9E5B"/><text x="{FX+8}" y="{FY-2}" text-anchor="middle" font-family="Helvetica" font-weight="700" font-size="17" fill="#fff">✓</text>')
+    o.append(f'<text x="{FX-40}" y="{ys[0]+34}" text-anchor="middle" font-family="Helvetica Neue, Helvetica" font-weight="700" font-size="15" fill="#D97757">the agent reads it</text></g>')
     o.append(f'<circle cx="{cx}" cy="{ys[0]-2}" r="22" fill="#fff" stroke="#E6D3CB"/>' + logo(cx - 17, ys[0] - 19, 34))
     o.append('</svg>')
     return "".join(o)
