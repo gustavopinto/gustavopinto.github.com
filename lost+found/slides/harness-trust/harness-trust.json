@@ -614,15 +614,12 @@
       "title": "Twist: two ways an agent can be wrong",
       "lead": "The agent did not **hallucinate**. It guessed from too little.",
       "image_full": [
-        "img/false-start-1.jpg",
+        "img/false-start.jpg",
         "",
         "contain"
       ],
       "refs": [
         "https://arxiv.org/abs/2202.03629"
-      ],
-      "image_steps": [
-        "img/false-start.jpg"
       ],
       "lead_step": "last"
     },
@@ -637,7 +634,7 @@
             "Every fix attempt cost a deploy",
             "Nobody could see who held the lock"
           ],
-          "action": "Show who holds each lock, read-only"
+          "action": "Bring the live locks to the agent"
         },
         {
           "title": "Case 2: the deadlock",
@@ -653,7 +650,7 @@
             "Six wrong guesses in a week",
             "It could not watch the queue drain, live"
           ],
-          "action": "Let it test each guess on live metrics"
+          "action": "Bring live metrics to the agent"
         }
       ],
       "accent_last": false
@@ -678,10 +675,11 @@
       "items": [
         "Skills: enforce, do not describe | a tool list the runtime enforces, real stops, read-only by default",
         "Tests: reward checking, not passing | flag tests that check nothing, test every limit and error, feed back missed mutants",
-        "Production: give access, not guesses | show who holds a lock, expose the database’s log, test guesses on live metrics"
+        "Production: give access, not guesses | bring live locks, the database’s log, and live metrics to the agent"
       ],
       "title": "Takeaways",
-      "dark": true
+      "dark": true,
+      "url_left": "https://gustavopinto.org/psse2026"
     }
   ]
 }

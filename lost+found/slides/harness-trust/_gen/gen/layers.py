@@ -96,19 +96,27 @@ def build_f(k=99):
     o.append(f'<line x1="{cx}" y1="{ys[0]+4}" x2="{cx}" y2="{ys[2]-26}" stroke="#D97757" stroke-width="5" stroke-linecap="round"/>')
     o.append(f'<circle cx="{cx}" cy="{ys[2]-14}" r="14" fill="#EE220C"/><text x="{cx}" y="{ys[2]-8}" text-anchor="middle" font-family="Helvetica" font-weight="700" font-size="17" fill="#fff">✗</text>')
     # a camada nova, fora da pilha
-    FX, FA, FB, FT, FY = 118, 100, 30, 12, ys[2] + 30
+    FX, FA, FB, FT, FY = 118, 100, 30, 12, ys[1] + 24
     o.append(f'<g{vis(1)}>')
     o.append(plate(FX, FY, FA, FB, FT, "#FFF6C7", ' stroke="#E0B800" stroke-width="2"'))
     o.append(f'<text x="{FX}" y="{FY+FB+FT+34}" text-anchor="middle" font-family="Yanone Kaffeesatz" font-weight="700" font-size="30" fill="#EE220C">Forensics layer</text>')
     o.append(f'<text x="{FX}" y="{FY+FB+FT+58}" text-anchor="middle" font-family="Helvetica Neue, Helvetica" font-size="16" fill="#444">locks, the database’s log,</text>')
     o.append(f'<text x="{FX}" y="{FY+FB+FT+78}" text-anchor="middle" font-family="Helvetica Neue, Helvetica" font-size="16" fill="#444">live metrics</text>')
-    # dados: saem da produção, por fora das camadas, até a camada nova
-    py = ys[-1] + T / 2
-    fy = FY + FB + FT + 92
-    o.append(f'<path d="M{X0-A-6},{py} H{FX} V{fy}" fill="none" stroke="#E0B800" stroke-width="5" stroke-dasharray="9 7" stroke-linecap="round"/>')
-    o.append(f'<polygon points="{FX-10},{fy+4} {FX+10},{fy+4} {FX},{fy-12}" fill="#E0B800"/>')
-    o.append(f'<rect x="{FX+10}" y="{(fy+py)/2-14}" width="124" height="24" rx="6" fill="#fff" stroke="#E0B800" stroke-width="1.5"/>')
-    o.append(f'<text x="{FX+72}" y="{(fy+py)/2+3}" text-anchor="middle" font-family="Helvetica Neue, Helvetica" font-weight="700" font-size="15" fill="#9A7B00">read-only copy</text></g>')
+    # dados: um pipeline aprovado (com o acesso que o humano tinha) sobe da produção pelas camadas
+    # e entrega uma cópia read-only à camada nova, fora da pilha
+    px = X0 - 96
+    top = FY + FB / 2 + 4
+    D = "#B08F00"
+    o.append(f'<path d="M{px},{ys[-1]-6} V{top} H{FX+FA+14}" fill="none" stroke="{D}" stroke-width="5" stroke-dasharray="10 7" stroke-linecap="round" stroke-linejoin="round"/>')
+    o.append(f'<polygon points="{FX+FA+16},{top-10} {FX+FA+16},{top+10} {FX+FA},{top}" fill="{D}"/>')
+    for i in (2, 3, 4):   # as portas que o pipeline atravessa com permissão
+        o.append(f'<circle cx="{px}" cy="{ys[i]}" r="11" fill="#2E9E5B"/><text x="{px}" y="{ys[i]+5}" text-anchor="middle" font-family="Helvetica" font-weight="700" font-size="13" fill="#fff">✓</text>')
+    ly = ys[4] + 4
+    o.append(f'<rect x="{FX-96}" y="{ly-30}" width="200" height="70" rx="8" fill="#fff" stroke="{D}" stroke-width="1.5"/>')
+    o.append(f'<text x="{FX+4}" y="{ly-8}" text-anchor="middle" font-family="Helvetica Neue, Helvetica" font-weight="700" font-size="16" fill="{D}">approved pipeline</text>')
+    o.append(f'<text x="{FX+4}" y="{ly+12}" text-anchor="middle" font-family="Helvetica Neue, Helvetica" font-size="14" fill="#555">crosses the gates,</text>')
+    o.append(f'<text x="{FX+4}" y="{ly+30}" text-anchor="middle" font-family="Helvetica Neue, Helvetica" font-size="14" fill="#555">copies data read-only</text>')
+    o.append(f'<path d="M{FX+106},{ly+5} H{px-14}" stroke="{D}" stroke-width="1.5" stroke-dasharray="2 4"/></g>')
     # o agente lê a camada nova, sem atravessar as portas
     o.append(f'<g{vis(2)}>')
     o.append(f'<path d="M{cx-22},{ys[0]+4} Q{FX+20},{ys[0]+20} {FX+10},{FY-22}" fill="none" stroke="#D97757" stroke-width="5" stroke-linecap="round"/>')

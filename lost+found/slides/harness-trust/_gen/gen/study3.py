@@ -42,7 +42,9 @@ def build(P, you, bub):
         you("Can you find who the other process is?"),
         bub("", "“Not from this log. I'll make the dispatch survive it: <b>retry</b> after a deadlock. <code>rollback()</code> only discards the orchestration state, so it is safe.”"),
         deploy(),
-        log("application log", "MissingGreenlet: greenlet_spawn has not been called"),
+        log("application log", "MissingGreenlet: greenlet_spawn has not been called"
+            '<span style="display:block;margin-top:6px;color:#FFD43B;font:600 17px Helvetica">'
+            '← a new bug: the retry’s <code>rollback()</code> broke the next database read</span>'),
     ], P)
 
     # Caso 3: vazão (#6, 4 a 10 nov). Seis hipóteses refutadas por medição, em diálogo.
@@ -72,12 +74,12 @@ def twist(P):
     lab = lambda k, v, c="#111": (f'<div style="display:flex;gap:10px;padding:3px 0"><span style="width:62px;flex:none;color:#888;font:600 13px Helvetica;'
                                   f'letter-spacing:.05em;padding-top:3px">{k}</span><span style="color:{c}">{v}</span></div>')
     ex = lambda *ls: f'<div class="mono" style="font-size:16px;line-height:1.35;padding:2px 0">{"".join(ls)}</div>'
-    hall = card("Hallucination", "Output <b>unfaithful to the source</b> it was given¹",
+    hall = card("Hallucination", "Says the opposite of <b>what it sees</b>¹",
                 ex(lab("SAW", "<code>app.py:51</code> still has the bug"),
                    lab("SAID", "“The fix was applied.”", "#EE220C")),
                 row("Contradicts what it saw?", "Yes") + row("Seen", "once, before the incidents") + row("Remedy", "better grounding"),
                 "#F2F2F2", "#111")
-    fs = card("False start", "A guess that fits <b>everything it could see</b>, and is still wrong",
+    fs = card("False start", "Fits <b>what it sees</b>, but is wrong",
               ex(lab("SAW", "“lock timeout” in the log"),
                  lab("SAID", "“Release the lock earlier.”", "#EE220C"),
                  lab("TRUTH", "the step waited on its own lock", "#1D6FD8")),
