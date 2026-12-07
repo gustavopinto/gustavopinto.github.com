@@ -1,0 +1,54 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Yanone;src:url("file:///Users/ghlp/Library/Fonts/YanoneKaffeesatz-VariableFont_wght.ttf");font-weight:200 700}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:952px;height:404px;background:#fff;overflow:hidden}
+body{display:flex;font-family:Helvetica,Arial,sans-serif;color:#111;position:relative}
+.col{width:472px;padding:0 24px 0 4px}
+.col.right{padding:0 4px 0 27px}
+.div{position:absolute;left:471px;top:4px;bottom:4px;border-left:2px dotted #bbb}
+h1{font-family:Yanone;font-weight:700;font-size:35px;line-height:1;letter-spacing:-.3px;margin:3px 0 14px}
+h1 em{font-style:normal;color:#EE220C}
+.card{border:1px solid #ddd;border-radius:14px;overflow:hidden;background:#f7f7f7;margin-bottom:15px}
+.hd{background:#e9ebef;font-family:Menlo,monospace;font-size:15.5px;color:#444;padding:10px 18px 9px}
+.bd{padding:12px 18px 13px;font-family:Menlo,monospace;font-size:17px}
+.bd p{line-height:25px}
+.say{font-family:Helvetica,Arial,sans-serif;font-size:19px;margin-top:9px}
+.hl{background:#FDF3C4}
+.red{color:#C41A16}.fn{color:#2E6B73}
+b.r{color:#EE220C}
+.sub{font-size:19px;color:#555;margin:8px 0 0}
+.big{display:flex;align-items:center;gap:16px;margin:18px 0 22px}
+.big .n{font-family:Yanone;font-weight:700;font-size:98px;line-height:80px;color:#EE220C;letter-spacing:-1px}
+.big .t{font-size:20px;line-height:25px}
+.right .bd{padding:15px 18px}
+.right .card{margin-bottom:18px}
+.hide-right .right{visibility:hidden}
+</style></head>
+<body>
+<div class="col">
+  <h1>“Ask first” is just a <em>sentence</em></h1>
+  <div class="card">
+    <div class="hd">60% of skills · a sentence</div>
+    <div class="bd"><p>Before deleting anything,</p><p><span class="hl">confirm with the user.</span></p>
+      <div class="say">The agent <b class="r">decides</b> whether to ask</div></div>
+  </div>
+  <div class="card">
+    <div class="hd">3% of skills · a tool call</div>
+    <div class="bd"><p><span class="fn">AskUserQuestion</span>(</p>
+      <p>&nbsp;&nbsp;question=<span class="red">"Delete 3 tables?"</span>,</p>
+      <p>&nbsp;&nbsp;options=[<span class="red">"Yes"</span>, <span class="red">"No"</span>])</p>
+      <div class="say">The harness <b>stops and waits</b></div></div>
+  </div>
+</div>
+<div class="div right"></div>
+<div class="col right">
+  <h1>The riskiest commands <em>hide</em></h1>
+  <div class="sub">Only 6% of skills run risky programs</div>
+  <div class="big"><div class="n">81%</div><div class="t">of those have<br>the wrong label</div></div>
+  <div class="card"><div class="hd">“helper” skill</div><div class="bd"><span class="red">sudo</span> rm -rf ./build</div></div>
+  <div class="card"><div class="hd">“safe” skill</div><div class="bd">psql $PROD_DB -c <span class="red">"UPDATE …"</span></div></div>
+</div>
+<script>if(location.hash==='#left')document.body.classList.add('hide-right')</script>
+</body></html>

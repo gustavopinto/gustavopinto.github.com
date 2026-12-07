@@ -6,17 +6,17 @@ def cell(title, pct, bg, fg):
             f'<div style="font-size:33px">{title}</div><div style="font-size:58px;margin-top:6px">{pct}</div></div>')
 
 def ylab(t):
-    return f'<div style="display:flex;align-items:center;justify-content:flex-end;text-align:right;font-size:27px;line-height:1.25;padding-right:14px">{t}</div>'
+    return f'<div style="display:flex;align-items:center;justify-content:flex-end;text-align:right;font-size:27px;line-height:1.25;padding-right:14px"><div>{t}</div></div>'
 
 def grid(show_top):
     h = "" if show_top else "visibility:hidden;"
     def maybe(x):
         return x if show_top else x.replace('<div style="', '<div style="visibility:hidden;', 1)
     return ('<div style="display:grid;grid-template-columns:205px 1fr 1fr;grid-template-rows:330px 330px 70px;gap:9px;width:936px">'
-            + maybe(ylab("Says<br>“I only advise”"))
+            + maybe(ylab("Says<br><b style=\"color:#8A3FC2\">“I only advise”</b>"))
             + maybe(cell("Aligned", "52%", "#E6E6E6", "#222"))
             + maybe(cell("Under-declared", "13%", "#EE220C", "#fff"))
-            + ylab("Says<br>“I act”")
+            + ylab("Says<br><b style=\"color:#1D6FD8\">“I act”</b>")
             + cell("Over-declared", "21%", "#8C8C8C", "#fff")
             + cell("Aligned", "13%", "#E6E6E6", "#222")
             + '<div></div>'

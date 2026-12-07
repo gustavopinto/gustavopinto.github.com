@@ -3,7 +3,7 @@
 <style>
 @font-face{font-family:Yanone;src:url("file:///Users/ghlp/Library/Fonts/YanoneKaffeesatz-VariableFont_wght.ttf");font-weight:200 700}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:952px;height:404px;background:#fff;overflow:hidden}
+html,body{width:952px;height:512px;background:#fff;overflow:hidden}
 body{display:flex;font-family:Helvetica,Arial,sans-serif;color:#111;position:relative}
 .col{width:472px;padding:0 24px 0 4px}
 .col.right{padding:0 4px 0 27px}
@@ -25,6 +25,7 @@ b.r{color:#EE220C}
 .right .bd{padding:15px 18px}
 .right .card{margin-bottom:18px}
 .hide-right .right{visibility:hidden}
+.impl{background:#FFF6C7;border-left:7px solid #EE220C;border-radius:6px;padding:10px 14px;font-family:Yanone;font-weight:700;font-size:27px;line-height:1.1}
 </style></head>
 <body>
 <div class="col">
@@ -41,14 +42,15 @@ b.r{color:#EE220C}
       <p>&nbsp;&nbsp;options=[<span class="red">"Yes"</span>, <span class="red">"No"</span>])</p>
       <div class="say">The harness <b>stops and waits</b></div></div>
   </div>
+  <div class="impl">Text is not a contract<div style="font-family:Helvetica,Arial,sans-serif;font-weight:400;font-size:18px;line-height:1.3;margin-top:4px">A stop the harness does not enforce is only a <b class="r">suggestion</b></div></div>
 </div>
 <div class="div right"></div>
 <div class="col right">
   <h1>The riskiest commands <em>hide</em></h1>
   <div class="sub">Only 6% of skills run risky programs</div>
   <div class="big"><div class="n">81%</div><div class="t">of those have<br>the wrong label</div></div>
-  <div class="card"><div class="hd">“helper” skill</div><div class="bd"><span class="red">sudo</span> rm -rf ./build</div></div>
-  <div class="card"><div class="hd">“safe” skill</div><div class="bd">psql $PROD_DB -c <span class="red">"UPDATE …"</span></div></div>
+  <div class="card"><div class="hd">consolidate-renovate-mrs</div><div class="bd"><p><span class="red">sudo</span> apt-get install jq</p><p><span class="red">rm -rf</span> .claude/tools/jq-*</p></div></div>
+  <div class="card"><div class="hd">postgres-query</div><div class="bd">psql $PROD_DB -c <span class="red">"UPDATE …"</span></div></div>
 </div>
 <script>if(location.hash==='#left')document.body.classList.add('hide-right')</script>
 </body></html>

@@ -177,14 +177,15 @@
         "",
         "contain"
       ],
-      "lead_after": true
+      "lead_after": true,
+      "lead_image": "img/rollsafe.jpg"
     },
     {
       "layout": "titlebar",
       "title": "Method: an LLM fills a form for each skill",
       "image_full": [
         "img/coding-card.jpg",
-        "502 skills from one company catalog, about 8,000 engineers",
+        "502 skills from one company catalog",
         "contain"
       ]
     },
@@ -195,8 +196,8 @@
       "desc": "We compared each skill's description with its steps.",
       "bullets": [
         "Work given to agents: data and ML (23%), docs (16%), planning (12%)",
-        "21% say “I act” but stop and wait for a human OK",
-        "**13%** say “I only advise” but run commands"
+        "21% say {#1D6FD8:“I act”} but stop and wait for a human OK",
+        "**13%** say {#8A3FC2:“I only advise”} but run commands"
       ],
       "shots": [
         [
