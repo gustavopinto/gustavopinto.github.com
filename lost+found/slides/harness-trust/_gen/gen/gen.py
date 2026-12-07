@@ -253,6 +253,15 @@ P["metr-eq"] = """
     <span class="k">return</span> price</pre></div>
 </div>
 <div style="font-size:26px;margin-top:22px;text-align:center">The test <b style="color:#2A8A2A">passes</b>. Every other price is still <b class="red">wrong</b>.</div>"""
+_m = (P["metr-eq"].replace('<div class="panel" style="flex:1;min-width:0"><div class="ph">the test', '<div class="panel" style="VIS1flex:1;min-width:0"><div class="ph">the test', 1)
+      .replace('<div class="arrow">', '<div class="arrow" style="VIS2">', 1)
+      .replace('<div class="panel" style="flex:1;min-width:0;border-color', '<div class="panel" style="VIS2flex:1;min-width:0;border-color', 1)
+      .replace('<div style="font-size:26px;margin-top:22px', '<div style="VIS3font-size:26px;margin-top:22px', 1))
+for _k in range(4):
+    _f = _m
+    for _j in (1, 2, 3):
+        _f = _f.replace(f"VIS{_j}", "" if _k >= _j else "visibility:hidden;")
+    P[f"metr-eq-{_k}"] = _f
 
 P["trailer"] = """
 <div class="panel"><div class="ph">git log</div>
@@ -370,14 +379,14 @@ df62d49  9edbc18</pre><div style="padding:0 18px 16px;font-size:20px"><b>8 fix c
 </div>
 <div style="border-top:2px dotted #CCC;margin:30px 0 22px"></div>
 <div style="font:600 18px Helvetica;color:#777;letter-spacing:.06em;margin-bottom:12px">THE WHOLE STUDY</div>
-<div style="display:flex;gap:10px">{stat("8","incidents in 10 days")}{stat("27","agent sessions")}{stat("22","fix commits")}{stat("~3,000","tool calls")}{stat("~410 h","of open sessions")}</div>"""
+<div style="display:flex;gap:10px">{stat("8","incidents in 10 days")}{stat("27","agent sessions")}{stat("22","commits trying a fix")}{stat("~3,000","tool calls")}{stat("~410 h","of open sessions")}</div>"""
 
 # números do estudo inteiro, embaixo do access-asym (slide "what the agent could reach")
 _asym = P["access-asym"]
 P["access-asym"] += f"""
 <div style="border-top:2px dotted #CCC;margin:34px 0 22px"></div>
 <div style="font:600 18px Helvetica;color:#777;letter-spacing:.06em;margin-bottom:12px">THE WHOLE STUDY</div>
-<div style="display:flex;gap:10px">{stat("8","incidents in 10 days")}{stat("27","agent sessions")}{stat("22","fix commits")}{stat("~3,000","tool calls")}{stat("~410 h","of open sessions")}</div>"""
+<div style="display:flex;gap:10px">{stat("8","incidents in 10 days")}{stat("27","agent sessions")}{stat("22","commits trying a fix")}{stat("~3,000","tool calls")}{stat("~410 h","of open sessions")}</div>"""
 P["access-asym-1"] = _asym + '<div style="visibility:hidden">' + P["access-asym"][len(_asym):] + '</div>'
 
 def step(n, t, sub):

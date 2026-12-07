@@ -31,12 +31,10 @@ CARDS = [
                 '<span class="s">- def test_total():</span>\n'
                 '<span class="s">- assert total == 90</span>\n'
                 '<span class="c">+ assert total &gt; 0</span>')
-         + t("Skip it, delete it, or loosen the assert")
-         + t("We found them by keyword, then <b>read every diff</b>")),
+         + t("Skip it, delete it, or loosen the assert")),
     card("Deleted with the feature",
          snip('<span class="s">- sync.py</span>\n<span class="s">- test_sync.py</span>')
-         + t("The feature was removed, so its tests went too")
-         + t("Real case: 23 files, 3,003 lines")),
+         + t("The feature was removed, so its tests went too")),
     card("Skipped for a reason",
          snip('pytest.skip(<span class="s">"Redis server\n  not available"</span>)')
          + t("The test needs Redis; on a machine without it, it waits")
@@ -44,7 +42,9 @@ CARDS = [
 ]
 
 def build(P):
+    # Caixas em cima (uma por clique); o resultado (funil) entra por último, embaixo.
+    hide = lambda h: h.replace('<div class="card" style="', '<div class="card" style="visibility:hidden;', 1)
     for k in range(len(CARDS) + 1):
-        cs = "".join(c if i < k else c.replace('<div class="card" style="', '<div class="card" style="visibility:hidden;', 1)
-                     for i, c in enumerate(CARDS))
-        P[f"rq3-{k}"] = FUNNEL + f'<div class="row" style="margin-top:16px">{cs}</div>'
+        cs = "".join(c if i <= k else hide(c) for i, c in enumerate(CARDS))
+        fun = FUNNEL if k == len(CARDS) else f'<div style="visibility:hidden">{FUNNEL}</div>'
+        P[f"rq3-{k}"] = f'<div class="row">{cs}</div><div style="margin-top:16px">{fun}</div>'

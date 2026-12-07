@@ -61,16 +61,28 @@ def build(P, you, bub):
 
 
 def twist(P):
-    card = lambda title, sub, ex, foot, bg, accent: (
+    # Definição técnica: Ji et al., ACM Computing Surveys 2023 (arXiv 2202.03629). False start: definição do paper (sec. why-hard).
+    row = lambda k, v: (f'<div style="display:flex;justify-content:space-between;gap:12px;font-size:18px;padding:6px 0;border-top:1px solid #DDD">'
+                        f'<span style="color:#555">{k}</span><b style="text-align:right">{v}</b></div>')
+    card = lambda title, d, ex, rows, bg, accent: (
         f'<div class="card" style="flex:1;background:{bg};padding:22px 24px;display:flex;flex-direction:column;gap:12px">'
-        f'<h3 style="font-size:40px;color:{accent}">{title}</h3><div style="font-size:21px;line-height:1.35">{sub}</div>'
-        f'<div class="panel" style="background:#fff"><pre style="font-size:17px;padding:12px 14px;white-space:pre-wrap">{ex}</pre></div>'
-        f'<div style="font-size:19px;line-height:1.35">{foot}</div></div>')
-    P["false-start"] = ('<div class="row">'
-        + card("Hallucination", "Says something false, while the proof is <b>right in front of it</b>",
-               "“The fix was applied.”\n<span class='c'># the code still had the bug</span>",
-               "Seen <b>once</b>, before the incidents. The agent caught it itself.", "#F2F2F2", "#111")
-        + card("False start", "A guess that fits <b>everything it could see</b>, and is still wrong",
-               "“The preflight query\n is the bottleneck.”\n<span class='c'># measured: 0.34 s per 100 rows</span>",
-               "Better access ends them sooner.", "#FFF6C7", "#EE220C")
-        + '</div>')
+        f'<h3 style="font-size:40px;color:{accent}">{title}</h3><div style="font-size:21px;line-height:1.35">{d}</div>'
+        f'<div class="panel" style="background:#fff;padding:10px 14px">{ex}</div>'
+        f'<div style="margin-top:auto">{rows}</div></div>')
+    lab = lambda k, v, c="#111": (f'<div style="display:flex;gap:10px;padding:3px 0"><span style="width:62px;flex:none;color:#888;font:600 13px Helvetica;'
+                                  f'letter-spacing:.05em;padding-top:3px">{k}</span><span style="color:{c}">{v}</span></div>')
+    ex = lambda *ls: f'<div class="mono" style="font-size:16px;line-height:1.35;padding:2px 0">{"".join(ls)}</div>'
+    hall = card("Hallucination", "Output <b>unfaithful to the source</b> it was given¹",
+                ex(lab("SAW", "<code>app.py:51</code> still has the bug"),
+                   lab("SAID", "“The fix was applied.”", "#EE220C")),
+                row("Contradicts what it saw?", "Yes") + row("Seen", "once, before the incidents") + row("Remedy", "better grounding"),
+                "#F2F2F2", "#111")
+    fs = card("False start", "A guess that fits <b>everything it could see</b>, and is still wrong",
+              ex(lab("SAW", "“lock timeout” in the log"),
+                 lab("SAID", "“Release the lock earlier.”", "#EE220C"),
+                 lab("TRUTH", "the step waited on its own lock", "#1D6FD8")),
+              row("Contradicts what it saw?", "No") + row("Seen", "5 of 8 incidents") + row("Remedy", "<span style='color:#EE220C'>better access</span>"),
+              "#FFF6C7", "#EE220C")
+    hid = fs.replace('<div class="card" style="', '<div class="card" style="visibility:hidden;', 1)
+    P["false-start-1"] = f'<div class="row" style="align-items:stretch">{hall}{hid}</div>'
+    P["false-start"] = f'<div class="row" style="align-items:stretch">{hall}{fs}</div>'

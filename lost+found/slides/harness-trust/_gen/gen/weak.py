@@ -1,23 +1,31 @@
 # Slide "Tests that pass on broken code": dois tipos de teste fraco + resultado geral de mutação (P4).
 
-def kind(title, code, stat):
+def kind(title, code, stat, lit=""):
     return (f'<div class="card" style="flex:1;min-width:0;padding:14px 16px;display:flex;flex-direction:column;gap:10px">'
             f'<h3 style="font-size:29px">{title}</h3>'
             f'<div class="panel" style="background:#fff"><pre style="font-size:13px;padding:10px 10px;line-height:1.45;white-space:pre-wrap">{code}</pre></div>'
-            f'<div style="font-size:18px;line-height:1.3">{stat}</div></div>')
+            f'<div style="font-size:18px;line-height:1.3">{stat}</div>'
+            + (f'<div style="margin-top:auto;font-size:13px;color:#5E5E5E;border-top:1px solid #DDD;padding-top:6px">{lit}</div>' if lit else '')
+            + '</div>')
 
 EXISTS = kind("Only checks it exists",
     'out = run_simulation(...)\n<span class="k">assert</span> out.offer <span class="k">is not None</span>\n<span class="c"># any value passes</span>',
-    "Up to <b class='red'>30%</b> of tests")
+    "Up to <b class='red'>30%</b> of tests",
+    "Literature¹: ~12% of asserts in human tests")
 EXC = kind("No exceptional testing",
     '<span class="k">def</span> <span class="f">test_pay</span>():\n  <span class="k">assert</span> pay(<span class="n">100</span>) == <span class="s">"ok"</span>\n'
     '<span style="display:block;margin-top:6px;padding:4px 6px;border:1.5px dashed #EE220C;border-radius:6px;background:#FFF1EE">'
     '<span class="c"># missing:</span>\n'
     '<span class="k">def</span> <span class="f">test_pay_negative</span>():\n  <span class="k">with</span> raises(ValueError):\n    pay(<span class="n">-1</span>)</span>',
-    "Only <b class='red'>2–19%</b> of tests expect an exception")
-FAKE = kind("Checks a fake",
-    '<span class="k">with</span> patch(<span class="s">"..."</span>) <span class="k">as</span> m:\n  r = build(...)\n  <span class="k">assert</span> r <span class="k">is</span> m.return_value\n<span class="c"># tests the fake</span>',
-    "Up to <b class='red'>74%</b> of mocks fake the project’s own logic")
+    "Only <b class='red'>2–19%</b> of tests expect an exception",
+    "Literature³: ≤10% of tests in most projects")
+FAKE = kind("Mocks its own logic",
+    '<span class="yb" style="white-space:nowrap">discount = <span class="f">Mock</span>(return_value=<span class="n">90</span>)</span>\n'
+    'total = checkout(<span class="n">100</span>, discount)\n'
+    '<span class="k">assert</span> total == <span class="n">90</span>\n'
+    '<span class="c"># the real discount never runs</span>',
+    "Up to <b class='red'>74%</b> of mocks fake the project’s own logic",
+    "Literature²: ~38% of mocks (Java)")
 
 def bar(kind_, ex, pct, hl=False):
     color = "#EE220C" if hl else "#9A9A9A"

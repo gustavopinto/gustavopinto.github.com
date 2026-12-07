@@ -259,14 +259,10 @@
           "title": "Put limits in the tool",
           "bullets": [
             "One database skill only says “do not write”",
-            "Another blocks writes in code"
+            "Another skill blocks writes in code"
           ],
           "action": "Read-only connections by default"
         }
-      ],
-      "refs": [
-        "feng",
-        "hong"
       ],
       "fill": true
     },
@@ -283,14 +279,20 @@
       "layout": "titlebar",
       "title": "The fear: the agent cheats on the test",
       "image_full": [
-        "img/metr-eq.jpg",
+        "img/metr-eq-0.jpg",
         "",
         "contain"
       ],
       "lead": "In one task, o3 fooled the checker in **43%** of runs[^metr]",
       "refs": [
         "claude37"
-      ]
+      ],
+      "image_steps": [
+        "img/metr-eq-1.jpg",
+        "img/metr-eq-2.jpg",
+        "img/metr-eq-3.jpg"
+      ],
+      "lead_step": "first"
     },
     {
       "layout": "question",
@@ -396,7 +398,11 @@
           "Pinto, 2026"
         ],
         "image_height": 330
-      }
+      },
+      "highlight_cols": [
+        3,
+        4
+      ]
     },
     {
       "layout": "titlebar",
@@ -426,7 +432,7 @@
     },
     {
       "layout": "titlebar",
-      "title": "Tests that pass on broken code",
+      "title": "Subpar tests, written by the agent",
       "image_full": [
         "img/weak-1.jpg",
         "",
@@ -435,6 +441,11 @@
       "image_steps": [
         "img/weak-2.jpg",
         "img/weak-3.jpg"
+      ],
+      "refs": [
+        "https://arxiv.org/abs/2607.12068",
+        "https://serg.ewi.tudelft.nl/publications/to-mock-or-not-to-mock-an-empirical-study-on-mocking-practices",
+        "https://doi.org/10.1145/3383219.3383237"
       ]
     },
     {
@@ -463,7 +474,7 @@
             "Up to 30% of tests only check a value exists",
             "Up to 74% of mocks fake the project’s own logic"
           ],
-          "action": "Flag both as the agent writes"
+          "action": "Warn when a test checks nothing real"
         },
         {
           "title": "Test the edges",
@@ -471,15 +482,15 @@
             "74% of boundary mutants survive",
             "Only 2–19% of tests do exceptional testing"
           ],
-          "action": "Ask for limit and exception cases"
+          "action": "Require a test for every limit and error"
         },
         {
           "title": "Count mutants killed",
           "bullets": [
-            "39% of mutants survive; the rule allows 30%",
+            "39% of mutants survive",
             "Coverage hides it"
           ],
-          "action": "Show the agent the mutants it missed"
+          "action": "Feed the missed mutants back to the agent"
         }
       ],
       "fill": true
@@ -529,7 +540,8 @@
           "Pinto, 2026"
         ]
       ],
-      "shots_width": 300
+      "shots_width": 300,
+      "late_bullets": 2
     },
     {
       "layout": "titlebar",
@@ -599,13 +611,20 @@
     },
     {
       "layout": "titlebar",
-      "title": "Twist: wrong, but not making things up",
+      "title": "Twist: two ways an agent can be wrong",
       "lead": "The agent did not **hallucinate**. It guessed from too little.",
       "image_full": [
-        "img/false-start.jpg",
+        "img/false-start-1.jpg",
         "",
         "contain"
-      ]
+      ],
+      "refs": [
+        "https://arxiv.org/abs/2202.03629"
+      ],
+      "image_steps": [
+        "img/false-start.jpg"
+      ],
+      "lead_step": "last"
     },
     {
       "layout": "howto",
@@ -618,32 +637,48 @@
             "Every fix attempt cost a deploy",
             "Nobody could see who held the lock"
           ],
-          "action": "Read-only queries and a lock history"
+          "action": "Show who holds each lock, read-only"
         },
         {
           "title": "Case 2: the deadlock",
           "bullets": [
             "Its error report was cut off",
-            "The full report sat in the server’s log"
+            "The full report sat in the database’s log, out of reach"
           ],
-          "action": "Never cut error logs short"
+          "action": "Bring the database’s log to the agent"
         },
         {
           "title": "Case 3: slow sends",
           "bullets": [
             "Six wrong guesses in a week",
-            "The limit only showed during the rush"
+            "It could not watch the queue drain, live"
           ],
-          "action": "Live metrics the agent can query"
+          "action": "Let it test each guess on live metrics"
         }
-      ]
+      ],
+      "accent_last": false
+    },
+    {
+      "layout": "titlebar",
+      "title": "A new layer: bring production’s data to the agent",
+      "image_full": [
+        "img/forensics-0.jpg",
+        "",
+        "contain"
+      ],
+      "image_steps": [
+        "img/forensics-1.jpg",
+        "img/forensics-2.jpg"
+      ],
+      "lead": "The agent sees production, **without entering** it",
+      "lead_after": true
     },
     {
       "layout": "lessons",
       "items": [
-        "Skills: trust the steps, not the label | read the steps, allow only listed tools, block changes in code",
-        "Tests: count mutants killed, not lines run | require mutation testing, show the agent what it missed",
-        "Production: give the agent safe access | full logs, read-only queries, test before deploying"
+        "Skills: enforce, do not describe | a tool list the runtime enforces, real stops, read-only by default",
+        "Tests: reward checking, not passing | flag tests that check nothing, test every limit and error, feed back missed mutants",
+        "Production: give access, not guesses | show who holds a lock, expose the database’s log, test guesses on live metrics"
       ],
       "title": "Takeaways",
       "dark": true
